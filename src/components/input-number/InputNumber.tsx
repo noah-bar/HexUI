@@ -105,14 +105,6 @@ export function InputNumber({
     >
       {/* The `field` utility draws the frame and its states (focus halo, error, disabled, read-only). */}
       <BaseNumberField.Group className={cn('hx:field hx:overflow-hidden', sizeClassNames[size], className)}>
-        {showSteppers && (
-          <BaseNumberField.Decrement
-            aria-label={decrementLabel}
-            className={cn(stepperClassName, 'hx:border-e hx:border-border')}
-          >
-            <MinusIcon />
-          </BaseNumberField.Decrement>
-        )}
         <BaseNumberField.Input
           placeholder={placeholder}
           className={cn(
@@ -122,6 +114,19 @@ export function InputNumber({
             { left: 'hx:text-start', center: 'hx:text-center', right: 'hx:text-end' }[align],
           )}
         />
+        {/*
+          The input comes first in the DOM: wrapped in a <label> without `for`, the label targets its first labelable
+          element. With the − button first, hovering or clicking the label would hover or press −. `order-first` puts
+          − back on the left; both steppers are out of the tab order (tabindex -1), so keyboard focus is unchanged.
+        */}
+        {showSteppers && (
+          <BaseNumberField.Decrement
+            aria-label={decrementLabel}
+            className={cn(stepperClassName, 'hx:order-first hx:border-e hx:border-border')}
+          >
+            <MinusIcon />
+          </BaseNumberField.Decrement>
+        )}
         {showSteppers && (
           <BaseNumberField.Increment
             aria-label={incrementLabel}
