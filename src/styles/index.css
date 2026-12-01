@@ -149,6 +149,8 @@
   --hx-surface: #ffffff; /* cards, fields, popups */
   --hx-surface-muted: #f7f6f3; /* field add-ons, table headers, read-only fields */
   --hx-surface-hover: #eeece7;
+  --hx-skeleton: #eeece7; /* loading placeholders, and their moving light */
+  --hx-skeleton-shine: #f7f6f3;
   --hx-surface-pressed: #dedbd3;
   --hx-surface-disabled: #eeece7;
   --hx-surface-selected: #fff3ed; /* selected table row */
@@ -217,6 +219,9 @@
   --hx-info: #2563eb;
   --hx-info-bg: #dbeafe;
   --hx-info-text: #1e40af;
+  /* A sixth badge color, outside the brief: for a state that is none of the above (a workflow stage). */
+  --hx-purple-bg: #ede9fe;
+  --hx-purple-text: #5b21b6;
   --hx-neutral: #6e6a63;
   --hx-neutral-bg: #eeece7;
   --hx-neutral-text: #3a3733;
@@ -252,10 +257,12 @@
   --hx-surface: #2a2825;
   --hx-surface-muted: #1e1d1b;
   --hx-surface-hover: #3a3733;
+  --hx-skeleton: #3a3733;
+  --hx-skeleton-shine: #4a4640;
   --hx-surface-pressed: #514d47;
   --hx-surface-disabled: #2a2825;
   --hx-surface-selected: rgba(242, 90, 36, 0.14);
-  --hx-table-head: transparent;
+  --hx-table-head: var(--hx-surface); /* looks like no background, but opaque for sticky headers */
   --hx-table-head-fg: #f7f6f3;
   --hx-table-head-rule: #f7f6f3;
   --hx-table-head-hover: #3a3733;
@@ -308,6 +315,8 @@
   --hx-error-text: #f9b4c6;
   --hx-info-bg: rgba(37, 99, 235, 0.22);
   --hx-info-text: #93c5fd;
+  --hx-purple-bg: rgba(124, 58, 237, 0.24);
+  --hx-purple-text: #c4b5fd;
   --hx-neutral: #97928a;
   --hx-neutral-bg: #3a3733;
   --hx-neutral-text: #dedbd3;
@@ -400,6 +409,8 @@
   --color-info: var(--hx-info);
   --color-info-bg: var(--hx-info-bg);
   --color-info-text: var(--hx-info-text);
+  --color-purple-bg: var(--hx-purple-bg);
+  --color-purple-text: var(--hx-purple-text);
   --color-status-neutral: var(--hx-neutral);
   --color-status-neutral-bg: var(--hx-neutral-bg);
   --color-status-neutral-text: var(--hx-neutral-text);
@@ -491,6 +502,28 @@
  * Field frame — shared by inputs, selects, textareas and input groups (a wrapper holding an input and add-ons).
  * Focus: 1.5px Ink border (1px border + 0.5px inset) and a 4px Flame 200 halo.
  * ------------------------------------------------------------------------- */
+@utility skeleton {
+  background-color: var(--hx-skeleton);
+  background-image: linear-gradient(90deg, transparent 0%, var(--hx-skeleton-shine) 50%, transparent 100%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: hx-skeleton-shimmer 1.6s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-image: none;
+  }
+}
+
+@keyframes hx-skeleton-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
 @utility field {
   display: flex;
   align-items: center;
