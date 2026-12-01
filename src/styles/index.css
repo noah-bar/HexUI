@@ -1,0 +1,605 @@
+/*
+ * hex-ui — design tokens.
+ *
+ * “Serious tools. An interface that breathes.”
+ *
+ * Every Tailwind utility is prefixed with `hx:` and every variable with `--hx-`, so the compiled stylesheet can live
+ * next to a consumer's own Tailwind setup without collisions. Preflight is not shipped: the library never resets the
+ * host application's global styles (see the scoped reset in @layer base below).
+ *
+ * Three levels:
+ *   1. Primitives (@theme): the raw palettes, type scale, radii. Same in both themes.
+ *   2. Semantic tokens (:root / dark): what a color is for. Components only use these.
+ *   3. @theme inline: exposes the semantic tokens as utilities (hx:bg-surface, hx:text-fg-muted…).
+ *
+ * Geist and Geist Mono are added at build time as `@import` of @fontsource-variable (see vite.config.ts), so the
+ * consumer's bundler resolves the font files instead of inlining them here.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(hx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(hx) source(none);
+
+@source '../components';
+@source '../lib';
+@source not '../**/*.stories.tsx';
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
+
+/* Invalid form control, whether flagged by the app (aria-invalid) or by a Base UI Field (data-invalid). */
+@custom-variant error (&:is([aria-invalid='true'], [data-invalid]));
+
+/* ---------------------------------------------------------------------------
+ * 1. Primitives — `static`: every variable is emitted, so apps can use the raw palette (var(--hx-color-flame-500)).
+ * ------------------------------------------------------------------------- */
+@theme static {
+  /* Only hex-ui colors: Tailwind's palette is removed so nothing off-brand slips in. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Brand */
+  --color-ink: #1e1d1b;
+  --color-flame: #f25a24;
+  --color-paper: #f7f6f3;
+  --color-graphite: #3a3733;
+
+  /* Warm neutrals */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f7f6f3;
+  --color-neutral-100: #eeece7;
+  --color-neutral-200: #dedbd3;
+  --color-neutral-300: #c2beb4;
+  --color-neutral-400: #97928a;
+  --color-neutral-500: #6e6a63;
+  --color-neutral-600: #514d47;
+  --color-neutral-700: #3a3733;
+  --color-neutral-800: #2a2825;
+  --color-neutral-900: #1e1d1b;
+
+  /* Flame */
+  --color-flame-50: #fff3ed;
+  --color-flame-100: #ffe3d5;
+  --color-flame-200: #ffc6aa;
+  --color-flame-300: #fca176;
+  --color-flame-400: #f7794a;
+  --color-flame-500: #f25a24;
+  --color-flame-600: #db4612;
+  --color-flame-700: #b83d10;
+  --color-flame-800: #923214;
+  --color-flame-900: #742b14;
+  --color-flame-950: #401308;
+
+  /* Typography: Geist for the interface, Geist Mono for every piece of data. */
+  --font-*: initial;
+  --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --text-*: initial;
+  --text-display: 56px;
+  --text-display--line-height: 64px;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: 40px;
+  --text-h1--line-height: 48px;
+  --text-h1--font-weight: 600;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: 28px;
+  --text-h2--line-height: 36px;
+  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: -0.01em;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 28px;
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+  /* `label` is uppercase: use the `hx:type-label` utility, which sets the case too. */
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 500;
+  --text-label--letter-spacing: 0.06em;
+  /* Component sizes that sit outside the reading scale (buttons, fields, help text). */
+  --text-12: 12px;
+  --text-12--line-height: 16px;
+  --text-13: 13px;
+  --text-13--line-height: 20px;
+  --text-14: 14px;
+  --text-14--line-height: 20px;
+
+  /* Radii: tight corners, no circles. `hex` is a shape, see the `shape-hex` utility. */
+  --radius-*: initial;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+
+  /* Spacing stays on Tailwind's 4px step (--spacing: 0.25rem). The scale used: 1 2 3 4 6 8 12 16 → 4…64px. */
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Semantic tokens — light
+ * ------------------------------------------------------------------------- */
+:root,
+[data-theme='light'] {
+  /* Text */
+  --hx-fg: #1e1d1b;
+  --hx-fg-secondary: #3a3733; /* field labels, secondary dark text */
+  --hx-fg-muted: #6e6a63; /* help text, captions — 5.0:1 on Paper */
+  --hx-fg-disabled: #97928a;
+  --hx-fg-placeholder: #6e6a63;
+  --hx-link: #b83d10;
+  --hx-link-hover: #923214;
+
+  /* Surfaces */
+  --hx-bg: #f7f6f3; /* application background (Paper) */
+  --hx-surface: #ffffff; /* cards, fields, popups */
+  --hx-surface-muted: #f7f6f3; /* field add-ons, table headers, read-only fields */
+  --hx-surface-hover: #eeece7;
+  --hx-surface-pressed: #dedbd3;
+  --hx-surface-disabled: #eeece7;
+  --hx-surface-selected: #fff3ed; /* selected table row */
+  --hx-surface-inverse: #1e1d1b;
+  --hx-fg-inverse: #f7f6f3;
+
+  /* Borders */
+  --hx-border: #dedbd3; /* separators, card frames */
+  --hx-border-strong: #c2beb4; /* outline buttons, read-only dashes */
+  --hx-border-strong-hover: #97928a;
+  --hx-border-disabled: #dedbd3;
+
+  /* Fields — 1px #97928A border keeps the 3:1 contrast required for an input's boundary. */
+  --hx-field: #ffffff;
+  --hx-field-border: #97928a;
+  --hx-field-border-hover: #514d47;
+  --hx-field-border-focus: #1e1d1b;
+  --hx-field-halo: #ffc6aa;
+
+  /* Primary (Flame). Text on Flame is always Ink: white fails contrast. */
+  --hx-primary: #f25a24;
+  --hx-primary-hover: #f7794a;
+  --hx-primary-fg: #1e1d1b;
+  /* Soft primary: repeated actions, recommended alternatives. */
+  --hx-primary-soft: #fff3ed;
+  --hx-primary-soft-hover: #ffe3d5;
+  --hx-primary-soft-pressed: #ffc6aa;
+  --hx-primary-soft-fg: #b83d10;
+  --hx-primary-soft-fg-pressed: #923214;
+  /* Flame as a mark on a surface: active tab bar, slashes, checkmarks, switch on. Never body text. */
+  --hx-accent: #f25a24;
+
+  /* Secondary (Ink) */
+  --hx-secondary: #1e1d1b;
+  --hx-secondary-hover: #3a3733;
+  --hx-secondary-fg: #f7f6f3;
+
+  /* Danger (bordeaux) */
+  --hx-danger: #9f1239;
+  --hx-danger-hover: #881337;
+  --hx-danger-fg: #ffffff;
+  --hx-danger-text: #9f1239;
+  --hx-danger-border: #f4a9bb;
+  --hx-danger-border-hover: #9f1239;
+  --hx-danger-soft: #fde7ec;
+  --hx-danger-soft-pressed: #fbd0db;
+
+  /* Statuses — never mistaken for the orange. Always paired with a label. */
+  --hx-success: #16a34a;
+  --hx-success-bg: #dcfce7;
+  --hx-success-text: #166534;
+  --hx-warning: #e6b800; /* dot; the fill color is #FFD23F */
+  --hx-warning-fill: #ffd23f;
+  --hx-warning-bg: #fff9db;
+  --hx-warning-text: #6b5300;
+  --hx-error: #9f1239;
+  --hx-error-bg: #fde7ec;
+  --hx-error-text: #881337;
+  --hx-info: #2563eb;
+  --hx-info-bg: #dbeafe;
+  --hx-info-text: #1e40af;
+  --hx-neutral: #6e6a63;
+  --hx-neutral-bg: #eeece7;
+  --hx-neutral-text: #3a3733;
+
+  /* Focus: a white gap then an Ink ring, drawn as shadows so it follows the corner radius. */
+  --hx-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #1e1d1b;
+  --hx-focus-gap: #ffffff;
+  --hx-focus-color: #1e1d1b;
+
+  /* Elevation — warm shadows (Ink, not black). */
+  --hx-e1: 0 1px 2px rgba(30, 29, 27, 0.08), 0 0 0 1px rgba(30, 29, 27, 0.06);
+  --hx-e2: 0 6px 16px rgba(30, 29, 27, 0.1), 0 0 0 1px rgba(30, 29, 27, 0.04);
+  --hx-e3: 0 20px 44px rgba(30, 29, 27, 0.18);
+  --hx-pressed-inset: inset 0 2px 0 rgba(30, 29, 27, 0.28);
+  --hx-overlay: rgba(30, 29, 27, 0.48);
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+ * Semantic tokens — dark
+ * ------------------------------------------------------------------------- */
+.dark,
+[data-theme='dark'] {
+  --hx-fg: #f7f6f3;
+  --hx-fg-secondary: #c2beb4;
+  --hx-fg-muted: #97928a;
+  --hx-fg-disabled: #6e6a63;
+  --hx-fg-placeholder: #97928a;
+  --hx-link: #f7794a;
+  --hx-link-hover: #fca176;
+
+  --hx-bg: #1e1d1b;
+  --hx-surface: #2a2825;
+  --hx-surface-muted: #1e1d1b;
+  --hx-surface-hover: #3a3733;
+  --hx-surface-pressed: #514d47;
+  --hx-surface-disabled: #2a2825;
+  --hx-surface-selected: rgba(242, 90, 36, 0.14);
+  --hx-surface-inverse: #f7f6f3;
+  --hx-fg-inverse: #1e1d1b;
+
+  --hx-border: #3a3733;
+  --hx-border-strong: #514d47;
+  --hx-border-strong-hover: #6e6a63;
+  --hx-border-disabled: #3a3733;
+
+  --hx-field: #2a2825;
+  --hx-field-border: #6e6a63;
+  --hx-field-border-hover: #97928a;
+  --hx-field-border-focus: #f25a24;
+  --hx-field-halo: rgba(242, 90, 36, 0.25);
+
+  --hx-primary: #f25a24;
+  --hx-primary-hover: #f7794a;
+  --hx-primary-fg: #1e1d1b;
+  --hx-primary-soft: rgba(242, 90, 36, 0.14);
+  --hx-primary-soft-hover: rgba(242, 90, 36, 0.22);
+  --hx-primary-soft-pressed: rgba(242, 90, 36, 0.3);
+  --hx-primary-soft-fg: #f7794a;
+  --hx-primary-soft-fg-pressed: #fca176;
+  --hx-accent: #f25a24;
+
+  /* Secondary inverts: Paper fill, Ink text. */
+  --hx-secondary: #f7f6f3;
+  --hx-secondary-hover: #dedbd3;
+  --hx-secondary-fg: #1e1d1b;
+
+  --hx-danger: #9f1239;
+  --hx-danger-hover: #881337;
+  --hx-danger-fg: #ffffff;
+  --hx-danger-text: #f9b4c6;
+  --hx-danger-border: rgba(241, 122, 151, 0.5);
+  --hx-danger-border-hover: #f17a97;
+  --hx-danger-soft: rgba(159, 18, 57, 0.38);
+  --hx-danger-soft-pressed: rgba(159, 18, 57, 0.52);
+
+  --hx-success-bg: rgba(22, 163, 74, 0.18);
+  --hx-success-text: #86efac;
+  --hx-warning-bg: rgba(255, 210, 63, 0.16);
+  --hx-warning-text: #ffe38a;
+  --hx-error: #f17a97;
+  --hx-error-bg: rgba(159, 18, 57, 0.38);
+  --hx-error-text: #f9b4c6;
+  --hx-info-bg: rgba(37, 99, 235, 0.22);
+  --hx-info-text: #93c5fd;
+  --hx-neutral: #97928a;
+  --hx-neutral-bg: #3a3733;
+  --hx-neutral-text: #dedbd3;
+
+  --hx-focus-ring: 0 0 0 2px #1e1d1b, 0 0 0 4px #f7f6f3;
+  --hx-focus-gap: #1e1d1b;
+  --hx-focus-color: #f7f6f3;
+
+  /* Ink shadows vanish on Ink: depth comes from the #3A3733 frame instead. */
+  --hx-e1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px #3a3733;
+  --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #3a3733;
+  --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #3a3733;
+  --hx-pressed-inset: inset 0 2px 0 rgba(0, 0, 0, 0.32);
+  --hx-overlay: rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Semantic utilities
+ * ------------------------------------------------------------------------- */
+@theme inline {
+  --color-fg: var(--hx-fg);
+  --color-fg-secondary: var(--hx-fg-secondary);
+  --color-fg-muted: var(--hx-fg-muted);
+  --color-fg-disabled: var(--hx-fg-disabled);
+  --color-fg-placeholder: var(--hx-fg-placeholder);
+  --color-fg-inverse: var(--hx-fg-inverse);
+  --color-link: var(--hx-link);
+  --color-link-hover: var(--hx-link-hover);
+
+  --color-bg: var(--hx-bg);
+  --color-surface: var(--hx-surface);
+  --color-surface-muted: var(--hx-surface-muted);
+  --color-surface-hover: var(--hx-surface-hover);
+  --color-surface-pressed: var(--hx-surface-pressed);
+  --color-surface-disabled: var(--hx-surface-disabled);
+  --color-surface-selected: var(--hx-surface-selected);
+  --color-surface-inverse: var(--hx-surface-inverse);
+
+  --color-border: var(--hx-border);
+  --color-border-strong: var(--hx-border-strong);
+  --color-border-strong-hover: var(--hx-border-strong-hover);
+  --color-border-disabled: var(--hx-border-disabled);
+
+  --color-field: var(--hx-field);
+  --color-field-border: var(--hx-field-border);
+  --color-field-border-hover: var(--hx-field-border-hover);
+  --color-field-border-focus: var(--hx-field-border-focus);
+  --color-field-halo: var(--hx-field-halo);
+
+  --color-primary: var(--hx-primary);
+  --color-primary-hover: var(--hx-primary-hover);
+  --color-primary-fg: var(--hx-primary-fg);
+  --color-primary-soft: var(--hx-primary-soft);
+  --color-primary-soft-hover: var(--hx-primary-soft-hover);
+  --color-primary-soft-pressed: var(--hx-primary-soft-pressed);
+  --color-primary-soft-fg: var(--hx-primary-soft-fg);
+  --color-primary-soft-fg-pressed: var(--hx-primary-soft-fg-pressed);
+  --color-accent: var(--hx-accent);
+
+  --color-secondary: var(--hx-secondary);
+  --color-secondary-hover: var(--hx-secondary-hover);
+  --color-secondary-fg: var(--hx-secondary-fg);
+
+  --color-danger: var(--hx-danger);
+  --color-danger-hover: var(--hx-danger-hover);
+  --color-danger-fg: var(--hx-danger-fg);
+  --color-danger-text: var(--hx-danger-text);
+  --color-danger-border: var(--hx-danger-border);
+  --color-danger-border-hover: var(--hx-danger-border-hover);
+  --color-danger-soft: var(--hx-danger-soft);
+  --color-danger-soft-pressed: var(--hx-danger-soft-pressed);
+
+  --color-success: var(--hx-success);
+  --color-success-bg: var(--hx-success-bg);
+  --color-success-text: var(--hx-success-text);
+  --color-warning: var(--hx-warning);
+  --color-warning-fill: var(--hx-warning-fill);
+  --color-warning-bg: var(--hx-warning-bg);
+  --color-warning-text: var(--hx-warning-text);
+  --color-error: var(--hx-error);
+  --color-error-bg: var(--hx-error-bg);
+  --color-error-text: var(--hx-error-text);
+  --color-info: var(--hx-info);
+  --color-info-bg: var(--hx-info-bg);
+  --color-info-text: var(--hx-info-text);
+  --color-status-neutral: var(--hx-neutral);
+  --color-status-neutral-bg: var(--hx-neutral-bg);
+  --color-status-neutral-text: var(--hx-neutral-text);
+
+  --color-overlay: var(--hx-overlay);
+
+  --shadow-e1: var(--hx-e1);
+  --shadow-e2: var(--hx-e2);
+  --shadow-e3: var(--hx-e3);
+  --shadow-focus: var(--hx-focus-ring);
+  --inset-shadow-pressed: var(--hx-pressed-inset);
+}
+
+/* ---------------------------------------------------------------------------
+ * Scoped reset: only hex-ui elements, never the host page.
+ * ------------------------------------------------------------------------- */
+@layer base {
+  :where([class*='hx:']),
+  :where([class*='hx:'])::before,
+  :where([class*='hx:'])::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(button, input, select, textarea)[class*='hx:'] {
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+    letter-spacing: inherit;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Application shell: opt in with class="hx-app" on <body> (or any root).
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .hx-app {
+    background-color: var(--hx-bg);
+    color: var(--hx-fg);
+    font-family: var(--hx-font-sans);
+    font-size: 15px;
+    line-height: 24px;
+    font-feature-settings: 'ss01' off;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Signature utilities
+ * ------------------------------------------------------------------------- */
+
+/* The `label` type step: 12/16, 500, uppercase, +6% tracking. */
+@utility type-label {
+  font-size: var(--hx-text-label);
+  line-height: var(--hx-text-label--line-height);
+  font-weight: var(--hx-text-label--font-weight);
+  letter-spacing: var(--hx-text-label--letter-spacing);
+  text-transform: uppercase;
+}
+
+/* Data: Geist Mono with tabular figures — amounts, references, dates, IBAN, codes. */
+@utility type-data {
+  font-family: var(--hx-font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* The hexagon that replaces every circle: flat top and bottom, like the Hex-Tech logo (width:height ≈ 1:0.866). */
+@utility shape-hex {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+@utility aspect-hex {
+  aspect-ratio: 1 / 0.866;
+}
+
+/* Keyboard focus: white gap + Ink ring (inverted in dark). */
+@utility focus-ring {
+  outline: 2px solid transparent; /* still visible in Windows high contrast mode */
+  outline-offset: 2px;
+
+  &:focus-visible {
+    box-shadow: var(--hx-focus-ring);
+  }
+}
+
+/* The cube loader: each face is lit for 240ms in turn (720ms loop). Faces are staggered with animation-delay. */
+@keyframes hx-cube-face {
+  0%,
+  33.332% {
+    fill: var(--hx-cube-on);
+  }
+  33.333%,
+  100% {
+    fill: var(--hx-cube-off);
+  }
+}
+
+@layer components {
+  .hx-cube {
+    --hx-cube-on: var(--hx-accent);
+    --hx-cube-off: color-mix(in srgb, currentColor 22%, transparent);
+  }
+
+  .hx-cube-face {
+    fill: var(--hx-cube-off);
+    animation: hx-cube-face 720ms linear infinite;
+  }
+
+  .hx-cube-face:nth-child(2) {
+    animation-delay: 240ms;
+  }
+
+  .hx-cube-face:nth-child(3) {
+    animation-delay: 480ms;
+  }
+
+  /* Reduced motion: a still cube with its top face lit, never a blink. */
+  @media (prefers-reduced-motion: reduce) {
+    .hx-cube-face {
+      animation: none;
+    }
+
+    .hx-cube-face:first-child {
+      fill: var(--hx-cube-on);
+    }
+  }
+}
+
+:root,
+[data-theme='light'] {
+  /* Notches of the small symbol: the color of what is behind them. */
+  --hx-logo-notch: #ffffff;
+}
+
+.dark,
+[data-theme='dark'] {
+  --hx-logo-notch: #1e1d1b;
+}
+
+/* ---------------------------------------------------------------------------
+ * Field frame — shared by inputs, selects, textareas and input groups (a wrapper holding an input and add-ons).
+ * Focus: 1.5px Ink border (1px border + 0.5px inset) and a 4px Flame 200 halo.
+ * ------------------------------------------------------------------------- */
+@utility field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--hx-field-border);
+  border-radius: var(--hx-radius-sm);
+  background-color: var(--hx-field);
+  color: var(--hx-fg);
+  font-size: 14px;
+  line-height: 20px;
+  transition:
+    border-color 100ms,
+    box-shadow 100ms;
+
+  &::placeholder,
+  & ::placeholder {
+    color: var(--hx-fg-placeholder);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: var(--hx-field-border-hover);
+  }
+
+  &:is(:focus-visible, :focus-within, [data-popup-open]) {
+    outline: 2px solid transparent;
+    border-color: var(--hx-field-border-focus);
+    box-shadow:
+      inset 0 0 0 0.5px var(--hx-field-border-focus),
+      0 0 0 4px var(--hx-field-halo);
+  }
+
+  &:is([aria-invalid='true'], [data-invalid], :has([aria-invalid='true'], [data-invalid])) {
+    border-color: var(--hx-error);
+    box-shadow: inset 0 0 0 0.5px var(--hx-error);
+  }
+
+  &:is([aria-invalid='true'], [data-invalid], :has([aria-invalid='true'], [data-invalid])):is(
+      :focus-visible,
+      :focus-within
+    ) {
+    box-shadow:
+      inset 0 0 0 0.5px var(--hx-error),
+      0 0 0 4px var(--hx-field-halo);
+  }
+
+  &:is([readonly], [data-readonly], :has(input[readonly], textarea[readonly])) {
+    border-style: dashed;
+    border-color: var(--hx-border-strong);
+    background-color: var(--hx-surface-muted);
+    box-shadow: none;
+  }
+
+  &:is(:disabled, [data-disabled], :has(input:disabled, textarea:disabled, select:disabled)) {
+    cursor: not-allowed;
+    border-style: solid;
+    border-color: var(--hx-border-disabled);
+    background-color: var(--hx-surface-disabled);
+    color: var(--hx-fg-disabled);
+    box-shadow: none;
+  }
+
+  &:is(:disabled, [data-disabled], :has(:disabled))::placeholder,
+  &:is(:disabled, [data-disabled], :has(:disabled)) ::placeholder {
+    color: var(--hx-fg-disabled);
+  }
+}
+
+/* lucide-react icons inside a hex-ui app get the system's 1.75px stroke. */
+@layer components {
+  :where(.hx-app) svg.lucide {
+    stroke-width: 1.75;
+  }
+}
