@@ -1,0 +1,28 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '../src/styles/index.css';
+
+/* Stories use hx: utilities for their own layout. */
+@source '../src/**/*.stories.tsx';
+@source './**/*.tsx';
+
+body {
+  margin: 0;
+}
+
+.sb-stage {
+  box-sizing: border-box;
+  padding: 2.5rem;
+}
+
+.sb-stage[data-stage='bare'] {
+  padding: 0;
+}
+
+.sb-stage[data-view='story'] {
+  min-height: 100dvh;
+}
+
+.sb-show-main.sb-main-padded {
+  padding: 0;
+}
