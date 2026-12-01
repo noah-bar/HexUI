@@ -33,3 +33,5 @@
   reduced motion. `DataTable` loading rows now use it.
 - `Badge`, with the same API as HexUI_v1: 2px corners, the brief's status colors, a hexagonal `dot`. The `purple`
   variant uses new `--hx-purple-*` tokens, outside the brief.
+- `Dialog`, with the same API as HexUI_v1: 8px corners and elevation e3 (the brief's modal), title in h3, and the
+  `hx-app` base on the popup so a portaled dialog keeps Geist and the icon stroke.
