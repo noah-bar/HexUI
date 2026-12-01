@@ -35,3 +35,5 @@
   variant uses new `--hx-purple-*` tokens, outside the brief.
 - `Dialog`, with the same API as HexUI_v1: 8px corners and elevation e3 (the brief's modal), title in h3, and the
   `hx-app` base on the popup so a portaled dialog keeps Geist and the icon stroke.
+- `Sheet`, with the same API as HexUI_v1: square corners and elevation e3, header
+  and footer separated by a rule around a scrolling body, and the `hx-app` base on the panel.
