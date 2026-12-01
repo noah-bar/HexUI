@@ -28,5 +28,7 @@ export {
   type ButtonVariant,
 } from './components/button/Button';
 export { Input, type InputProps, type InputSize } from './components/input/Input';
+export { Label, type LabelProps } from './components/label/Label';
+export { Textarea, type TextareaProps } from './components/textarea/Textarea';
 export { InputNumber, type InputNumberProps, type InputNumberSize } from './components/input-number/InputNumber';
 export { Spinner, spinnerVariants, type SpinnerProps } from './components/spinner/Spinner';
