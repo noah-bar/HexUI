@@ -38,3 +38,6 @@
 - `Sheet`, with the same API as HexUI_v1: square corners and elevation e3, header
   and footer separated by a rule around a scrolling body, and the `hx-app` base on the panel.
 - `Dialog` corners go from 8px to 6px, like `Panel`: every floating container is 6px, edge-attached ones are square.
+- `Select`, `Menu` and `DropdownMenu`, with the same API as HexUI_v1. Popups are floating containers (6px, elevation
+  e2) and open as a square bottom sheet on mobile with `mobile="sheet"`. The select trigger is a field (40px, with
+  `size`); checks are Flame, the radio item is a hexagon. Adds the internal `CheckIcon` and `ChevronDownIcon`.
