@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { cloneElement, useId, type ReactElement } from 'react';
 import { Label } from '../label/Label';
 import { Textarea } from './Textarea';
+import { Panel } from '../panel/Panel';
 
 const meta = {
   title: 'Components/Textarea',
@@ -11,9 +12,9 @@ const meta = {
   args: { placeholder: 'Describe the defect found during the inspection', 'aria-label': 'Comment' },
   decorators: [
     (Story) => (
-      <div className="hx:max-w-sm hx:rounded-md hx:bg-surface hx:p-6 hx:shadow-e1">
+      <Panel className="hx:max-w-sm hx:p-6">
         <Story />
-      </div>
+      </Panel>
     ),
   ],
 } satisfies Meta<typeof Textarea>;

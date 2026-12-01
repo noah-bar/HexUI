@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Label } from '../label/Label';
 import { Checkbox } from './Checkbox';
+import { Panel } from '../panel/Panel';
 
 const meta = {
   title: 'Components/Checkbox',
@@ -12,9 +13,9 @@ const meta = {
   args: { 'aria-label': 'Select' },
   decorators: [
     (Story) => (
-      <div className="hx:w-fit hx:min-w-20 hx:rounded-md hx:bg-surface hx:p-6 hx:shadow-e1">
+      <Panel className="hx:w-fit hx:min-w-20 hx:p-6">
         <Story />
-      </div>
+      </Panel>
     ),
   ],
 } satisfies Meta<typeof Checkbox>;

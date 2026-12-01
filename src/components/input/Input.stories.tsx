@@ -4,6 +4,7 @@ import { cloneElement, useId, type ReactElement } from 'react';
 import { Button } from '../button/Button';
 import { Label } from '../label/Label';
 import { Input } from './Input';
+import { Panel } from '../panel/Panel';
 
 const meta = {
   title: 'Components/Input',
@@ -18,9 +19,9 @@ const meta = {
   // Fields sit on cards in real screens.
   decorators: [
     (Story) => (
-      <div className="hx:max-w-sm hx:rounded-md hx:bg-surface hx:p-6 hx:shadow-e1">
+      <Panel className="hx:max-w-sm hx:p-6">
         <Story />
-      </div>
+      </Panel>
     ),
   ],
 } satisfies Meta<typeof Input>;

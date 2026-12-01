@@ -4,6 +4,7 @@ import { cloneElement, useId, type ReactElement } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Label } from '../label/Label';
 import { InputNumber } from './InputNumber';
+import { Panel } from '../panel/Panel';
 
 const meta = {
   title: 'Components/InputNumber',
@@ -11,9 +12,9 @@ const meta = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <div className="hx:max-w-lg hx:rounded-md hx:bg-surface hx:p-6 hx:shadow-e1">
+      <Panel className="hx:max-w-lg hx:p-6">
         <Story />
-      </div>
+      </Panel>
     ),
   ],
 } satisfies Meta<typeof InputNumber>;

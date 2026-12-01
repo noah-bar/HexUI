@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Label } from '../label/Label';
 import { Radio, RadioGroup } from './Radio';
+import { Panel } from '../panel/Panel';
 
 const meta = {
   title: 'Components/Radio',
@@ -10,9 +11,9 @@ const meta = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <div className="hx:w-fit hx:rounded-md hx:bg-surface hx:p-6 hx:shadow-e1">
+      <Panel className="hx:w-fit hx:p-6">
         <Story />
-      </div>
+      </Panel>
     ),
   ],
 } satisfies Meta<typeof RadioGroup>;

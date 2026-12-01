@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../button/Button';
+import { Panel } from '../panel/Panel';
 import { Spinner } from './Spinner';
 
 const meta = {
@@ -56,12 +57,12 @@ export const InContext: Story = {
 /** Loading state of a panel. With a visible text, the container is the live region and the spinner stays silent. */
 export const PanelLoading: Story = {
   render: () => (
-    <div
+    <Panel
       role="status"
-      className="hx:flex hx:h-40 hx:max-w-md hx:flex-col hx:items-center hx:justify-center hx:gap-3 hx:rounded-md hx:bg-surface hx:text-14 hx:text-fg-muted hx:shadow-e1"
+      className="hx:flex hx:h-40 hx:max-w-md hx:flex-col hx:items-center hx:justify-center hx:gap-3 hx:text-14 hx:text-fg-muted"
     >
       <Spinner size="lg" />
       Loading invoices…
-    </div>
+    </Panel>
   ),
 };

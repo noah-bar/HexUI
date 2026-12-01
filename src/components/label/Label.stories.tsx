@@ -3,6 +3,7 @@ import { expect, userEvent, within } from 'storybook/test';
 import { Input } from '../input/Input';
 import { InputNumber } from '../input-number/InputNumber';
 import { Label } from './Label';
+import { Panel } from '../panel/Panel';
 
 const meta = {
   title: 'Components/Label',
@@ -10,9 +11,9 @@ const meta = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <div className="hx:max-w-md hx:rounded-md hx:bg-surface hx:p-6 hx:shadow-e1">
+      <Panel className="hx:max-w-md hx:p-6">
         <Story />
-      </div>
+      </Panel>
     ),
   ],
 } satisfies Meta<typeof Label>;
