@@ -29,6 +29,20 @@ export {
   type ButtonVariant,
 } from './components/button/Button';
 export {
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetCloseButton,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  sheetContentVariants,
+  type SheetContentProps,
+} from './components/sheet/Sheet';
+export {
   Dialog,
   DialogClose,
   DialogContent,
