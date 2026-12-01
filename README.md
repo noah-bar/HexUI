@@ -1,0 +1,85 @@
+# hex-ui
+
+**The design system of Hex-Tech business applications.** React 19, [Base UI](https://base-ui.com) and Tailwind CSS
+v4, shipped as precompiled CSS, with Swiss data formats built in.
+
+- **Accessible**: keyboard behavior, focus management and ARIA from Base UI; contrast checked; every story is tested
+  with axe.
+- **No Tailwind required**: the stylesheet is precompiled. If the app does use Tailwind, nothing collides: every class
+  is prefixed with `hx:`, every variable with `--hx-*`, and no global reset is shipped.
+- **Light and dark themes**, with a `useTheme` hook and a no-flash script.
+- **Fonts included**: Geist and Geist Mono come with the package.
+- **Typed**: TypeScript, ESM only, tree-shakeable, marked `'use client'`.
+
+## Installation
+
+```bash
+npm install @hxtc/hex-ui
+```
+
+Import the styles once. In an app that uses Tailwind CSS v4, put hex-ui **before** Tailwind:
+
+```css
+/* app.css */
+@import '@hxtc/hex-ui';
+@import 'tailwindcss';
+```
+
+Without Tailwind, import the stylesheet from the entry point instead: `import '@hxtc/hex-ui/styles.css';`
+
+Add `class="hx-app"` to `<body>`: Paper background, Ink text, Geist 15/24, and a 1.75px stroke for Lucide icons.
+
+## Example
+
+```tsx
+import { Button, Input } from '@hxtc/hex-ui';
+
+<label>
+  Amount
+  <Input required className="hx:type-data" />
+</label>
+<Button loading={saving}>{saving ? 'Saving…' : 'Create invoice'}</Button>
+```
+
+## Theme
+
+`.dark` or `[data-theme="dark"]` on an ancestor turns on the dark theme. To avoid a flash on load, render
+`themeScript` in `<head>`:
+
+```tsx
+import { themeScript } from '@hxtc/hex-ui';
+
+<script dangerouslySetInnerHTML={{ __html: themeScript }} />;
+```
+
+## Icons
+
+Components draw their own icons. For the app, use [lucide-react](https://lucide.dev): inside `.hx-app`, their stroke
+becomes 1.75px automatically.
+
+## Tokens
+
+Every variable is available in CSS: the raw palette (`--hx-color-flame-500`, `--hx-color-neutral-200`…) and the
+semantic tokens that follow the theme (`--hx-fg`, `--hx-surface`, `--hx-primary`, `--hx-border`…). In app code,
+prefer the semantic tokens.
+
+## Contents
+
+Same API as HexUI_v1, with the hex-ui look. So far:
+
+| Component | Props                                                                                                                      |
+| --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `Button`  | `variant`, `size` (sm 32 / md 40 / lg 48), `startIcon`, `endIcon`, `loading` (the cube), `iconOnly` (`true` or `'mobile'`) |
+| `Input`   | `size`, `startIcon`, `endIcon`; a lock when read-only                                                                      |
+| Formats   | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`  |
+| Hooks     | `useTheme`, `themeScript`, `useMediaQuery`, `useDebouncedValue`, `cn`                                                      |
+
+## Development
+
+```bash
+npm run dev        # Storybook on :6006
+npm test           # unit tests + every story in Chromium with axe
+npm run build      # dist/
+```
+
+Browsers: Safari 16.4+, Chrome / Edge 111+, Firefox 128+ (those of Tailwind CSS v4).

@@ -1,0 +1,23 @@
+# hex-ui
+
+Design system of Hex-Tech business apps. React 19 + Base UI + Tailwind CSS v4, precompiled (`hx:` prefix, `--hx-*`
+variables). Tooling and conventions follow the sister libraries `../HexGlass` and `../HexUI_v1`.
+
+- **The visual direction is validated: translate it, never reinterpret it.** Source of truth: the brief (colors,
+  type, radii, component specs). When a value is not specified, ask rather than invent.
+- No circles anywhere: use the hexagon (`hx:shape-hex hx:aspect-hex`). Pill radius is for switches only.
+- Text on Flame is Ink, never white. Links are Flame 700 (`hx:text-link`), never Flame 500 on light.
+- Data (amounts, references, dates, IBAN, codes) uses `hx:type-data` (Geist Mono, tabular figures). Swiss formats
+  come from `src/lib/swiss.ts`.
+- Components only use semantic tokens (`hx:bg-surface`, `hx:text-fg-muted`…), never raw palette values, so dark
+  mode follows. New tokens go in `src/styles/index.css`, in both the light and the dark block.
+- Native elements only (`button`, `a`, `input`, `label`, `fieldset/legend`). Hexagonal controls draw their focus ring
+  around the shape: `outline` and `box-shadow` follow the box, not the hexagon.
+- **Components mirror HexUI_v1**: same component list, same names and props (`startIcon`, `endIcon`, `loading`,
+  `iconOnly`…), one folder + one `.stories.tsx` each. Only the look comes from the brief. Build them one at a time,
+  when the user asks: so far only `Button` and `Input`.
+- Hexagon, Slash and Cube are not public components (the user's choice): each component that needs one draws it
+  itself (e.g. `button/LoadingCube.tsx`).
+- Every component has a `.stories.tsx`. `npm test` runs unit tests and every story in Chromium with axe (a violation
+  fails). Everything is written in English: code, comments, stories, docs and UI text.
+- Before handing work back: `npm run typecheck && npm run lint && npm test && npm run build`.
