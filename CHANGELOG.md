@@ -23,3 +23,6 @@
 - `Table` (`TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`,
   `TableEmpty`), with the same API as HexUI_v1: an Ink header band in light (Paper titles and rule over no
   background in dark), sortable columns, selected rows in pale Flame, a Flame bar on the current row, compact density.
+- `Pagination`, with the same API as HexUI_v1: 32px buttons, the current page in Ink, numbers in Geist Mono.
+  `getVisiblePages` now never exceeds `maxVisible` (ellipses included) and shows a page rather than an ellipsis that
+  would hide only one; `maxVisible` defaults to 7.
