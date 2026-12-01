@@ -470,60 +470,6 @@
   }
 }
 
-/* The cube loader: each face is lit for 240ms in turn (720ms loop). Faces are staggered with animation-delay. */
-@keyframes hx-cube-face {
-  0%,
-  33.332% {
-    fill: var(--hx-cube-on);
-  }
-  33.333%,
-  100% {
-    fill: var(--hx-cube-off);
-  }
-}
-
-@layer components {
-  .hx-cube {
-    --hx-cube-on: var(--hx-accent);
-    --hx-cube-off: color-mix(in srgb, currentColor 22%, transparent);
-  }
-
-  .hx-cube-face {
-    fill: var(--hx-cube-off);
-    animation: hx-cube-face 720ms linear infinite;
-  }
-
-  .hx-cube-face:nth-child(2) {
-    animation-delay: 240ms;
-  }
-
-  .hx-cube-face:nth-child(3) {
-    animation-delay: 480ms;
-  }
-
-  /* Reduced motion: a still cube with its top face lit, never a blink. */
-  @media (prefers-reduced-motion: reduce) {
-    .hx-cube-face {
-      animation: none;
-    }
-
-    .hx-cube-face:first-child {
-      fill: var(--hx-cube-on);
-    }
-  }
-}
-
-:root,
-[data-theme='light'] {
-  /* Notches of the small symbol: the color of what is behind them. */
-  --hx-logo-notch: #ffffff;
-}
-
-.dark,
-[data-theme='dark'] {
-  --hx-logo-notch: #1e1d1b;
-}
-
 /* ---------------------------------------------------------------------------
  * Field frame — shared by inputs, selects, textareas and input groups (a wrapper holding an input and add-ons).
  * Focus: 1.5px Ink border (1px border + 0.5px inset) and a 4px Flame 200 halo.
@@ -601,5 +547,27 @@
 @layer components {
   :where(.hx-app) svg.lucide {
     stroke-width: 1.75;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Spinner: the arc runs once around the hexagon every 1.2s. Keeps moving (slower) with reduced motion: a frozen
+ * spinner reads as a stuck page.
+ * ------------------------------------------------------------------------- */
+@keyframes hx-spinner-dash {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+@layer components {
+  .hx-spinner-arc {
+    animation: hx-spinner-dash 1.2s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hx-spinner-arc {
+      animation-duration: 3s;
+    }
   }
 }

@@ -28,3 +28,4 @@ export {
   type ButtonVariant,
 } from './components/button/Button';
 export { Input, type InputProps, type InputSize } from './components/input/Input';
+export { Spinner, spinnerVariants, type SpinnerProps } from './components/spinner/Spinner';
