@@ -30,6 +30,7 @@ export {
 export { Input, type InputProps, type InputSize } from './components/input/Input';
 export { Checkbox, type CheckboxProps } from './components/checkbox/Checkbox';
 export { Label, type LabelProps } from './components/label/Label';
+export { Panel, type PanelProps } from './components/panel/Panel';
 export { Radio, RadioGroup, type RadioProps } from './components/radio/Radio';
 export { Textarea, type TextareaProps } from './components/textarea/Textarea';
 export { InputNumber, type InputNumberProps, type InputNumberSize } from './components/input-number/InputNumber';
