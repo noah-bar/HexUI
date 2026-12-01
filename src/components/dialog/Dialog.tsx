@@ -17,10 +17,13 @@ export const dialogBackdropClassName = [
   'hx:supports-[-webkit-touch-callout:none]:absolute',
 ].join(' ');
 
-/** The panel and its open/close animation, without the position: 8px corners and elevation e3 (the brief's modal). */
+/**
+ * The panel and its open/close animation, without the position: 6px corners like every floating container (the
+ * user's choice, it overrides the brief's 8px) and elevation e3.
+ */
 export const dialogSurfaceClassName = [
   // Portaled to <body>: `hx-app` brings the font, text size and icon stroke even when the app puts it lower down.
-  'hx-app hx:rounded-lg hx:bg-surface hx:text-fg hx:shadow-e3',
+  'hx-app hx:rounded-md hx:bg-surface hx:text-fg hx:shadow-e3',
   // Transparent border: the edge shows in forced colors, where shadows disappear.
   'hx:border hx:border-transparent',
   'hx:outline-none hx:transition-[scale,opacity] hx:duration-200 hx:ease-[cubic-bezier(0.1,0.9,0.2,1)]',
