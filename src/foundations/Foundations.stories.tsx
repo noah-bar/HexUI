@@ -222,12 +222,12 @@ export const ShapesAndElevation: Story = {
         <div className="hx:flex hx:flex-wrap hx:items-end hx:gap-6">
           {(
             [
-              ['none', '0', 'hx:rounded-none', 'Tables, separators'],
+              ['none', '0', 'hx:rounded-none', 'Tables, sheets, bars on a screen edge'],
               ['xs', '2px', 'hx:rounded-xs', 'Badges, checkboxes, kbd'],
               ['button', '3px', 'hx:rounded-button', 'Buttons'],
               ['sm', '4px', 'hx:rounded-sm', 'Fields'],
-              ['md', '6px', 'hx:rounded-md', 'Cards, menus'],
-              ['lg', '8px', 'hx:rounded-lg', 'Dialogs, drawers'],
+              ['md', '6px', 'hx:rounded-md', 'Cards, dialogs, menus'],
+              ['lg', '8px', 'hx:rounded-lg', 'Not used yet'],
             ] as const
           ).map(([name, value, className, use]) => (
             <div key={name} className="hx:flex hx:w-32 hx:flex-col hx:gap-2">
@@ -262,7 +262,7 @@ export const ShapesAndElevation: Story = {
             [
               ['e1', 'Cards', 'hx:shadow-e1 hx:rounded-md'],
               ['e2', 'Menus', 'hx:shadow-e2 hx:rounded-md'],
-              ['e3', 'Dialogs', 'hx:shadow-e3 hx:rounded-lg'],
+              ['e3', 'Dialogs, sheets', 'hx:shadow-e3 hx:rounded-md'],
             ] as const
           ).map(([name, use, className]) => (
             <div
