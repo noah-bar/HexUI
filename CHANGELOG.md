@@ -6,4 +6,5 @@
 - Swiss formatters: `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`,
   `formatPhone`, `isValidPostalCode`.
 - `Button` and `Input`, with the same API as HexUI_v1 (`startIcon`, `endIcon`, `loading`, `iconOnly`) and the hex-ui
-  look: 7 variants, sizes 32 / 40 / 48, the cube while loading, a lock on read-only inputs.
+  look: 7 variants, sizes 32 / 40 / 48, a spinner while loading, a lock on read-only inputs.
+- `Spinner`, with the same API as HexUI_v1 (`size`, `tone`, `label`): a Flame arc running around a hexagon.

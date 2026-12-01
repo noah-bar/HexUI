@@ -15,9 +15,9 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   around the shape: `outline` and `box-shadow` follow the box, not the hexagon.
 - **Components mirror HexUI_v1**: same component list, same names and props (`startIcon`, `endIcon`, `loading`,
   `iconOnly`…), one folder + one `.stories.tsx` each. Only the look comes from the brief. Build them one at a time,
-  when the user asks: so far only `Button` and `Input`.
-- Hexagon, Slash and Cube are not public components (the user's choice): each component that needs one draws it
-  itself (e.g. `button/LoadingCube.tsx`).
+  when the user asks: so far `Button`, `Input` and `Spinner`.
+- Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
+- No cube loader (the user's choice): loading is the `Spinner` (Flame arc around a hexagon), also used by `Button`.
 - Every component has a `.stories.tsx`. `npm test` runs unit tests and every story in Chromium with axe (a violation
   fails). Everything is written in English: code, comments, stories, docs and UI text.
 - Before handing work back: `npm run typecheck && npm run lint && npm test && npm run build`.
