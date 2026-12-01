@@ -29,6 +29,20 @@ export {
   type ButtonVariant,
 } from './components/button/Button';
 export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  dialogBackdropClassName,
+  dialogPopupClassName,
+  dialogSurfaceClassName,
+  type DialogContentProps,
+} from './components/dialog/Dialog';
+export {
   DataTable,
   DataTableBody,
   DataTableCaption,
