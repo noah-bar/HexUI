@@ -1,0 +1,148 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Eye, Mail, Search } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Button } from '../button/Button';
+import { Input } from './Input';
+
+const meta = {
+  title: 'Components/Input',
+  component: Input,
+  tags: ['autodocs'],
+  args: { placeholder: 'name@company.ch', 'aria-label': 'Email address' },
+  argTypes: {
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    startIcon: { control: false },
+    endIcon: { control: false },
+  },
+  // Fields sit on cards in real screens.
+  decorators: [
+    (Story) => (
+      <div className="hx:max-w-sm hx:rounded-md hx:bg-surface hx:p-6 hx:shadow-e1">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof Input>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** Label above (13 / 500), hint 12px below: a stand-in until the Field component exists. */
+function FormField({
+  label,
+  hint,
+  error,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  error?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className="hx:flex hx:flex-col hx:gap-1.5">
+      <span className="hx:text-13 hx:font-medium hx:text-fg-secondary">{label}</span>
+      {children}
+      {hint && <span className="hx:text-12 hx:text-fg-muted">{hint}</span>}
+      {error && <span className="hx:text-12 hx:text-error-text">{error}</span>}
+    </label>
+  );
+}
+
+export const Default: Story = {};
+
+export const WithLabel: Story = {
+  render: (args) => (
+    <FormField label="Email address">
+      <Input {...args} aria-label={undefined} type="email" />
+    </FormField>
+  ),
+};
+
+/** Error: 1.5px bordeaux border, and the message under the field. */
+export const Invalid: Story = {
+  args: { 'aria-invalid': true, defaultValue: 'invalid-address' },
+  render: (args) => (
+    <FormField label="Email address" error="Enter a valid email address.">
+      <Input {...args} aria-label={undefined} type="email" />
+    </FormField>
+  ),
+};
+
+export const WithIcons: Story = {
+  render: () => (
+    <div className="hx:flex hx:flex-col hx:gap-4">
+      <Input startIcon={<Search />} placeholder="Search clients" aria-label="Search clients" type="search" />
+      <Input endIcon={<Mail />} placeholder="name@company.ch" aria-label="Email" type="email" />
+      <Input startIcon={<Search />} endIcon={<Eye />} placeholder="Both sides" aria-label="Both sides" />
+      <Input startIcon={<Search />} aria-label="Invalid" aria-invalid defaultValue="pump 12" />
+      <Input startIcon={<Search />} placeholder="Disabled" aria-label="Disabled" disabled />
+    </div>
+  ),
+};
+
+export const Disabled: Story = {
+  args: { disabled: true, defaultValue: 'contact@hex-tech.ch' },
+};
+
+/** Read-only: Paper fill, dashed border, a lock. */
+export const ReadOnly: Story = {
+  render: () => (
+    <FormField label="UID number" hint="Taken from the commercial register.">
+      <Input readOnly defaultValue="CHE-123.456.789" className="hx:type-data" />
+    </FormField>
+  ),
+};
+
+/** sm 32 · md 40 · lg 48 (touch). */
+export const Sizes: Story = {
+  render: () => (
+    <div className="hx:flex hx:flex-col hx:gap-3">
+      <Input size="sm" aria-label="Small" placeholder="sm · 32" />
+      <Input aria-label="Medium" placeholder="md · 40" />
+      <Input size="lg" aria-label="Large" placeholder="lg · 48" />
+    </div>
+  ),
+};
+
+export const Types: Story = {
+  render: () => (
+    <div className="hx:flex hx:flex-col hx:gap-4">
+      <FormField label="Password">
+        <Input type="password" defaultValue="secret-password" />
+      </FormField>
+      <FormField label="Quantity">
+        <Input type="number" defaultValue={12} className="hx:type-data" />
+      </FormField>
+      <FormField label="Due date">
+        <Input type="date" defaultValue="2026-11-30" className="hx:type-data" />
+      </FormField>
+      <FormField label="Attachment">
+        <Input type="file" />
+      </FormField>
+    </div>
+  ),
+};
+
+/** A short form: fields stacked 16px apart, then Cancel on the left and the action on the right. */
+export const InForm: Story = {
+  render: () => (
+    <form className="hx:flex hx:flex-col hx:gap-4" onSubmit={(event) => event.preventDefault()}>
+      <FormField label="Company name">
+        <Input placeholder="Hex-Tech Sàrl" />
+      </FormField>
+      <FormField label="Billing email" hint="Shown on quotes and invoices.">
+        <Input type="email" placeholder="billing@company.ch" />
+      </FormField>
+      <FormField label="VAT number">
+        <Input placeholder="CHE-123.456.789" className="hx:type-data" />
+      </FormField>
+      <div className="hx:mt-2 hx:flex hx:justify-end hx:gap-3">
+        <Button type="button" variant="ghost">
+          Cancel
+        </Button>
+        <Button type="submit">Save client</Button>
+      </div>
+    </form>
+  ),
+};
