@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../table/Table';
 import { Panel } from './Panel';
 
 const meta = {
@@ -25,37 +26,32 @@ const rows = [
   { name: 'Billing redesign', owner: 'Finance team', amount: "8'750.00", due: '01.09.2026' },
 ];
 
-/** `hx:p-0`: the table runs edge to edge, and the corners still clip it. Amounts and dates in Geist Mono. */
-export const Table: Story = {
+/** `hx:p-0`: the table runs edge to edge, and the corners still clip it. */
+export const WithTable: Story = {
   render: (args) => (
     <Panel {...args} className="hx:max-w-2xl hx:p-0">
-      <table className="hx:w-full hx:border-collapse hx:text-start hx:text-14">
-        <thead className="hx:border-b hx:border-border-strong">
-          <tr>
-            {['Project', 'Owner', 'Amount (CHF)', 'Due date'].map((h, i) => (
-              <th
-                key={h}
-                className={`hx:px-4 hx:py-2.5 hx:type-label hx:font-medium hx:text-fg-muted ${i === 2 ? 'hx:text-end' : 'hx:text-start'}`}
-              >
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Project</TableHead>
+            <TableHead>Owner</TableHead>
+            <TableHead align="right">Amount (CHF)</TableHead>
+            <TableHead>Due date</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {rows.map((row) => (
-            <tr
-              key={row.name}
-              className="hx:border-t hx:border-border hx:first:border-t-0 hx:transition-colors hx:hover:bg-surface-hover"
-            >
-              <td className="hx:px-4 hx:py-3 hx:font-medium">{row.name}</td>
-              <td className="hx:px-4 hx:py-3 hx:text-fg-secondary">{row.owner}</td>
-              <td className="hx:px-4 hx:py-3 hx:text-end hx:type-data">{row.amount}</td>
-              <td className="hx:px-4 hx:py-3 hx:type-data">{row.due}</td>
-            </tr>
+            <TableRow key={row.name}>
+              <TableCell className="hx:font-medium">{row.name}</TableCell>
+              <TableCell className="hx:text-fg-secondary">{row.owner}</TableCell>
+              <TableCell align="right" className="hx:type-data">
+                {row.amount}
+              </TableCell>
+              <TableCell className="hx:type-data">{row.due}</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </Panel>
   ),
 };
