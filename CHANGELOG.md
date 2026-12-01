@@ -26,3 +26,10 @@
 - `Pagination`, with the same API as HexUI_v1: 32px buttons, the current page in Ink, numbers in Geist Mono.
   `getVisiblePages` now never exceeds `maxVisible` (ellipses included) and shows a page rather than an ellipsis that
   would hide only one; `maxVisible` defaults to 7.
+- `DataTable`, with the same API as HexUI_v1: sticky header, Django-style `ordering`, skip/limit pagination with a
+  `1–10 of 87` range (`rangeLabel`), loading and empty rows, `showCurrent`. In dark, the table header now uses the
+  surface color so a sticky header hides the rows below it.
+- `Skeleton`, with the same API as HexUI_v1: a shimmering placeholder on the new `--hx-skeleton` tokens, still under
+  reduced motion. `DataTable` loading rows now use it.
+- `Badge`, with the same API as HexUI_v1: 2px corners, the brief's status colors, a hexagonal `dot`. The `purple`
+  variant uses new `--hx-purple-*` tokens, outside the brief.
