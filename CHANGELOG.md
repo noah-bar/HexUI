@@ -18,3 +18,5 @@
 - `Checkbox`, with the same API as HexUI_v1: 16px, 2px corners, Flame when checked with an Ink check, indeterminate state.
 - `Radio` and `RadioGroup`, with the same API as HexUI_v1: a hexagon instead of a circle, with a hexagonal dot and a
   focus ring that follows the shape.
+- `Panel`, with the same API as HexUI_v1 (`render`): a white card with 6px corners and elevation e1. Stories use it
+  in place of their ad hoc cards.

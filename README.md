@@ -75,6 +75,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Input`               | `size`, `startIcon`, `endIcon`; a lock when read-only                                                                                                     |
 | `Textarea`            | native `textarea` props; same frame and states as `Input`, 3 lines, resizable                                                                             |
 | `Label`               | `required` (bordeaux asterisk); `htmlFor` or wrapping a control                                                                                           |
+| `Panel`               | `render` (change the element); a white card, 6px corners, elevation e1, 8px padding by default                                                            |
 | `Checkbox`            | Base UI props (`checked`, `indeterminate`, `onCheckedChange`…); Flame when checked, Ink check                                                             |
 | `Radio`, `RadioGroup` | Base UI props (`value`, `defaultValue`, `onValueChange`…); a hexagon, never a circle                                                                      |
 | Formats               | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                 |
