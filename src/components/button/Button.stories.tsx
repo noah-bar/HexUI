@@ -126,7 +126,7 @@ export const Disabled: Story = {
   ),
 };
 
-/** `loading`: the cube replaces the start icon; the button is disabled but keeps the focus. Click to try. */
+/** `loading`: the spinner replaces the start icon; the button is disabled but keeps the focus. Click to try. */
 export const Loading: Story = {
   render: function Render(args) {
     const [saving, setSaving] = useState(false);

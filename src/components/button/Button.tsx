@@ -2,7 +2,7 @@ import { Button as BaseButton } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
-import { LoadingCube } from './LoadingCube';
+import { Spinner } from '../spinner/Spinner';
 
 export const buttonVariants = cva(
   [
@@ -86,7 +86,7 @@ export type ButtonProps = ComponentProps<typeof BaseButton> &
     /** Icon after the label, such as the chevron of a menu button. */
     endIcon?: ReactNode;
     /**
-     * The cube in place of the start icon; the button is disabled until it is done (e.g. while saving), but keeps
+     * A spinner in place of the start icon; the button is disabled until it is done (e.g. while saving), but keeps
      * the focus. Change the label to a present participle meanwhile: “Sending…”, “Saving…”.
      */
     loading?: boolean;
@@ -101,8 +101,6 @@ const iconOnlyClassName = {
   always: 'hx:aspect-square hx:px-0',
   mobile: 'hx:max-sm:aspect-square hx:max-sm:px-0',
 };
-
-const cubeSizes: Record<ButtonSize, number> = { sm: 14, md: 16, lg: 18 };
 
 /**
  * Heights sm 32 / md 40 / lg 48 (lg is the touch size: ≥ 44px targets). Label: a verb and an object — “Create an
@@ -135,7 +133,8 @@ export function Button({
       data-variant={variant ?? 'primary'}
       {...props}
     >
-      {loading ? <LoadingCube size={cubeSizes[size ?? 'md']} /> : startIcon}
+      {/* The button's `[&_svg]:size-*` rule sizes the spinner like an icon: 14 / 16 / 18. */}
+      {loading ? <Spinner tone="current" /> : startIcon}
       {iconOnlyMode ? (
         <span className={iconOnlyMode === 'always' ? 'hx:sr-only' : 'hx:max-sm:sr-only'}>{children}</span>
       ) : (
