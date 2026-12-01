@@ -51,6 +51,25 @@ export const Steppers: Story = {
   ),
 };
 
+/** The label targets the input, not the − button: clicking it focuses the value and hovering + leaves − alone. */
+export const LabelTargetsInput: Story = {
+  tags: ['!autodocs'],
+  render: () => (
+    <FormField label="Quantity">
+      <InputNumber defaultValue={12} showSteppers />
+    </FormField>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('textbox', { name: 'Quantity' });
+    await userEvent.click(canvas.getByText('Quantity'));
+    await expect(input).toHaveFocus();
+    await expect(input).toHaveValue('12');
+    await userEvent.hover(canvas.getByRole('button', { name: 'Increase' }));
+    await expect(canvas.getByRole('button', { name: 'Decrease' }).matches(':hover')).toBe(false);
+  },
+};
+
 /** `decimalPlaces` controls the fixed number of digits after the decimal separator. */
 export const Decimals: Story = {
   render: () => (
