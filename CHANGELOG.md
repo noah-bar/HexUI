@@ -41,3 +41,5 @@
 - `Select`, `Menu` and `DropdownMenu`, with the same API as HexUI_v1. Popups are floating containers (6px, elevation
   e2) and open as a square bottom sheet on mobile with `mobile="sheet"`. The select trigger is a field (40px, with
   `size`); checks are Flame, the radio item is a hexagon. Adds the internal `CheckIcon` and `ChevronDownIcon`.
+- `Autocomplete`, with the same API as HexUI_v1: the input is a field (40px, with `size`) with a clear button, the
+  popup a floating container (6px, e2), and `AutocompleteStatus` shows the `Spinner` while loading.

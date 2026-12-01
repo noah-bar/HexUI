@@ -84,6 +84,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Dialog` and parts       | Base UI props (`open`, `onOpenChange`, `defaultOpen`…); 6px corners, elevation e3, footer with Cancel left and the action right                                  |
 | `Sheet` and parts        | `side` (`right` default, `left`, `top`, `bottom`), `size` (`sm`, `md`, `lg`, `full`); fixed header and footer around a scrolling `SheetBody`, `SheetCloseButton` |
 | `Select` and parts       | Base UI props (`items`, `value`, `onValueChange`…); trigger `size` (sm / md / lg, like `Input`); `mobile="sheet"`, `sheetTitle`                                  |
+| `Autocomplete` and parts | Base UI props (`items`, `filter`, `autoHighlight`…); input `size`, `clearable`; `AutocompleteStatus` with `loading` (the Spinner), `AutocompleteEmpty`           |
 | `Menu` and parts         | items with `variant="danger"`, checkbox and radio items (a hexagon), submenus, `MenuShortcut`; `mobile="sheet"`                                                  |
 | `DropdownMenu` and parts | the same parts as `Menu`, with shadcn/ui names                                                                                                                   |
 | `Checkbox`               | Base UI props (`checked`, `indeterminate`, `onCheckedChange`…); Flame when checked, Ink check                                                                    |

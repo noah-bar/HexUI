@@ -15,7 +15,7 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   around the shape: `outline` and `box-shadow` follow the box, not the hexagon.
 - **Components mirror HexUI_v1**: same component list, same names and props (`startIcon`, `endIcon`, `loading`,
   `iconOnly`…), one folder + one `.stories.tsx` each. Only the look comes from the brief. Build them one at a time,
-  when the user asks: so far `Badge`, `Button`, `Checkbox`, `DataTable`, `Dialog`, `DropdownMenu`, `Input`,
+  when the user asks: so far `Autocomplete`, `Badge`, `Button`, `Checkbox`, `DataTable`, `Dialog`, `DropdownMenu`, `Input`,
   `InputNumber`, `Label`, `Menu`, `Pagination`, `Panel`, `Radio`, `Select`, `Sheet`, `Skeleton`, `Spinner`, `Table` and `Textarea`.
 - Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
 - Button variant `primary-outline` replaces v1's `primary-soft` (the user's choice): built like `danger`, in Flame.
