@@ -20,6 +20,7 @@ export { useMediaQuery } from './hooks/useMediaQuery';
 export { themeScript, useTheme, type ResolvedTheme, type Theme, type UseThemeResult } from './hooks/useTheme';
 
 // Components
+export { Badge, badgeVariants, type BadgeProps } from './components/badge/Badge';
 export {
   Button,
   buttonVariants,
@@ -27,6 +28,27 @@ export {
   type ButtonSize,
   type ButtonVariant,
 } from './components/button/Button';
+export {
+  DataTable,
+  DataTableBody,
+  DataTableCaption,
+  DataTableCell,
+  DataTableEmpty,
+  DataTableFooter,
+  DataTableHead,
+  DataTableHeader,
+  DataTableRow,
+  DataTableSortableHead,
+  nextOrdering,
+  type DataTableBodyProps,
+  type DataTableCellProps,
+  type DataTableEmptyProps,
+  type DataTableHeadProps,
+  type DataTablePage,
+  type DataTableProps,
+  type DataTableRowProps,
+  type DataTableSortableHeadProps,
+} from './components/data-table/DataTable';
 export { Input, type InputProps, type InputSize } from './components/input/Input';
 export { Checkbox, type CheckboxProps } from './components/checkbox/Checkbox';
 export { Label, type LabelProps } from './components/label/Label';
@@ -52,4 +74,5 @@ export {
 } from './components/table/Table';
 export { Textarea, type TextareaProps } from './components/textarea/Textarea';
 export { InputNumber, type InputNumberProps, type InputNumberSize } from './components/input-number/InputNumber';
+export { Skeleton, type SkeletonProps } from './components/skeleton/Skeleton';
 export { Spinner, spinnerVariants, type SpinnerProps } from './components/spinner/Spinner';
