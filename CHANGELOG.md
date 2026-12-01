@@ -12,3 +12,6 @@
   a `suffix` block: values in Geist Mono, Swiss grouping with `locale="de-CH"`.
 - `Label`, with the same API as HexUI_v1 (`required`): 13 / 500 Graphite, linked with `htmlFor` or wrapping a control.
 - `Textarea`, with the same API as HexUI_v1: the `Input` frame and states, 3 lines high, resizable vertically.
+- `Button` corners are 3px (`hx:rounded-button`, a new radius token), one pixel tighter than fields.
+- `Button` pressed state: a slight scale-down (97%) instead of a 1px push and an inset bar at the top.
+- `Button` `primary-soft` renamed `primary-outline`, and built like `danger`, on the surface with a light Flame border that darkens on hover.
