@@ -16,10 +16,12 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
 - **Components mirror HexUI_v1**: same component list, same names and props (`startIcon`, `endIcon`, `loading`,
   `iconOnly`…), one folder + one `.stories.tsx` each. Only the look comes from the brief. Build them one at a time,
   when the user asks: so far `Button`, `Checkbox`, `Input`,
-  `InputNumber`, `Label`, `Panel`, `Radio`, `Spinner` and `Textarea`.
+  `InputNumber`, `Label`, `Panel`, `Radio`, `Spinner`, `Table` and `Textarea`.
 - Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
 - Button variant `primary-outline` replaces v1's `primary-soft` (the user's choice): built like `danger`, in Flame.
 - Buttons use `hx:rounded-button` (3px), fields `hx:rounded-sm` (4px): the user's choice, it overrides the brief.
+- Table header: an Ink band in light, Paper titles and rule without background in dark (the user's choice), set by
+  the `--hx-table-head*` tokens.
 - No cube loader (the user's choice): loading is the `Spinner` (Flame arc around a hexagon), also used by `Button`.
 - A card is the `Panel` component (stories included), never an ad hoc `rounded-md bg-surface shadow-e1` div.
 - Every visible label is the `Label` component (stories included), linked with `htmlFor`; never a bare `<span>` or

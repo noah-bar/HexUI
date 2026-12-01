@@ -20,3 +20,6 @@
   focus ring that follows the shape.
 - `Panel`, with the same API as HexUI_v1 (`render`): a white card with 6px corners and elevation e1. Stories use it
   in place of their ad hoc cards.
+- `Table` (`TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`,
+  `TableEmpty`), with the same API as HexUI_v1: an Ink header band in light (Paper titles and rule over no
+  background in dark), sortable columns, selected rows in pale Flame, a Flame bar on the current row, compact density.

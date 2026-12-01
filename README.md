@@ -73,6 +73,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Spinner`             | `size` (xs 12 → xl 40), `tone` (`accent`, `muted`, `current`), `label`; a Flame arc around a hexagon                                                      |
 | `InputNumber`         | v1 props (`decimalPlaces`, `required`, `showSteppers`, `align`, `min`, `max`, `step`, `locale`, `format`…), plus `size` and a `suffix` block (`CHF`, `%`) |
 | `Input`               | `size`, `startIcon`, `endIcon`; a lock when read-only                                                                                                     |
+| `Table` and parts     | `density`; rows `selected`, `current`; heads `align`, `sortDirection`, `onSort`; `TableEmpty`, `TableCaption`                                             |
 | `Textarea`            | native `textarea` props; same frame and states as `Input`, 3 lines, resizable                                                                             |
 | `Label`               | `required` (bordeaux asterisk); `htmlFor` or wrapping a control                                                                                           |
 | `Panel`               | `render` (change the element); a white card, 6px corners, elevation e1, 8px padding by default                                                            |
