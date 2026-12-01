@@ -114,6 +114,7 @@
   /* Radii: tight corners, no circles. `hex` is a shape, see the `shape-hex` utility. */
   --radius-*: initial;
   --radius-xs: 2px;
+  --radius-button: 3px; /* buttons only: a hair tighter than fields (user's choice) */
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
@@ -177,6 +178,8 @@
   --hx-primary-soft-pressed: #ffc6aa;
   --hx-primary-soft-fg: #b83d10;
   --hx-primary-soft-fg-pressed: #923214;
+  --hx-primary-outline-border: #fca176; /* Flame 300, like the danger button's pink border */
+  --hx-primary-outline-border-hover: #b83d10;
   /* Flame as a mark on a surface: active tab bar, slashes, checkmarks, switch on. Never body text. */
   --hx-accent: #f25a24;
 
@@ -222,7 +225,6 @@
   --hx-e1: 0 1px 2px rgba(30, 29, 27, 0.08), 0 0 0 1px rgba(30, 29, 27, 0.06);
   --hx-e2: 0 6px 16px rgba(30, 29, 27, 0.1), 0 0 0 1px rgba(30, 29, 27, 0.04);
   --hx-e3: 0 20px 44px rgba(30, 29, 27, 0.18);
-  --hx-pressed-inset: inset 0 2px 0 rgba(30, 29, 27, 0.28);
   --hx-overlay: rgba(30, 29, 27, 0.48);
 
   color-scheme: light;
@@ -270,6 +272,8 @@
   --hx-primary-soft-pressed: rgba(242, 90, 36, 0.3);
   --hx-primary-soft-fg: #f7794a;
   --hx-primary-soft-fg-pressed: #fca176;
+  --hx-primary-outline-border: rgba(247, 121, 74, 0.5);
+  --hx-primary-outline-border-hover: #f7794a;
   --hx-accent: #f25a24;
 
   /* Secondary inverts: Paper fill, Ink text. */
@@ -307,7 +311,6 @@
   --hx-e1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px #3a3733;
   --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #3a3733;
   --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #3a3733;
-  --hx-pressed-inset: inset 0 2px 0 rgba(0, 0, 0, 0.32);
   --hx-overlay: rgba(0, 0, 0, 0.6);
 
   color-scheme: dark;
@@ -354,6 +357,8 @@
   --color-primary-soft-pressed: var(--hx-primary-soft-pressed);
   --color-primary-soft-fg: var(--hx-primary-soft-fg);
   --color-primary-soft-fg-pressed: var(--hx-primary-soft-fg-pressed);
+  --color-primary-outline-border: var(--hx-primary-outline-border);
+  --color-primary-outline-border-hover: var(--hx-primary-outline-border-hover);
   --color-accent: var(--hx-accent);
 
   --color-secondary: var(--hx-secondary);
@@ -392,7 +397,6 @@
   --shadow-e2: var(--hx-e2);
   --shadow-e3: var(--hx-e3);
   --shadow-focus: var(--hx-focus-ring);
-  --inset-shadow-pressed: var(--hx-pressed-inset);
 }
 
 /* ---------------------------------------------------------------------------

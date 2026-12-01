@@ -7,7 +7,7 @@ const twMerge = extendTailwindMerge<'type'>({
   extend: {
     theme: {
       text: ['display', 'h1', 'h2', 'h3', 'body-lg', 'body', 'small', 'label', '12', '13', '14'],
-      radius: ['xs', 'sm', 'md', 'lg', 'pill'],
+      radius: ['xs', 'button', 'sm', 'md', 'lg', 'pill'],
       shadow: ['e1', 'e2', 'e3', 'focus'],
     },
     classGroups: {

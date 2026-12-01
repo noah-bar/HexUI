@@ -12,7 +12,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'primary-soft', 'secondary', 'outline', 'ghost', 'danger', 'danger-solid'],
+      options: ['primary', 'primary-outline', 'secondary', 'outline', 'ghost', 'danger', 'danger-solid'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     iconOnly: { control: 'inline-radio', options: [false, true, 'mobile'] },
@@ -28,14 +28,14 @@ const row = 'hx:flex hx:flex-wrap hx:items-center hx:gap-3';
 
 export const Primary: Story = {};
 
-/** One Primary per view at most; Primary soft for repeated actions; Outline next to a Primary. */
+/** One Primary per view at most; Primary outline for repeated actions; Outline next to a Primary. */
 export const Variants: Story = {
   render: (args) => (
     <div className={row}>
       <Button {...args} variant="primary">
         Create invoice
       </Button>
-      <Button {...args} variant="primary-soft">
+      <Button {...args} variant="primary-outline">
         Send reminder
       </Button>
       <Button {...args} variant="secondary">
@@ -115,7 +115,7 @@ export const IconOnly: Story = {
 export const Disabled: Story = {
   render: (args) => (
     <div className={row}>
-      {(['primary', 'primary-soft', 'secondary', 'outline', 'ghost', 'danger', 'danger-solid'] as const).map(
+      {(['primary', 'primary-outline', 'secondary', 'outline', 'ghost', 'danger', 'danger-solid'] as const).map(
         (variant) => (
           <Button key={variant} {...args} variant={variant} disabled>
             {variant}

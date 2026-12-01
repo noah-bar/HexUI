@@ -9,10 +9,10 @@ export const buttonVariants = cva(
     'hx:inline-flex hx:shrink-0 hx:items-center hx:justify-center hx:gap-2 hx:whitespace-nowrap hx:select-none',
     // Every variant has a 1px border (transparent when unseen), so all sizes line up and
     // filled buttons keep a visible frame in Windows high contrast mode.
-    'hx:rounded-sm hx:border hx:border-transparent hx:cursor-pointer',
-    'hx:transition-[background-color,border-color,color,translate] hx:duration-100',
-    // Pressed: a 1px push down. The inset shadow (filled variants) composes with the focus ring.
-    'hx:active:translate-y-px',
+    'hx:rounded-button hx:border hx:border-transparent hx:cursor-pointer',
+    'hx:transition-[background-color,border-color,color,scale] hx:duration-100 hx:ease-out',
+    // Pressed: the button gives way a little (97%), and a filled one goes back from its hover shade to its base color.
+    'hx:active:scale-[0.97]',
     // Keyboard focus: white gap + Ink ring (inverted in dark), drawn as shadows so it follows the radius.
     'hx:outline-2 hx:outline-offset-2 hx:outline-transparent hx:focus-visible:shadow-focus',
     // Disabled (and loading) buttons ignore the pointer, so no hover or press state shows.
@@ -26,18 +26,19 @@ export const buttonVariants = cva(
         /** One per view at most. Text on Flame is always Ink. */
         primary: [
           'hx:bg-primary hx:font-semibold hx:text-primary-fg',
-          'hx:hover:bg-primary-hover hx:active:bg-primary hx:active:inset-shadow-pressed',
+          'hx:hover:bg-primary-hover hx:active:bg-primary',
         ],
         /** Repeated actions (one per row), recommended alternatives. Never in a view without a Primary. */
-        'primary-soft': [
-          'hx:bg-primary-soft hx:font-semibold hx:text-primary-soft-fg',
-          'hx:hover:bg-primary-soft-hover hx:active:bg-primary-soft-pressed hx:active:text-primary-soft-fg-pressed',
-          'hx:data-popup-open:bg-primary-soft-pressed',
+        'primary-outline': [
+          // Built like Danger: surface, a light Flame border that darkens on hover, Flame 700 text.
+          'hx:border-primary-outline-border hx:bg-surface hx:font-semibold hx:text-primary-soft-fg',
+          'hx:hover:border-primary-outline-border-hover hx:hover:bg-primary-soft hx:active:bg-primary-soft-hover',
+          'hx:data-popup-open:border-primary-outline-border-hover hx:data-popup-open:bg-primary-soft',
         ],
         /** Strong action that is not the priority. Next to a Primary, prefer Outline. */
         secondary: [
           'hx:bg-secondary hx:font-medium hx:text-secondary-fg',
-          'hx:hover:bg-secondary-hover hx:active:bg-secondary hx:active:inset-shadow-pressed',
+          'hx:hover:bg-secondary-hover hx:active:bg-secondary',
           'hx:data-popup-open:bg-secondary-hover',
         ],
         /** Tertiary, toolbars. */
@@ -60,7 +61,7 @@ export const buttonVariants = cva(
         /** Filled: only in the final confirmation of a deletion. */
         'danger-solid': [
           'hx:bg-danger hx:font-semibold hx:text-danger-fg',
-          'hx:hover:bg-danger-hover hx:active:bg-danger hx:active:inset-shadow-pressed',
+          'hx:hover:bg-danger-hover hx:active:bg-danger',
         ],
       },
       size: {

@@ -224,7 +224,8 @@ export const ShapesAndElevation: Story = {
             [
               ['none', '0', 'hx:rounded-none', 'Tables, separators'],
               ['xs', '2px', 'hx:rounded-xs', 'Badges, checkboxes, kbd'],
-              ['sm', '4px', 'hx:rounded-sm', 'Buttons, fields'],
+              ['button', '3px', 'hx:rounded-button', 'Buttons'],
+              ['sm', '4px', 'hx:rounded-sm', 'Fields'],
               ['md', '6px', 'hx:rounded-md', 'Cards, menus'],
               ['lg', '8px', 'hx:rounded-lg', 'Dialogs, drawers'],
             ] as const
