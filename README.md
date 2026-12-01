@@ -67,16 +67,18 @@ prefer the semantic tokens.
 
 Same API as HexUI_v1, with the hex-ui look. So far:
 
-| Component     | Props                                                                                                                                                     |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`      | `variant`, `size` (sm 32 / md 40 / lg 48), `startIcon`, `endIcon`, `loading` (the spinner), `iconOnly` (`true` or `'mobile'`)                             |
-| `Spinner`     | `size` (xs 12 → xl 40), `tone` (`accent`, `muted`, `current`), `label`; a Flame arc around a hexagon                                                      |
-| `InputNumber` | v1 props (`decimalPlaces`, `required`, `showSteppers`, `align`, `min`, `max`, `step`, `locale`, `format`…), plus `size` and a `suffix` block (`CHF`, `%`) |
-| `Input`       | `size`, `startIcon`, `endIcon`; a lock when read-only                                                                                                     |
-| `Textarea`    | native `textarea` props; same frame and states as `Input`, 3 lines, resizable                                                                             |
-| `Label`       | `required` (bordeaux asterisk); `htmlFor` or wrapping a control                                                                                           |
-| Formats       | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                 |
-| Hooks         | `useTheme`, `themeScript`, `useMediaQuery`, `useDebouncedValue`, `cn`                                                                                     |
+| Component             | Props                                                                                                                                                     |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`              | `variant`, `size` (sm 32 / md 40 / lg 48), `startIcon`, `endIcon`, `loading` (the spinner), `iconOnly` (`true` or `'mobile'`)                             |
+| `Spinner`             | `size` (xs 12 → xl 40), `tone` (`accent`, `muted`, `current`), `label`; a Flame arc around a hexagon                                                      |
+| `InputNumber`         | v1 props (`decimalPlaces`, `required`, `showSteppers`, `align`, `min`, `max`, `step`, `locale`, `format`…), plus `size` and a `suffix` block (`CHF`, `%`) |
+| `Input`               | `size`, `startIcon`, `endIcon`; a lock when read-only                                                                                                     |
+| `Textarea`            | native `textarea` props; same frame and states as `Input`, 3 lines, resizable                                                                             |
+| `Label`               | `required` (bordeaux asterisk); `htmlFor` or wrapping a control                                                                                           |
+| `Checkbox`            | Base UI props (`checked`, `indeterminate`, `onCheckedChange`…); Flame when checked, Ink check                                                             |
+| `Radio`, `RadioGroup` | Base UI props (`value`, `defaultValue`, `onValueChange`…); a hexagon, never a circle                                                                      |
+| Formats               | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                 |
+| Hooks                 | `useTheme`, `themeScript`, `useMediaQuery`, `useDebouncedValue`, `cn`                                                                                     |
 
 ## Development
 

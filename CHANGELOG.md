@@ -15,3 +15,6 @@
 - `Button` corners are 3px (`hx:rounded-button`, a new radius token), one pixel tighter than fields.
 - `Button` pressed state: a slight scale-down (97%) instead of a 1px push and an inset bar at the top.
 - `Button` `primary-soft` renamed `primary-outline`, and built like `danger`, on the surface with a light Flame border that darkens on hover.
+- `Checkbox`, with the same API as HexUI_v1: 16px, 2px corners, Flame when checked with an Ink check, indeterminate state.
+- `Radio` and `RadioGroup`, with the same API as HexUI_v1: a hexagon instead of a circle, with a hexagonal dot and a
+  focus ring that follows the shape.
