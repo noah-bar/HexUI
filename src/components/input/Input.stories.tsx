@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Eye, Mail, Search } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { cloneElement, useId, type ReactElement } from 'react';
 import { Button } from '../button/Button';
+import { Label } from '../label/Label';
 import { Input } from './Input';
 
 const meta = {
@@ -27,7 +28,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Label above (13 / 500), hint 12px below: a stand-in until the Field component exists. */
+/** Label above, hint 12px below: a stand-in until the Field component exists. */
 function FormField({
   label,
   hint,
@@ -37,15 +38,16 @@ function FormField({
   label: string;
   hint?: string;
   error?: string;
-  children: ReactNode;
+  children: ReactElement<{ id?: string }>;
 }) {
+  const id = useId();
   return (
-    <label className="hx:flex hx:flex-col hx:gap-1.5">
-      <span className="hx:text-13 hx:font-medium hx:text-fg-secondary">{label}</span>
-      {children}
+    <div className="hx:flex hx:flex-col hx:gap-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      {cloneElement(children, { id })}
       {hint && <span className="hx:text-12 hx:text-fg-muted">{hint}</span>}
       {error && <span className="hx:text-12 hx:text-error-text">{error}</span>}
-    </label>
+    </div>
   );
 }
 

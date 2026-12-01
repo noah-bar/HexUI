@@ -1,7 +1,8 @@
 import { Field as BaseField } from '@base-ui/react/field';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ReactNode } from 'react';
+import { cloneElement, useId, type ReactElement } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
+import { Label } from '../label/Label';
 import { InputNumber } from './InputNumber';
 
 const meta = {
@@ -20,14 +21,21 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Label above (13 / 500), hint 12px below: a stand-in until the Field component exists. */
-function FormField({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+/** Label above, hint 12px below: a stand-in until the Field component exists. `id` goes on the Root, Base UI puts it on the input. */
+function FormField({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: ReactElement<{ id?: string }>;
+}) {
+  const id = useId();
   return (
     <div className="hx:flex hx:flex-col hx:gap-1.5">
-      <label className="hx:flex hx:flex-col hx:gap-1.5">
-        <span className="hx:text-13 hx:font-medium hx:text-fg-secondary">{label}</span>
-        {children}
-      </label>
+      <Label htmlFor={id}>{label}</Label>
+      {cloneElement(children, { id })}
       {hint && <span className="hx:text-12 hx:text-fg-muted">{hint}</span>}
     </div>
   );
