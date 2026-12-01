@@ -29,6 +29,23 @@ export {
   type ButtonVariant,
 } from './components/button/Button';
 export {
+  Autocomplete,
+  AutocompleteCollection,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+  AutocompleteSeparator,
+  AutocompleteStatus,
+  useAutocompleteFilter,
+  type AutocompleteContentProps,
+  type AutocompleteInputProps,
+  type AutocompleteStatusProps,
+} from './components/autocomplete/Autocomplete';
+export {
   Select,
   SelectContent,
   SelectGroup,
