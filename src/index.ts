@@ -32,6 +32,23 @@ export { Checkbox, type CheckboxProps } from './components/checkbox/Checkbox';
 export { Label, type LabelProps } from './components/label/Label';
 export { Panel, type PanelProps } from './components/panel/Panel';
 export { Radio, RadioGroup, type RadioProps } from './components/radio/Radio';
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableEmpty,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+  type SortDirection,
+  type TableCellProps,
+  type TableEmptyProps,
+  type TableHeadProps,
+  type TableProps,
+  type TableRowProps,
+} from './components/table/Table';
 export { Textarea, type TextareaProps } from './components/textarea/Textarea';
 export { InputNumber, type InputNumberProps, type InputNumberSize } from './components/input-number/InputNumber';
 export { Spinner, spinnerVariants, type SpinnerProps } from './components/spinner/Spinner';

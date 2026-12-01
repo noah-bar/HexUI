@@ -152,6 +152,11 @@
   --hx-surface-pressed: #dedbd3;
   --hx-surface-disabled: #eeece7;
   --hx-surface-selected: #fff3ed; /* selected table row */
+  /* Table header: an Ink band in light (the user's choice), titles and rule in Paper over no background in dark. */
+  --hx-table-head: #1e1d1b;
+  --hx-table-head-fg: #f7f6f3;
+  --hx-table-head-rule: #1e1d1b;
+  --hx-table-head-hover: rgba(247, 246, 243, 0.12);
   --hx-surface-inverse: #1e1d1b;
   --hx-fg-inverse: #f7f6f3;
 
@@ -250,6 +255,10 @@
   --hx-surface-pressed: #514d47;
   --hx-surface-disabled: #2a2825;
   --hx-surface-selected: rgba(242, 90, 36, 0.14);
+  --hx-table-head: transparent;
+  --hx-table-head-fg: #f7f6f3;
+  --hx-table-head-rule: #f7f6f3;
+  --hx-table-head-hover: #3a3733;
   --hx-surface-inverse: #f7f6f3;
   --hx-fg-inverse: #1e1d1b;
 
@@ -336,6 +345,10 @@
   --color-surface-pressed: var(--hx-surface-pressed);
   --color-surface-disabled: var(--hx-surface-disabled);
   --color-surface-selected: var(--hx-surface-selected);
+  --color-table-head: var(--hx-table-head);
+  --color-table-head-fg: var(--hx-table-head-fg);
+  --color-table-head-rule: var(--hx-table-head-rule);
+  --color-table-head-hover: var(--hx-table-head-hover);
   --color-surface-inverse: var(--hx-surface-inverse);
 
   --color-border: var(--hx-border);

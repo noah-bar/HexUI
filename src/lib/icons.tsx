@@ -48,3 +48,13 @@ export function PlusIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/** Two carets; the one that does not apply to the current sort direction fades. */
+export function SortIcon({ direction, ...props }: IconProps & { direction: 'ascending' | 'descending' | 'none' }) {
+  return (
+    <Icon {...props}>
+      <path d="m7 9 5-5 5 5" className={direction === 'descending' ? 'hx:opacity-30' : undefined} />
+      <path d="m7 15 5 5 5-5" className={direction === 'ascending' ? 'hx:opacity-30' : undefined} />
+    </Icon>
+  );
+}
