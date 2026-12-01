@@ -37,3 +37,4 @@
   `hx-app` base on the popup so a portaled dialog keeps Geist and the icon stroke.
 - `Sheet`, with the same API as HexUI_v1: square corners and elevation e3, header
   and footer separated by a rule around a scrolling body, and the `hx-app` base on the panel.
+- `Dialog` corners go from 8px to 6px, like `Panel`: every floating container is 6px, edge-attached ones are square.

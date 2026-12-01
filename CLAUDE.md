@@ -24,7 +24,9 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   the `--hx-table-head*` tokens.
 - No cube loader (the user's choice): loading is the `Spinner` (Flame arc around a hexagon), also used by `Button`.
 - Dialog footers: Cancel is a `ghost` button on the left, the action on the right; `danger-solid` only there.
-- Sheets have square corners (the user's choice, it overrides the brief's 8px for drawers).
+- Radii (the user's choice, it overrides the brief's 8px for modals and drawers): anything attached to a screen edge
+  (Sheet, sidebars, top bars) is square; every floating container (Panel, Dialog, menus, popovers) is 6px
+  (`hx:rounded-md`); controls stay at 2px (badge), 3px (button), 4px (field).
 - A card is the `Panel` component (stories included), never an ad hoc `rounded-md bg-surface shadow-e1` div.
 - Every visible label is the `Label` component (stories included), linked with `htmlFor`; never a bare `<span>` or
   `<label>`.

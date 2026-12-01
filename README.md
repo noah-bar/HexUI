@@ -81,7 +81,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Panel`               | `render` (change the element); a white card, 6px corners, elevation e1, 8px padding by default                                                                   |
 | `Pagination`          | `page`, `totalPages`, `onPageChange`, `maxVisible` (default 7), localizable labels; `getVisiblePages`                                                            |
 | `DataTable` and parts | `ordering` (Django style) / `onOrderingChange`, `pagination` / `onSkipChange`, `rangeLabel`, `showCurrent`; sticky header, loading and empty rows                |
-| `Dialog` and parts    | Base UI props (`open`, `onOpenChange`, `defaultOpen`…); 8px corners, elevation e3, footer with Cancel left and the action right                                  |
+| `Dialog` and parts    | Base UI props (`open`, `onOpenChange`, `defaultOpen`…); 6px corners, elevation e3, footer with Cancel left and the action right                                  |
 | `Sheet` and parts     | `side` (`right` default, `left`, `top`, `bottom`), `size` (`sm`, `md`, `lg`, `full`); fixed header and footer around a scrolling `SheetBody`, `SheetCloseButton` |
 | `Checkbox`            | Base UI props (`checked`, `indeterminate`, `onCheckedChange`…); Flame when checked, Ink check                                                                    |
 | `Radio`, `RadioGroup` | Base UI props (`value`, `defaultValue`, `onValueChange`…); a hexagon, never a circle                                                                             |
