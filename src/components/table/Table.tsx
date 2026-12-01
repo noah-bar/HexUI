@@ -14,17 +14,14 @@ export type TableProps = ComponentProps<'table'> & {
 export function Table({ density = 'comfortable', className, ...props }: TableProps) {
   return (
     <div className="hx:w-full hx:overflow-x-auto">
-      <table
-        data-density={density}
-        className={cn(
-          'hx:group/table hx:w-full hx:caption-bottom hx:border-collapse hx:text-start hx:text-14 hx:text-fg hx:tabular-nums',
-          className,
-        )}
-        {...props}
-      />
+      <table data-density={density} className={cn(tableClassName, className)} {...props} />
     </div>
   );
 }
+
+/** @internal Shared with DataTable. */
+export const tableClassName =
+  'hx:group/table hx:w-full hx:caption-bottom hx:border-collapse hx:text-start hx:text-14 hx:text-fg hx:tabular-nums';
 
 /** An Ink band in light; in dark, Paper titles over a Paper rule, without background. */
 export function TableHeader({ className, ...props }: ComponentProps<'thead'>) {
