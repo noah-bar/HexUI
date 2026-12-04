@@ -134,3 +134,42 @@ export function FileIcon(props: IconProps) {
     </Icon>
   );
 }
+
+// Status icons: a hexagon (flat top, like the logo) where Lucide draws a circle.
+const STATUS_HEXAGON = 'M21 12l-4.5 7.79h-9L3 12l4.5-7.79h9Z';
+
+export function SuccessIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d={STATUS_HEXAGON} />
+      <path d="m8.5 12 2.5 2.5 4.5-5" />
+    </Icon>
+  );
+}
+
+export function ErrorIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d={STATUS_HEXAGON} />
+      <path d="m14.5 9.5-5 5M9.5 9.5l5 5" />
+    </Icon>
+  );
+}
+
+export function WarningIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M10.27 3.98a2 2 0 0 1 3.46 0l8 13.85A2 2 0 0 1 20 20.83H4a2 2 0 0 1-1.73-3l8-13.85Z" />
+      <path d="M12 9v4M12 17h.01" />
+    </Icon>
+  );
+}
+
+export function InfoIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d={STATUS_HEXAGON} />
+      <path d="M12 16v-4M12 8h.01" />
+    </Icon>
+  );
+}
