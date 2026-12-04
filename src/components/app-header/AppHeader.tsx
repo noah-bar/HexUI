@@ -1,0 +1,44 @@
+import { useRender } from '@base-ui/react/use-render';
+import type { ComponentProps } from 'react';
+import { cn } from '../../lib/cn';
+
+/**
+ * The bar across the top of an application, as on the Hex-Tech site: the surface, Ink text, a rule underneath, square
+ * corners (it is attached to the edge). With a sidebar, make it the first child of `SidebarProvider` (so a
+ * `SidebarTrigger` can go in it): the sidebar and page headers then stick below it. Use `ghost` buttons in it.
+ */
+export function AppHeader({ className, ...props }: ComponentProps<'header'>) {
+  return (
+    <header
+      data-hx-app-header=""
+      className={cn(
+        'hx:sticky hx:top-0 hx:z-20 hx:flex hx:h-(--hx-header-height) hx:w-full hx:shrink-0 hx:items-center hx:gap-1 hx:px-2',
+        'hx:border-b hx:border-border hx:bg-surface hx:text-14 hx:text-fg hx:[&_button]:min-w-0',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** The product name and logo, usually a link to the home page: pass `href`, or `render` for a router Link. */
+export function AppHeaderBrand({ className, render, ...props }: useRender.ComponentProps<'a'>) {
+  return useRender({
+    defaultTagName: 'a',
+    render,
+    props: {
+      ...props,
+      className: cn(
+        'hx:flex hx:h-8 hx:items-center hx:gap-2 hx:rounded-button hx:px-2 hx:font-semibold hx:whitespace-nowrap hx:text-fg hx:no-underline',
+        'hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:active:bg-surface-pressed hx:focus-ring',
+        'hx:[&_svg]:size-5 hx:[&_svg]:shrink-0',
+        className,
+      ),
+    },
+  });
+}
+
+/** Groups the buttons on the right of the bar: search, settings, account. */
+export function AppHeaderActions({ className, ...props }: ComponentProps<'div'>) {
+  return <div className={cn('hx:ms-auto hx:flex hx:items-center hx:gap-1', className)} {...props} />;
+}

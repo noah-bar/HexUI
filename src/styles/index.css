@@ -746,3 +746,12 @@
     }
   }
 }
+
+/* App layout: the height of the AppHeader; with one on the page, sticky sidebars and page headers start below it. */
+:root {
+  --hx-header-height: 3rem;
+}
+
+:root:has([data-hx-app-header]) {
+  --hx-header-offset: var(--hx-header-height);
+}
