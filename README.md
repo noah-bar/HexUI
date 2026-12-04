@@ -109,6 +109,16 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `ContextMenu` and parts                    | the items of `Menu`, opened by a right click or a long press on `ContextMenuTrigger`                                                                             |
 | `Menubar` and parts                        | `variant` (`default`: a framed bar, `ghost`); `MenubarMenu`, `MenubarTrigger`, `MenubarContent` and the items of `Menu`                                          |
 | `Command` and parts                        | Base UI autocomplete props (`items`, `itemToStringValue`…); `CommandInput`, `CommandItem` (`onClick`), `CommandShortcut`, `CommandDialog`                        |
+| `AppHeader` and parts                      | `AppHeaderBrand` (`href` or `render`), `AppHeaderActions`; the surface with a rule, 48px, sticky; sidebars stick below it                                        |
+| `Sidebar` and parts                        | `SidebarProvider` (`defaultOpen`, `storageKey`), `variant` (`sidebar`, `floating`, `inset`), `collapsible` (`offcanvas`, `icon`, `none`); a drawer on mobile     |
+| `PageHeader` and parts                     | `sticky`; `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions` (a toolbar of `ghost` buttons)                                                         |
+| `Breadcrumb` and parts                     | `BreadcrumbLink` (`render` for a router link), `BreadcrumbPage`, `BreadcrumbEllipsis`; a Flame slash between levels                                              |
+| `Tabs` and parts                           | Base UI props (`value`, `defaultValue`, `onValueChange`…); the active tab marked by a sliding Flame slash                                                        |
+| `Stepper`, `StepperItem`                   | `value`, `onValueChange` (clickable steps), `orientation`, `complete`; items `status`, `description`, `icon`; hexagons                                           |
+| `Accordion` and parts                      | Base UI props (`multiple`, `defaultValue`…); a chevron before each title                                                                                         |
+| `Collapsible` and parts                    | Base UI props (`open`, `defaultOpen`…); `CollapsibleChevron`, an animated height                                                                                 |
+| `Separator`                                | `orientation`; a 1px rule                                                                                                                                        |
+| `SafeArea`                                 | `topClassName`, `bottomClassName`; keeps content clear of the notch and the home indicator                                                                       |
 | Formats                                    | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                        |
 | Hooks                                      | `useTheme`, `themeScript`, `useMediaQuery`, `useDebouncedValue`, `cn`                                                                                            |
 

@@ -60,3 +60,9 @@
   not close it), `Popover` (a floating container, 6px, e2), `ContextMenu` and `Menubar` (the items of `Menu`; menubar
   triggers are ghost buttons) and `Command` with `CommandDialog` (a palette near the top of the screen, shortcuts in
   IBM Plex Mono).
+- Navigation and structure components, with the same API as HexUI_v1: `AppHeader` (the surface with a rule, as on the
+  Hex-Tech site), `Sidebar` (a Flame bar on the active item, section titles in the label style, a drawer on mobile),
+  `PageHeader` (the title in the h2 size), `Breadcrumb` and `Tabs` (the Flame slash at 60°, as a separator and as the
+  active tab's underline), `Stepper` (hexagons instead of circles), `Accordion`, `Collapsible`, `Separator` and
+  `SafeArea`. Adds the `--hx-header-height` and `--hx-header-offset` layout variables. The stepper list no longer
+  carries `aria-orientation`, which a list does not allow.

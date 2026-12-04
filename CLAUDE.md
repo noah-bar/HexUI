@@ -21,7 +21,8 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   `DatePicker`, `Dialog`, `DropdownMenu`, `Field`, `FileUpload`, `FormSection`, `Input`, `InputNumber`, `Label`, `Menu`,
   `Pagination`, `Panel`, `Radio`, `Select`, `Sheet`, `Skeleton`, `Slider`, `Spinner`, `Switch`, `Table`, `Textarea`,
   `Toggle`, `MessageBar`, `Toast`, `Tooltip`, `Progress`, `EmptyState`, `AlertDialog`, `Popover`, `ContextMenu`,
-  `Menubar` and `Command`.
+  `Menubar`, `Command`, `AppHeader`,
+  `Sidebar`, `PageHeader`, `Breadcrumb`, `Tabs`, `Stepper`, `Accordion`, `Collapsible`, `Separator` and `SafeArea`.
 - Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
 - Button variant `primary-outline` replaces v1's `primary-soft` (the user's choice): built like `danger`, in Flame.
 - Buttons use `hx:rounded-button` (3px), fields `hx:rounded-sm` (4px): the user's choice, it overrides the brief.
