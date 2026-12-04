@@ -137,7 +137,7 @@ export const Colors: Story = {
             [
               ['Success', 'success', '#DCFCE7', '#166534'],
               ['Warning', 'warning', '#FFF9DB', '#6B5300'],
-              ['Error', 'error', '#FDE7EC', '#881337'],
+              ['Error', 'error', '#FEE2E2', '#991B1B'],
               ['Info', 'info', '#DBEAFE', '#1E40AF'],
             ] as const
           ).map(([label, key, bg, text]) => (

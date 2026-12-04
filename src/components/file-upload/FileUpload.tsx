@@ -190,7 +190,7 @@ export type FileListItemProps = Omit<ComponentProps<'li'>, 'title'> & {
   status?: 'uploading' | 'complete' | 'error';
   /** 0–100 while uploading; `null` for an upload of unknown length. */
   progress?: number | null;
-  /** Shown in bordeaux when `status="error"`. */
+  /** Shown in red when `status="error"`. */
   error?: ReactNode;
   /** An image URL shown in place of the file icon. */
   preview?: string;

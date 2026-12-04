@@ -22,7 +22,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A row's actions: the destructive one last, after a separator, in bordeaux. */
+/** A row's actions: the destructive one last, after a separator, in red. */
 export const RowActions: Story = {
   render: () => (
     <div className="hx:flex hx:items-center hx:justify-between hx:gap-4">

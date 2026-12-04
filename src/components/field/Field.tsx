@@ -12,7 +12,7 @@ export function Field({ className, ...props }: ComponentProps<typeof BaseField.R
 }
 
 export type FieldLabelProps = ComponentProps<typeof BaseField.Label> & {
-  /** Adds a bordeaux asterisk, like `Label`. Also set `required` on the control. */
+  /** Adds a red asterisk, like `Label`. Also set `required` on the control. */
   required?: boolean;
 };
 
@@ -37,7 +37,7 @@ export function FieldDescription({ className, ...props }: ComponentProps<typeof 
   );
 }
 
-/** Error under the control, in bordeaux. Shown when the field is invalid (or always, with `match`). */
+/** Error under the control, in red. Shown when the field is invalid (or always, with `match`). */
 export function FieldError({ className, ...props }: ComponentProps<typeof BaseField.Error>) {
   return <BaseField.Error className={mergeClassName('hx:text-13 hx:text-error-text', className)} {...props} />;
 }

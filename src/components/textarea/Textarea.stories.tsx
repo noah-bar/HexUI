@@ -67,7 +67,7 @@ export const Required: Story = {
   ),
 };
 
-/** Error: bordeaux border, and the message under the field. */
+/** Error: red border, and the message under the field. */
 export const Invalid: Story = {
   render: (args) => (
     <BaseField.Root invalid>

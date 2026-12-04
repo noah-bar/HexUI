@@ -43,7 +43,7 @@ export const Required: Story = {
   ),
 };
 
-/** `invalid` turns the control's frame bordeaux and shows the `FieldError`. */
+/** `invalid` turns the control's frame red and shows the `FieldError`. */
 export const Invalid: Story = {
   render: () => (
     <Field invalid>

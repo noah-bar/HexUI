@@ -62,7 +62,7 @@ export const WithLabel: Story = {
   ),
 };
 
-/** Error: 1.5px bordeaux border, and the message under the field. */
+/** Error: 1.5px red border, and the message under the field. */
 export const Invalid: Story = {
   args: { 'aria-invalid': true, defaultValue: 'invalid-address' },
   render: (args) => (

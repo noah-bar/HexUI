@@ -36,7 +36,7 @@ export const HtmlFor: Story = {
   },
 };
 
-/** `required` adds a bordeaux asterisk; set `required` on the control too, so the browser checks it. */
+/** `required` adds a red asterisk; set `required` on the control too, so the browser checks it. */
 export const Required: Story = {
   render: () => (
     <div className="hx:flex hx:flex-col hx:gap-1.5">

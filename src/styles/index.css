@@ -202,15 +202,15 @@
   --hx-secondary-hover: #1b2b42;
   --hx-secondary-fg: #fafafa;
 
-  /* Danger (bordeaux) */
-  --hx-danger: #9f1239;
-  --hx-danger-hover: #881337;
+  /* Danger (red, the user's choice: the brief's bordeaux read as wine) */
+  --hx-danger: #b91c1c;
+  --hx-danger-hover: #991b1b;
   --hx-danger-fg: #ffffff;
-  --hx-danger-text: #9f1239;
-  --hx-danger-border: #f4a9bb;
-  --hx-danger-border-hover: #9f1239;
-  --hx-danger-soft: #fde7ec;
-  --hx-danger-soft-pressed: #fbd0db;
+  --hx-danger-text: #b91c1c;
+  --hx-danger-border: #fca5a5;
+  --hx-danger-border-hover: #b91c1c;
+  --hx-danger-soft: #fef2f2;
+  --hx-danger-soft-pressed: #fee2e2;
 
   /* Statuses — never mistaken for the orange. Always paired with a label. */
   --hx-success: #16a34a;
@@ -220,9 +220,9 @@
   --hx-warning-fill: #ffd23f;
   --hx-warning-bg: #fff9db;
   --hx-warning-text: #6b5300;
-  --hx-error: #9f1239;
-  --hx-error-bg: #fde7ec;
-  --hx-error-text: #881337;
+  --hx-error: #b91c1c;
+  --hx-error-bg: #fee2e2;
+  --hx-error-text: #991b1b;
   --hx-info: #2563eb;
   --hx-info-bg: #dbeafe;
   --hx-info-text: #1e40af;
@@ -310,22 +310,22 @@
   --hx-secondary-hover: #b4bdc8;
   --hx-secondary-fg: #10161f;
 
-  --hx-danger: #9f1239;
-  --hx-danger-hover: #881337;
+  --hx-danger: #b91c1c;
+  --hx-danger-hover: #991b1b;
   --hx-danger-fg: #ffffff;
-  --hx-danger-text: #f9b4c6;
-  --hx-danger-border: rgba(241, 122, 151, 0.5);
-  --hx-danger-border-hover: #f17a97;
-  --hx-danger-soft: rgba(159, 18, 57, 0.38);
-  --hx-danger-soft-pressed: rgba(159, 18, 57, 0.52);
+  --hx-danger-text: #fca5a5;
+  --hx-danger-border: rgba(248, 113, 113, 0.5);
+  --hx-danger-border-hover: #f87171;
+  --hx-danger-soft: rgba(185, 28, 28, 0.32);
+  --hx-danger-soft-pressed: rgba(185, 28, 28, 0.46);
 
   --hx-success-bg: rgba(22, 163, 74, 0.18);
   --hx-success-text: #86efac;
   --hx-warning-bg: rgba(255, 210, 63, 0.16);
   --hx-warning-text: #ffe38a;
-  --hx-error: #f17a97;
-  --hx-error-bg: rgba(159, 18, 57, 0.38);
-  --hx-error-text: #f9b4c6;
+  --hx-error: #f87171;
+  --hx-error-bg: rgba(185, 28, 28, 0.32);
+  --hx-error-text: #fca5a5;
   --hx-info-bg: rgba(37, 99, 235, 0.22);
   --hx-info-text: #93c5fd;
   --hx-purple-bg: rgba(124, 58, 237, 0.24);

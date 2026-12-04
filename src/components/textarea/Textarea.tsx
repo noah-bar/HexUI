@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn';
 export type TextareaProps = ComponentProps<'textarea'>;
 
 /**
- * Multi-line text: comments, descriptions, addresses. Same frame and states as `Input` (focus halo, bordeaux error,
+ * Multi-line text: comments, descriptions, addresses. Same frame and states as `Input` (focus halo, red error,
  * dashed when read-only); 3 lines high by default, resizable vertically.
  */
 export function Textarea({ className, ...props }: TextareaProps) {

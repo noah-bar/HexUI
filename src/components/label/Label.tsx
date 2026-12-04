@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn';
 
 export type LabelProps = ComponentProps<'label'> & {
-  /** Adds a bordeaux asterisk after the text. Also set `required` on the control, which is what browsers check. */
+  /** Adds a red asterisk after the text. Also set `required` on the control, which is what browsers check. */
   required?: boolean;
 };
 
