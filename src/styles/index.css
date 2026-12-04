@@ -291,7 +291,7 @@
   --hx-field-border: #5c6979;
   --hx-field-border-hover: #e6e9ec;
   --hx-field-border-focus: #e6e9ec;
-  --hx-field-halo: rgba(212, 68, 11, 0.4);
+  --hx-field-halo: rgba(212, 68, 11, 0.7); /* Flame at 70%: at 40% it vanished on the dark surface */
 
   --hx-primary: #d4440b;
   --hx-primary-hover: #b23c10;
