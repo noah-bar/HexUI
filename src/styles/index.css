@@ -155,10 +155,10 @@
   --hx-surface-pressed: #d3d9e1;
   --hx-surface-disabled: #e5e9ef;
   --hx-surface-selected: #fdf1ec; /* selected table row */
-  /* Table header: an ink-blue band in light (the site's dark band), titles and rule over no background in dark. */
-  --hx-table-head: #1b2b42;
+  /* Table header: an Ink band in light, like the AppHeader; titles and rule over no background in dark. */
+  --hx-table-head: #18181b;
   --hx-table-head-fg: #fafafa;
-  --hx-table-head-rule: #1b2b42;
+  --hx-table-head-rule: #18181b;
   --hx-table-head-hover: rgba(250, 250, 250, 0.12);
   /* AppHeader: an Ink band, light text; translucent white for hover and press. */
   --hx-header: #18181b;

@@ -23,7 +23,7 @@ export function Table({ density = 'comfortable', className, ...props }: TablePro
 export const tableClassName =
   'hx:group/table hx:w-full hx:caption-bottom hx:border-collapse hx:text-start hx:text-14 hx:text-fg hx:tabular-nums';
 
-/** An ink-blue band in light; in dark, Paper titles over a Paper rule, without background. */
+/** An Ink band in light, like the AppHeader; in dark, Paper titles over a Paper rule, without background. */
 export function TableHeader({ className, ...props }: ComponentProps<'thead'>) {
   return <thead className={cn('hx:bg-table-head hx:text-table-head-fg', className)} {...props} />;
 }
