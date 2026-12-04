@@ -72,3 +72,4 @@
 - The table header band goes from ink blue to Ink (`#18181b`) in light, like the `AppHeader`; dark is unchanged.
 - Danger and error go from bordeaux to red (`#b91c1c`, hover `#991b1b`; light tints of red), in light and dark:
   danger buttons, menu items, field errors, the required asterisk, error badges and messages.
+- Field focus halo in dark: Flame at 70% instead of 40%, which barely showed on the dark surface.
