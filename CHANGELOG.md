@@ -66,3 +66,9 @@
   active tab's underline), `Stepper` (hexagons instead of circles), `Accordion`, `Collapsible`, `Separator` and
   `SafeArea`. Adds the `--hx-header-height` and `--hx-header-offset` layout variables. The stepper list no longer
   carries `aria-orientation`, which a list does not allow.
+- `AppHeader` becomes an Ink band (`#18181b`, light text, a rule in dark), on new `--hx-header*` tokens. `Button` gets the
+  `header` variant of HexUI_v1 for its buttons (light text, translucent white on hover, a light focus outline); a
+  `SidebarTrigger` inside an `AppHeader` takes it on its own.
+- The table header band goes from ink blue to Ink (`#18181b`) in light, like the `AppHeader`; dark is unchanged.
+- Danger and error go from bordeaux to red (`#b91c1c`, hover `#991b1b`; light tints of red), in light and dark:
+  danger buttons, menu items, field errors, the required asterisk, error badges and messages.

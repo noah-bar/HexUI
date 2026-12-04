@@ -69,7 +69,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 
 | Component                                  | Props                                                                                                                                                            |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`                                   | `variant`, `size` (sm 32 / md 40 / lg 48), `startIcon`, `endIcon`, `loading` (the spinner), `iconOnly` (`true` or `'mobile'`)                                    |
+| `Button`                                   | `variant` (`header` on the AppHeader), `size` (sm 32 / md 40 / lg 48), `startIcon`, `endIcon`, `loading` (the spinner), `iconOnly` (`true` or `'mobile'`)        |
 | `Badge`                                    | `variant` (`neutral`, `brand`, `info`, `success`, `warning`, `danger`, `purple`), `dot` (a hexagon), `render`                                                    |
 | `Spinner`                                  | `size` (xs 12 → xl 40), `tone` (`accent`, `muted`, `current`), `label`; a Flame arc around a hexagon                                                             |
 | `Skeleton`                                 | `div` props; a 16px bar with a slow shimmer (still under reduced motion), sized with `className`                                                                 |
@@ -77,7 +77,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Input`                                    | `size`, `startIcon`, `endIcon`; a lock when read-only                                                                                                            |
 | `Table` and parts                          | `density`; rows `selected`, `current`; heads `align`, `sortDirection`, `onSort`; `TableEmpty`, `TableCaption`                                                    |
 | `Textarea`                                 | native `textarea` props; same frame and states as `Input`, 3 lines, resizable                                                                                    |
-| `Label`                                    | `required` (bordeaux asterisk); `htmlFor` or wrapping a control                                                                                                  |
+| `Label`                                    | `required` (red asterisk); `htmlFor` or wrapping a control                                                                                                       |
 | `Panel`                                    | `render` (change the element); a white card, 6px corners, elevation e1, 8px padding by default                                                                   |
 | `Pagination`                               | `page`, `totalPages`, `onPageChange`, `maxVisible` (default 7), localizable labels; `getVisiblePages`                                                            |
 | `DataTable` and parts                      | `ordering` (Django style) / `onOrderingChange`, `pagination` / `onSkipChange`, `rangeLabel`, `showCurrent`; sticky header, loading and empty rows                |
@@ -109,7 +109,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `ContextMenu` and parts                    | the items of `Menu`, opened by a right click or a long press on `ContextMenuTrigger`                                                                             |
 | `Menubar` and parts                        | `variant` (`default`: a framed bar, `ghost`); `MenubarMenu`, `MenubarTrigger`, `MenubarContent` and the items of `Menu`                                          |
 | `Command` and parts                        | Base UI autocomplete props (`items`, `itemToStringValue`…); `CommandInput`, `CommandItem` (`onClick`), `CommandShortcut`, `CommandDialog`                        |
-| `AppHeader` and parts                      | `AppHeaderBrand` (`href` or `render`), `AppHeaderActions`; the surface with a rule, 48px, sticky; sidebars stick below it                                        |
+| `AppHeader` and parts                      | `AppHeaderBrand` (`href` or `render`), `AppHeaderActions`; an Ink band, 48px, sticky; `Button variant="header"`                                                  |
 | `Sidebar` and parts                        | `SidebarProvider` (`defaultOpen`, `storageKey`), `variant` (`sidebar`, `floating`, `inset`), `collapsible` (`offcanvas`, `icon`, `none`); a drawer on mobile     |
 | `PageHeader` and parts                     | `sticky`; `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions` (a toolbar of `ghost` buttons)                                                         |
 | `Breadcrumb` and parts                     | `BreadcrumbLink` (`render` for a router link), `BreadcrumbPage`, `BreadcrumbEllipsis`; a Flame slash between levels                                              |

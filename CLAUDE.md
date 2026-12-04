@@ -26,8 +26,11 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
 - Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
 - Button variant `primary-outline` replaces v1's `primary-soft` (the user's choice): built like `danger`, in Flame.
 - Buttons use `hx:rounded-button` (3px), fields `hx:rounded-sm` (4px): the user's choice, it overrides the brief.
-- Table header: an ink-blue band in light, Paper titles and rule without background in dark (the user's choice), set by
+- Table header: an Ink band in light, like the AppHeader, Paper titles and rule without background in dark (the user's choice), set by
   the `--hx-table-head*` tokens.
+- AppHeader: an Ink band (`#18181b`) in light and dark (the user's choice), set by the `--hx-header*` tokens; its buttons use
+  the `header` variant (a `SidebarTrigger` inside it takes it on its own).
+- Danger and error are red (`#b91c1c`, the user's choice): it overrides the brief's bordeaux.
 - No cube loader (the user's choice): loading is the `Spinner` (Flame arc around a hexagon), also used by `Button`.
 - Dialog footers: Cancel is a `ghost` button on the left, the action on the right; `danger-solid` only there.
 - Radii (the user's choice, it overrides the brief's 8px for modals and drawers): anything attached to a screen edge
