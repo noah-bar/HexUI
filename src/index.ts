@@ -15,6 +15,7 @@ export {
   parseDate,
   type FormatAmountOptions,
 } from './lib/swiss';
+export type { DateRange, IsoDate } from './lib/date';
 export { useDebouncedValue } from './hooks/useDebouncedValue';
 export { useMediaQuery } from './hooks/useMediaQuery';
 export { themeScript, useTheme, type ResolvedTheme, type Theme, type UseThemeResult } from './hooks/useTheme';
@@ -169,3 +170,70 @@ export { Textarea, type TextareaProps } from './components/textarea/Textarea';
 export { InputNumber, type InputNumberProps, type InputNumberSize } from './components/input-number/InputNumber';
 export { Skeleton, type SkeletonProps } from './components/skeleton/Skeleton';
 export { Spinner, spinnerVariants, type SpinnerProps } from './components/spinner/Spinner';
+export { ButtonGroup, buttonGroupVariants, type ButtonGroupProps } from './components/button-group/ButtonGroup';
+export {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldItem,
+  FieldLabel,
+  FieldRow,
+  type FieldLabelProps,
+  type FieldRowProps,
+} from './components/field/Field';
+export { FormSection, type FormSectionProps } from './components/form-section/FormSection';
+export { Switch, type SwitchProps } from './components/switch/Switch';
+export { Slider, type SliderProps } from './components/slider/Slider';
+export {
+  Toggle,
+  ToggleGroup,
+  toggleVariants,
+  type ToggleGroupProps,
+  type ToggleProps,
+} from './components/toggle/Toggle';
+export {
+  Combobox,
+  ComboboxChips,
+  ComboboxCollection,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxSearch,
+  ComboboxSeparator,
+  ComboboxStatus,
+  ComboboxTrigger,
+  ComboboxValue,
+  createComboboxItems,
+  useComboboxFilter,
+  type ComboboxChipsProps,
+  type ComboboxContentProps,
+  type ComboboxInputProps,
+  type ComboboxStatusProps,
+  type ComboboxTriggerProps,
+} from './components/combobox/Combobox';
+export {
+  Calendar,
+  type CalendarProps,
+  type CalendarRangeProps,
+  type CalendarSingleProps,
+} from './components/calendar/Calendar';
+export { DatePicker, type DatePickerProps } from './components/date-picker/DatePicker';
+export {
+  DateRangePicker,
+  type DateRangePickerProps,
+  type DateRangePreset,
+} from './components/date-picker/DateRangePicker';
+export {
+  FileDropzone,
+  FileList,
+  FileListItem,
+  formatFileSize,
+  matchesAccept,
+  type FileDropzoneProps,
+  type FileListItemProps,
+  type FileRejection,
+} from './components/file-upload/FileUpload';
