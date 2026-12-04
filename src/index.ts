@@ -407,3 +407,41 @@ export {
 } from './components/collapsible/Collapsible';
 export { Separator } from './components/separator/Separator';
 export { SafeArea, type SafeAreaProps } from './components/safe-area/SafeArea';
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardAction,
+  CardContent,
+  CardFooter,
+} from './components/card/Card';
+export {
+  DetailView,
+  DetailViewHeader,
+  DetailViewImage,
+  DetailViewHeading,
+  DetailViewTitle,
+  DetailViewDescription,
+  DetailViewMeta,
+  DetailViewActions,
+  DetailViewContent,
+  DetailViewTabs,
+  DetailViewTabsList,
+  DetailViewTabsPanel,
+  DetailSection,
+  DetailList,
+  DetailItem,
+  type DetailViewImageProps,
+  type DetailListProps,
+  type DetailItemProps,
+} from './components/detail-view/DetailView';
+export { Stat, type StatProps } from './components/stat/Stat';
+export {
+  avatarVariants,
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarGroup,
+  type AvatarProps,
+} from './components/avatar/Avatar';
