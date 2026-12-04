@@ -12,7 +12,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'primary-outline', 'secondary', 'outline', 'ghost', 'danger', 'danger-solid'],
+      options: ['primary', 'primary-outline', 'secondary', 'outline', 'ghost', 'danger', 'danger-solid', 'header'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     iconOnly: { control: 'inline-radio', options: [false, true, 'mobile'] },
@@ -160,4 +160,21 @@ export const LoadingIgnoresClicks: Story = {
     await userEvent.click(button);
     await expect(args.onClick).not.toHaveBeenCalled();
   },
+};
+
+/** `header`: only on the Ink band of the `AppHeader`, where light text is needed. */
+export const Header: Story = {
+  render: (args) => (
+    <div className="hx:flex hx:w-fit hx:items-center hx:gap-1 hx:bg-header hx:p-2">
+      <Button {...args} variant="header" size="sm" startIcon={<Settings />} iconOnly>
+        Settings
+      </Button>
+      <Button {...args} variant="header" size="sm">
+        Help
+      </Button>
+      <Button {...args} variant="header" size="sm" disabled>
+        Archive
+      </Button>
+    </div>
+  ),
 };

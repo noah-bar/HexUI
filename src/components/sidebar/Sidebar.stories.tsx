@@ -89,10 +89,10 @@ function App({ variant, collapsible = 'icon' }: Pick<SidebarProps, 'variant' | '
           <BrandMark /> Hex-Tech Billing
         </AppHeaderBrand>
         <AppHeaderActions>
-          <Button variant="ghost" size="sm" iconOnly startIcon={<Search />}>
+          <Button variant="header" size="sm" iconOnly startIcon={<Search />}>
             Search
           </Button>
-          <Button variant="ghost" size="sm" iconOnly startIcon={<UserRound />}>
+          <Button variant="header" size="sm" iconOnly startIcon={<UserRound />}>
             Account
           </Button>
         </AppHeaderActions>

@@ -29,16 +29,16 @@ export const Default: Story = {
         <BrandMark /> Hex-Tech Billing
       </AppHeaderBrand>
       <AppHeaderActions>
-        <Button variant="ghost" size="sm" iconOnly startIcon={<Search />}>
+        <Button variant="header" size="sm" iconOnly startIcon={<Search />}>
           Search
         </Button>
-        <Button variant="ghost" size="sm" iconOnly startIcon={<Bell />}>
+        <Button variant="header" size="sm" iconOnly startIcon={<Bell />}>
           Notifications
         </Button>
-        <Button variant="ghost" size="sm" iconOnly startIcon={<Settings />}>
+        <Button variant="header" size="sm" iconOnly startIcon={<Settings />}>
           Settings
         </Button>
-        <Button variant="ghost" size="sm" startIcon={<UserRound />} iconOnly="mobile">
+        <Button variant="header" size="sm" startIcon={<UserRound />} iconOnly="mobile">
           Noé Martin
         </Button>
       </AppHeaderActions>

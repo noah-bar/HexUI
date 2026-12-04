@@ -16,6 +16,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { MOBILE_QUERY } from '../../lib/sheetPopup';
 import { cn, mergeClassName } from '../../lib/cn';
 import { ChevronRightIcon } from '../../lib/icons';
+import { useInAppHeader } from '../app-header/AppHeader';
 import { Button } from '../button/Button';
 import { Sheet, SheetContent, SheetTitle } from '../sheet/Sheet';
 import { Skeleton } from '../skeleton/Skeleton';
@@ -277,9 +278,10 @@ export type SidebarTriggerProps = ComponentProps<typeof Button> & {
 
 export function SidebarTrigger({ label = 'Toggle navigation', onClick, children, ...props }: SidebarTriggerProps) {
   const { toggleSidebar, open, openMobile, isMobile } = useSidebar();
+  const inAppHeader = useInAppHeader();
   return (
     <Button
-      variant="ghost"
+      variant={inAppHeader ? 'header' : 'ghost'}
       size="sm"
       iconOnly
       startIcon={children}
