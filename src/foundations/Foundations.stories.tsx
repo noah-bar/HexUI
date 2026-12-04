@@ -32,30 +32,30 @@ function Ratio({ fg, bg }: { fg: string; bg: string }) {
 
 const neutrals: [string, string][] = [
   ['0', '#FFFFFF'],
-  ['50', '#F7F6F3'],
-  ['100', '#EEECE7'],
-  ['200', '#DEDBD3'],
-  ['300', '#C2BEB4'],
-  ['400', '#97928A'],
-  ['500', '#6E6A63'],
-  ['600', '#514D47'],
-  ['700', '#3A3733'],
-  ['800', '#2A2825'],
-  ['900', '#1E1D1B'],
+  ['50', '#F3F5F8'],
+  ['100', '#E5E9EF'],
+  ['200', '#D3D9E1'],
+  ['300', '#C3CAD4'],
+  ['400', '#8A95A3'],
+  ['500', '#6F7886'],
+  ['600', '#515A68'],
+  ['700', '#3B4250'],
+  ['800', '#1A2431'],
+  ['900', '#10161F'],
 ];
 
 const flames: [string, string][] = [
-  ['50', '#FFF3ED'],
-  ['100', '#FFE3D5'],
-  ['200', '#FFC6AA'],
-  ['300', '#FCA176'],
-  ['400', '#F7794A'],
-  ['500', '#F25A24'],
-  ['600', '#DB4612'],
-  ['700', '#B83D10'],
-  ['800', '#923214'],
-  ['900', '#742B14'],
-  ['950', '#401308'],
+  ['50', '#FDF1EC'],
+  ['100', '#FBE0D4'],
+  ['200', '#F8C2A8'],
+  ['300', '#FFAB88'],
+  ['400', '#FF8A5C'],
+  ['500', '#D4440B'],
+  ['600', '#C4400C'],
+  ['700', '#B23C10'],
+  ['800', '#923212'],
+  ['900', '#742A12'],
+  ['950', '#401307'],
 ];
 
 /** Swatch on top, its name below on the page: no caption has to fight a mid-tone for contrast. */
@@ -70,7 +70,7 @@ function Scale({ name, colors }: { name: string; colors: [string, string][] }) {
           </span>
           <span className="hx:type-data hx:text-12 hx:text-fg-muted">{hex}</span>
           <span className="hx:text-12 hx:text-fg-muted">
-            Ink <Ratio fg="#1E1D1B" bg={hex} />
+            Ink <Ratio fg="#18181B" bg={hex} />
           </span>
         </div>
       ))}
@@ -79,23 +79,29 @@ function Scale({ name, colors }: { name: string; colors: [string, string][] }) {
 }
 
 export const Colors: Story = {
+  parameters: {
+    // Light text on Flame is the Hex-Tech site's choice (the user's): 4.34:1, just under AA. Only that swatch is exempt.
+    a11y: { context: { exclude: ['[data-swatch="Flame"]'] } },
+  },
   render: () => (
     <div className="hx:flex hx:flex-col hx:gap-12">
       <Section
         title="Base colors"
-        note="Proportions: Paper ~55%, Ink ~30%, Graphite ~10%, Flame ~5% only. Text on Flame is always Ink."
+        note="Proportions: Paper ~55%, Ink ~30%, Graphite ~10%, Flame ~5% only. Text on Flame is light, as on the Hex-Tech site."
       >
         <div className="hx:flex hx:h-40 hx:overflow-hidden hx:rounded-md hx:shadow-e1">
           {(
             [
-              ['Paper', '#F7F6F3', '#1E1D1B', 55],
-              ['Ink', '#1E1D1B', '#F7F6F3', 30],
-              ['Graphite', '#3A3733', '#F7F6F3', 10],
-              ['Flame', '#F25A24', '#1E1D1B', 5],
+              ['Paper', '#F3F5F8', '#18181B', 55],
+              ['Ink', '#18181B', '#FAFAFA', 20],
+              ['Ink blue', '#1B2B42', '#FAFAFA', 10],
+              ['Graphite', '#3B4250', '#FAFAFA', 10],
+              ['Flame', '#D4440B', '#FAFAFA', 5],
             ] as const
           ).map(([name, bg, fg, share]) => (
             <div
               key={name}
+              data-swatch={name}
               className="hx:flex hx:min-w-24 hx:flex-col hx:justify-end hx:gap-0.5 hx:p-3"
               style={{ backgroundColor: bg, color: fg, flexGrow: share }}
             >
@@ -106,7 +112,7 @@ export const Colors: Story = {
           ))}
         </div>
       </Section>
-      <Section title="Warm neutrals">
+      <Section title="Cool neutrals">
         <Scale name="Neutral" colors={neutrals} />
       </Section>
       <Section
@@ -119,7 +125,7 @@ export const Colors: Story = {
           <a href="#links" className="hx:text-link hx:underline hx:underline-offset-2 hx:hover:text-link-hover">
             link in running text
           </a>{' '}
-          — <Ratio fg="#B83D10" bg="#F7F6F3" /> on Paper.
+          — <Ratio fg="#B23C10" bg="#F3F5F8" /> on Paper.
         </p>
       </Section>
       <Section
@@ -173,7 +179,7 @@ export const Typography: Story = {
     <div className="hx:flex hx:flex-col hx:gap-12">
       <Section
         title="Scale"
-        note="Geist for the interface. Utilities: hx:text-h1… and hx:type-label (which also uppercases)."
+        note="Public Sans for the interface. Utilities: hx:text-h1… and hx:type-label (which also uppercases)."
       >
         <div className="hx:flex hx:flex-col hx:divide-y hx:divide-border">
           {typeScale.map(([token, spec, className]) => (
@@ -186,7 +192,7 @@ export const Typography: Story = {
         </div>
       </Section>
       <Section
-        title="Data: Geist Mono"
+        title="Data: IBM Plex Mono"
         note="Amounts, references, dates, IBAN, codes. Tabular figures (hx:type-data): columns line up."
       >
         <div className="hx:w-fit hx:rounded-md hx:bg-surface hx:p-4 hx:shadow-e1">

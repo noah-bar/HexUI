@@ -20,7 +20,7 @@ const sizeClassNames: Record<InputSize, string> = {
   lg: 'hx:h-12',
 };
 
-// The `field` utility (see styles) draws the frame: 1px #97928A border, 4px radius, focus border + Flame 200 halo,
+// The `field` utility (see styles) draws the frame: 1px #6F7886 border, 4px radius, focus border + Flame 200 halo,
 // error, disabled, and the dashed read-only state.
 const frameClassName = 'hx:field hx:w-full hx:min-w-0 hx:px-3';
 const fileClassName =
@@ -28,7 +28,7 @@ const fileClassName =
 
 /**
  * Text input. Use it under a label, never with the placeholder as the only label. Values that are data (references,
- * amounts, IBAN) take `className="hx:type-data"` (Geist Mono, tabular figures).
+ * amounts, IBAN) take `className="hx:type-data"` (IBM Plex Mono, tabular figures).
  */
 export function Input({ size = 'md', className, startIcon, endIcon, readOnly, ...props }: InputProps) {
   const trailing = endIcon ?? (readOnly ? <LockIcon /> : undefined);

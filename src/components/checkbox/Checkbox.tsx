@@ -5,8 +5,8 @@ import { mergeClassName } from '../../lib/cn';
 export type CheckboxProps = ComponentProps<typeof BaseCheckbox.Root>;
 
 /**
- * 16px square, 2px corners, the field border (3:1 on white). Checked: Flame with an Ink check — text on Flame is
- * Ink. Wrap it in a `Label` with its text: the whole line is then clickable.
+ * 16px square, 2px corners, the field border (3:1 on white). Checked: Flame with a light check, as text on Flame.
+ * Wrap it in a `Label` with its text: the whole line is then clickable.
  */
 export function Checkbox({ className, ...props }: CheckboxProps) {
   return (
@@ -17,8 +17,8 @@ export function Checkbox({ className, ...props }: CheckboxProps) {
           'hx:rounded-xs hx:border hx:border-field-border hx:bg-field hx:text-primary-fg hx:hover:border-field-border-hover',
           'hx:transition-[background-color,border-color] hx:duration-100 hx:focus-ring',
           'hx:error:border-error',
-          'hx:data-checked:border-primary hx:data-checked:bg-primary hx:data-checked:hover:border-primary-hover hx:data-checked:hover:bg-primary-hover',
-          'hx:data-indeterminate:border-primary hx:data-indeterminate:bg-primary hx:data-indeterminate:hover:border-primary-hover hx:data-indeterminate:hover:bg-primary-hover',
+          'hx:data-checked:border-primary hx:data-checked:bg-primary hx:data-checked:hover:border-primary',
+          'hx:data-indeterminate:border-primary hx:data-indeterminate:bg-primary hx:data-indeterminate:hover:border-primary',
           'hx:data-disabled:cursor-not-allowed hx:data-disabled:border-border-disabled hx:data-disabled:bg-surface-disabled hx:data-disabled:text-surface',
           'hx:data-disabled:data-checked:border-fg-disabled hx:data-disabled:data-checked:bg-fg-disabled',
           'hx:data-disabled:data-indeterminate:border-fg-disabled hx:data-disabled:data-indeterminate:bg-fg-disabled',

@@ -8,12 +8,17 @@ import pkg from './package.json' with { type: 'json' };
 const externals = [...Object.keys(pkg.peerDependencies), ...Object.keys(pkg.dependencies), 'react/jsx-runtime'];
 
 /**
- * Geist and Geist Mono ship with hex-ui as dependencies. Their @font-face rules are added to the built stylesheet as
+ * Public Sans and IBM Plex Mono ship with hex-ui as dependencies. Their @font-face rules are added to the built stylesheet as
  * bare `@import`s, resolved by the consumer's bundler: the font files stay separate (and cached) instead of being
  * inlined as base64 in hex-ui.css.
  */
 function fontImports(): Plugin {
-  const imports = ["@import '@fontsource-variable/geist';", "@import '@fontsource-variable/geist-mono';"].join('\n');
+  const imports = [
+    "@import '@fontsource-variable/public-sans';",
+    "@import '@fontsource/ibm-plex-mono/latin-400.css';",
+    "@import '@fontsource/ibm-plex-mono/latin-500.css';",
+    "@import '@fontsource/ibm-plex-mono/latin-600.css';",
+  ].join('\n');
   return {
     name: 'hex-ui:font-imports',
     apply: 'build',

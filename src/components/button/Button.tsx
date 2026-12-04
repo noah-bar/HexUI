@@ -23,7 +23,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /** One per view at most. Text on Flame is always Ink. */
+        /** One per view at most. Light text on Flame, as on the Hex-Tech site; darker Flame on hover. */
         primary: [
           'hx:bg-primary hx:font-semibold hx:text-primary-fg',
           'hx:hover:bg-primary-hover hx:active:bg-primary',

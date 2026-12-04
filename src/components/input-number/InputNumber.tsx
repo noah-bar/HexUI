@@ -42,7 +42,7 @@ const stepperWidths: Record<InputNumberSize, string> = {
 };
 
 /**
- * Number input: quantities, hours, rates, amounts. Values are data, so they are set in Geist Mono with tabular figures.
+ * Number input: quantities, hours, rates, amounts. Values are data, so they are set in IBM Plex Mono with tabular figures.
  * Typing is parsed in the field's locale (`locale`), arrow keys step by `step`.
  */
 export function InputNumber({

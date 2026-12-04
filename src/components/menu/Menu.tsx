@@ -149,7 +149,7 @@ export function MenuSeparator({ className, ...props }: ComponentProps<typeof Bas
   return <BaseMenu.Separator className={mergeClassName(separatorClassName, className)} {...props} />;
 }
 
-/** A keyboard shortcut, in Geist Mono. */
+/** A keyboard shortcut, in IBM Plex Mono. */
 export function MenuShortcut({ className, ...props }: ComponentProps<'span'>) {
   return <span className={cn('hx:ms-auto hx:ps-4 hx:type-data hx:text-12 hx:text-fg-muted', className)} {...props} />;
 }

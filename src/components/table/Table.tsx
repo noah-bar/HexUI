@@ -9,7 +9,7 @@ export type TableProps = ComponentProps<'table'> & {
 
 /**
  * No surface of its own: put it in a `Panel` with `hx:p-0`. Wide tables scroll horizontally. Set amounts, dates and
- * references in `hx:type-data` (Geist Mono) and right-align amounts.
+ * references in `hx:type-data` (IBM Plex Mono) and right-align amounts.
  */
 export function Table({ density = 'comfortable', className, ...props }: TableProps) {
   return (
@@ -23,7 +23,7 @@ export function Table({ density = 'comfortable', className, ...props }: TablePro
 export const tableClassName =
   'hx:group/table hx:w-full hx:caption-bottom hx:border-collapse hx:text-start hx:text-14 hx:text-fg hx:tabular-nums';
 
-/** An Ink band in light; in dark, Paper titles over a Paper rule, without background. */
+/** An ink-blue band in light; in dark, Paper titles over a Paper rule, without background. */
 export function TableHeader({ className, ...props }: ComponentProps<'thead'>) {
   return <thead className={cn('hx:bg-table-head hx:text-table-head-fg', className)} {...props} />;
 }

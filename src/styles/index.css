@@ -12,7 +12,7 @@
  *   2. Semantic tokens (:root / dark): what a color is for. Components only use these.
  *   3. @theme inline: exposes the semantic tokens as utilities (hx:bg-surface, hx:text-fg-muted…).
  *
- * Geist and Geist Mono are added at build time as `@import` of @fontsource-variable (see vite.config.ts), so the
+ * Public Sans and IBM Plex Mono are added at build time as `@import` of @fontsource (see vite.config.ts), so the
  * consumer's bundler resolves the font files instead of inlining them here.
  */
 @layer theme, base, components, utilities;
@@ -38,42 +38,43 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Brand */
-  --color-ink: #1e1d1b;
-  --color-flame: #f25a24;
-  --color-paper: #f7f6f3;
-  --color-graphite: #3a3733;
+  /* Brand — the Hex-Tech site's theme: cool grays, an ink-blue band, a burnt orange accent. */
+  --color-ink: #18181b;
+  --color-ink-blue: #1b2b42;
+  --color-flame: #d4440b;
+  --color-paper: #f3f5f8;
+  --color-graphite: #3b4250;
 
-  /* Warm neutrals */
+  /* Cool neutrals (light end: the site's backgrounds and rules; dark end: its dark theme). */
   --color-neutral-0: #ffffff;
-  --color-neutral-50: #f7f6f3;
-  --color-neutral-100: #eeece7;
-  --color-neutral-200: #dedbd3;
-  --color-neutral-300: #c2beb4;
-  --color-neutral-400: #97928a;
-  --color-neutral-500: #6e6a63;
-  --color-neutral-600: #514d47;
-  --color-neutral-700: #3a3733;
-  --color-neutral-800: #2a2825;
-  --color-neutral-900: #1e1d1b;
+  --color-neutral-50: #f3f5f8;
+  --color-neutral-100: #e5e9ef;
+  --color-neutral-200: #d3d9e1;
+  --color-neutral-300: #c3cad4;
+  --color-neutral-400: #8a95a3;
+  --color-neutral-500: #6f7886;
+  --color-neutral-600: #515a68;
+  --color-neutral-700: #3b4250;
+  --color-neutral-800: #1a2431;
+  --color-neutral-900: #10161f;
 
-  /* Flame */
-  --color-flame-50: #fff3ed;
-  --color-flame-100: #ffe3d5;
-  --color-flame-200: #ffc6aa;
-  --color-flame-300: #fca176;
-  --color-flame-400: #f7794a;
-  --color-flame-500: #f25a24;
-  --color-flame-600: #db4612;
-  --color-flame-700: #b83d10;
-  --color-flame-800: #923214;
-  --color-flame-900: #742b14;
-  --color-flame-950: #401308;
+  /* Flame — 500 is the site's accent, 700 its link hover. */
+  --color-flame-50: #fdf1ec;
+  --color-flame-100: #fbe0d4;
+  --color-flame-200: #f8c2a8;
+  --color-flame-300: #ffab88;
+  --color-flame-400: #ff8a5c;
+  --color-flame-500: #d4440b;
+  --color-flame-600: #c4400c;
+  --color-flame-700: #b23c10;
+  --color-flame-800: #923212;
+  --color-flame-900: #742a12;
+  --color-flame-950: #401307;
 
-  /* Typography: Geist for the interface, Geist Mono for every piece of data. */
+  /* Typography: Public Sans for the interface, IBM Plex Mono for every piece of data (as on the site). */
   --font-*: initial;
-  --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: 'Public Sans Variable', 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --text-*: initial;
   --text-display: 56px;
@@ -136,64 +137,64 @@
 :root,
 [data-theme='light'] {
   /* Text */
-  --hx-fg: #1e1d1b;
-  --hx-fg-secondary: #3a3733; /* field labels, secondary dark text */
-  --hx-fg-muted: #6e6a63; /* help text, captions — 5.0:1 on Paper */
-  --hx-fg-disabled: #97928a;
-  --hx-fg-placeholder: #6e6a63;
-  --hx-link: #b83d10;
-  --hx-link-hover: #923214;
+  --hx-fg: #18181b;
+  --hx-fg-secondary: #3b4250; /* field labels, secondary dark text */
+  --hx-fg-muted: #515a68; /* help text, captions — 6.4:1 on Paper */
+  --hx-fg-disabled: #8a95a3;
+  --hx-fg-placeholder: #515a68;
+  --hx-link: #b23c10;
+  --hx-link-hover: #923212;
 
   /* Surfaces */
-  --hx-bg: #f7f6f3; /* application background (Paper) */
+  --hx-bg: #f3f5f8; /* application background (Paper) */
   --hx-surface: #ffffff; /* cards, fields, popups */
-  --hx-surface-muted: #f7f6f3; /* field add-ons, table headers, read-only fields */
-  --hx-surface-hover: #eeece7;
-  --hx-skeleton: #eeece7; /* loading placeholders, and their moving light */
-  --hx-skeleton-shine: #f7f6f3;
-  --hx-surface-pressed: #dedbd3;
-  --hx-surface-disabled: #eeece7;
-  --hx-surface-selected: #fff3ed; /* selected table row */
-  /* Table header: an Ink band in light (the user's choice), titles and rule in Paper over no background in dark. */
-  --hx-table-head: #1e1d1b;
-  --hx-table-head-fg: #f7f6f3;
-  --hx-table-head-rule: #1e1d1b;
-  --hx-table-head-hover: rgba(247, 246, 243, 0.12);
-  --hx-surface-inverse: #1e1d1b;
-  --hx-fg-inverse: #f7f6f3;
+  --hx-surface-muted: #f3f5f8; /* field add-ons, table headers, read-only fields */
+  --hx-surface-hover: #e5e9ef;
+  --hx-skeleton: #e5e9ef; /* loading placeholders, and their moving light */
+  --hx-skeleton-shine: #f3f5f8;
+  --hx-surface-pressed: #d3d9e1;
+  --hx-surface-disabled: #e5e9ef;
+  --hx-surface-selected: #fdf1ec; /* selected table row */
+  /* Table header: an ink-blue band in light (the site's dark band), titles and rule over no background in dark. */
+  --hx-table-head: #1b2b42;
+  --hx-table-head-fg: #fafafa;
+  --hx-table-head-rule: #1b2b42;
+  --hx-table-head-hover: rgba(250, 250, 250, 0.12);
+  --hx-surface-inverse: #1b2b42;
+  --hx-fg-inverse: #fafafa;
 
   /* Borders */
-  --hx-border: #dedbd3; /* separators, card frames */
-  --hx-border-strong: #c2beb4; /* outline buttons, read-only dashes */
-  --hx-border-strong-hover: #97928a;
-  --hx-border-disabled: #dedbd3;
+  --hx-border: #d3d9e1; /* separators, card frames */
+  --hx-border-strong: #c3cad4; /* outline buttons, read-only dashes */
+  --hx-border-strong-hover: #8a95a3;
+  --hx-border-disabled: #d3d9e1;
 
-  /* Fields — 1px #97928A border keeps the 3:1 contrast required for an input's boundary. */
+  /* Fields — 1px #6F7886 border (4.5:1 on white), Ink on hover and focus, a light Flame halo on focus. */
   --hx-field: #ffffff;
-  --hx-field-border: #97928a;
-  --hx-field-border-hover: #514d47;
-  --hx-field-border-focus: #1e1d1b;
-  --hx-field-halo: #ffc6aa;
+  --hx-field-border: #6f7886;
+  --hx-field-border-hover: #18181b;
+  --hx-field-border-focus: #18181b;
+  --hx-field-halo: #f8c2a8; /* Flame 200 (the user's choice: lighter than the site's) */
 
-  /* Primary (Flame). Text on Flame is always Ink: white fails contrast. */
-  --hx-primary: #f25a24;
-  --hx-primary-hover: #f7794a;
-  --hx-primary-fg: #1e1d1b;
+  /* Primary (Flame), as on the site: light text. Hover darkens to Flame 700 (hex-ui only, the user's choice). */
+  --hx-primary: #d4440b;
+  --hx-primary-hover: #b23c10;
+  --hx-primary-fg: #fafafa;
   /* Soft primary: repeated actions, recommended alternatives. */
-  --hx-primary-soft: #fff3ed;
-  --hx-primary-soft-hover: #ffe3d5;
-  --hx-primary-soft-pressed: #ffc6aa;
-  --hx-primary-soft-fg: #b83d10;
-  --hx-primary-soft-fg-pressed: #923214;
-  --hx-primary-outline-border: #fca176; /* Flame 300, like the danger button's pink border */
-  --hx-primary-outline-border-hover: #b83d10;
+  --hx-primary-soft: #fdf1ec;
+  --hx-primary-soft-hover: #fbe0d4;
+  --hx-primary-soft-pressed: #f8c2a8;
+  --hx-primary-soft-fg: #b23c10;
+  --hx-primary-soft-fg-pressed: #923212;
+  --hx-primary-outline-border: #ffab88; /* Flame 300, like the danger button's pink border */
+  --hx-primary-outline-border-hover: #b23c10;
   /* Flame as a mark on a surface: active tab bar, slashes, checkmarks, switch on. Never body text. */
-  --hx-accent: #f25a24;
+  --hx-accent: #d4440b;
 
   /* Secondary (Ink) */
-  --hx-secondary: #1e1d1b;
-  --hx-secondary-hover: #3a3733;
-  --hx-secondary-fg: #f7f6f3;
+  --hx-secondary: #18181b;
+  --hx-secondary-hover: #1b2b42;
+  --hx-secondary-fg: #fafafa;
 
   /* Danger (bordeaux) */
   --hx-danger: #9f1239;
@@ -222,80 +223,80 @@
   /* A sixth badge color, outside the brief: for a state that is none of the above (a workflow stage). */
   --hx-purple-bg: #ede9fe;
   --hx-purple-text: #5b21b6;
-  --hx-neutral: #6e6a63;
-  --hx-neutral-bg: #eeece7;
-  --hx-neutral-text: #3a3733;
+  --hx-neutral: #6f7886;
+  --hx-neutral-bg: #e5e9ef;
+  --hx-neutral-text: #3b4250;
 
   /* Focus: a white gap then an Ink ring, drawn as shadows so it follows the corner radius. */
-  --hx-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #1e1d1b;
+  --hx-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #18181b;
   --hx-focus-gap: #ffffff;
-  --hx-focus-color: #1e1d1b;
+  --hx-focus-color: #18181b;
 
-  /* Elevation — warm shadows (Ink, not black). */
-  --hx-e1: 0 1px 2px rgba(30, 29, 27, 0.08), 0 0 0 1px rgba(30, 29, 27, 0.06);
-  --hx-e2: 0 6px 16px rgba(30, 29, 27, 0.1), 0 0 0 1px rgba(30, 29, 27, 0.04);
-  --hx-e3: 0 20px 44px rgba(30, 29, 27, 0.18);
-  --hx-overlay: rgba(30, 29, 27, 0.48);
+  /* Elevation — cool shadows (ink-blue, not black). */
+  --hx-e1: 0 1px 2px rgba(27, 43, 66, 0.08), 0 0 0 1px rgba(27, 43, 66, 0.06);
+  --hx-e2: 0 6px 16px rgba(27, 43, 66, 0.1), 0 0 0 1px rgba(27, 43, 66, 0.04);
+  --hx-e3: 0 20px 44px rgba(27, 43, 66, 0.18);
+  --hx-overlay: rgba(16, 22, 31, 0.48);
 
   color-scheme: light;
 }
 
 /* ---------------------------------------------------------------------------
- * Semantic tokens — dark
+ * Semantic tokens — dark (the site's dark theme)
  * ------------------------------------------------------------------------- */
 .dark,
 [data-theme='dark'] {
-  --hx-fg: #f7f6f3;
-  --hx-fg-secondary: #c2beb4;
-  --hx-fg-muted: #97928a;
-  --hx-fg-disabled: #6e6a63;
-  --hx-fg-placeholder: #97928a;
-  --hx-link: #f7794a;
-  --hx-link-hover: #fca176;
+  --hx-fg: #e6e9ec;
+  --hx-fg-secondary: #b4bdc8;
+  --hx-fg-muted: #8a95a3;
+  --hx-fg-disabled: #5c6979;
+  --hx-fg-placeholder: #8a95a3;
+  --hx-link: #ff8a5c;
+  --hx-link-hover: #ffab88;
 
-  --hx-bg: #1e1d1b;
-  --hx-surface: #2a2825;
-  --hx-surface-muted: #1e1d1b;
-  --hx-surface-hover: #3a3733;
-  --hx-skeleton: #3a3733;
-  --hx-skeleton-shine: #4a4640;
-  --hx-surface-pressed: #514d47;
-  --hx-surface-disabled: #2a2825;
-  --hx-surface-selected: rgba(242, 90, 36, 0.14);
+  --hx-bg: #10161f;
+  --hx-surface: #1a2431;
+  --hx-surface-muted: #161f2b;
+  --hx-surface-hover: #253041;
+  --hx-skeleton: #253041;
+  --hx-skeleton-shine: #2a3645;
+  --hx-surface-pressed: #3a4859;
+  --hx-surface-disabled: #1a2431;
+  --hx-surface-selected: rgba(212, 68, 11, 0.16);
   --hx-table-head: var(--hx-surface); /* looks like no background, but opaque for sticky headers */
-  --hx-table-head-fg: #f7f6f3;
-  --hx-table-head-rule: #f7f6f3;
-  --hx-table-head-hover: #3a3733;
-  --hx-surface-inverse: #f7f6f3;
-  --hx-fg-inverse: #1e1d1b;
+  --hx-table-head-fg: #e6e9ec;
+  --hx-table-head-rule: #e6e9ec;
+  --hx-table-head-hover: #253041;
+  --hx-surface-inverse: #e6e9ec;
+  --hx-fg-inverse: #10161f;
 
-  --hx-border: #3a3733;
-  --hx-border-strong: #514d47;
-  --hx-border-strong-hover: #6e6a63;
-  --hx-border-disabled: #3a3733;
+  --hx-border: #253041;
+  --hx-border-strong: #3a4859;
+  --hx-border-strong-hover: #5c6979;
+  --hx-border-disabled: #253041;
 
-  --hx-field: #2a2825;
-  --hx-field-border: #6e6a63;
-  --hx-field-border-hover: #97928a;
-  --hx-field-border-focus: #f25a24;
-  --hx-field-halo: rgba(242, 90, 36, 0.25);
+  --hx-field: #1a2431;
+  --hx-field-border: #5c6979;
+  --hx-field-border-hover: #e6e9ec;
+  --hx-field-border-focus: #e6e9ec;
+  --hx-field-halo: rgba(212, 68, 11, 0.4);
 
-  --hx-primary: #f25a24;
-  --hx-primary-hover: #f7794a;
-  --hx-primary-fg: #1e1d1b;
-  --hx-primary-soft: rgba(242, 90, 36, 0.14);
-  --hx-primary-soft-hover: rgba(242, 90, 36, 0.22);
-  --hx-primary-soft-pressed: rgba(242, 90, 36, 0.3);
-  --hx-primary-soft-fg: #f7794a;
-  --hx-primary-soft-fg-pressed: #fca176;
-  --hx-primary-outline-border: rgba(247, 121, 74, 0.5);
-  --hx-primary-outline-border-hover: #f7794a;
-  --hx-accent: #f25a24;
+  --hx-primary: #d4440b;
+  --hx-primary-hover: #b23c10;
+  --hx-primary-fg: #fafafa;
+  --hx-primary-soft: rgba(212, 68, 11, 0.16);
+  --hx-primary-soft-hover: rgba(212, 68, 11, 0.24);
+  --hx-primary-soft-pressed: rgba(212, 68, 11, 0.32);
+  --hx-primary-soft-fg: #ff8a5c;
+  --hx-primary-soft-fg-pressed: #ffab88;
+  --hx-primary-outline-border: rgba(255, 138, 92, 0.5);
+  --hx-primary-outline-border-hover: #ff8a5c;
+  --hx-accent: #d4440b;
 
-  /* Secondary inverts: Paper fill, Ink text. */
-  --hx-secondary: #f7f6f3;
-  --hx-secondary-hover: #dedbd3;
-  --hx-secondary-fg: #1e1d1b;
+  /* Secondary inverts: light fill, dark text. */
+  --hx-secondary: #e6e9ec;
+  --hx-secondary-hover: #b4bdc8;
+  --hx-secondary-fg: #10161f;
 
   --hx-danger: #9f1239;
   --hx-danger-hover: #881337;
@@ -317,18 +318,18 @@
   --hx-info-text: #93c5fd;
   --hx-purple-bg: rgba(124, 58, 237, 0.24);
   --hx-purple-text: #c4b5fd;
-  --hx-neutral: #97928a;
-  --hx-neutral-bg: #3a3733;
-  --hx-neutral-text: #dedbd3;
+  --hx-neutral: #8a95a3;
+  --hx-neutral-bg: #253041;
+  --hx-neutral-text: #d3d9e1;
 
-  --hx-focus-ring: 0 0 0 2px #1e1d1b, 0 0 0 4px #f7f6f3;
-  --hx-focus-gap: #1e1d1b;
-  --hx-focus-color: #f7f6f3;
+  --hx-focus-ring: 0 0 0 2px #10161f, 0 0 0 4px #e6e9ec;
+  --hx-focus-gap: #10161f;
+  --hx-focus-color: #e6e9ec;
 
-  /* Ink shadows vanish on Ink: depth comes from the #3A3733 frame instead. */
-  --hx-e1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px #3a3733;
-  --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #3a3733;
-  --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #3a3733;
+  /* Shadows vanish on a dark background: depth comes from the #2A3645 frame instead. */
+  --hx-e1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px #2a3645;
+  --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #2a3645;
+  --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #2a3645;
   --hx-overlay: rgba(0, 0, 0, 0.6);
 
   color-scheme: dark;
@@ -473,7 +474,7 @@
   text-transform: uppercase;
 }
 
-/* Data: Geist Mono with tabular figures — amounts, references, dates, IBAN, codes. */
+/* Data: IBM Plex Mono with tabular figures — amounts, references, dates, IBAN, codes. */
 @utility type-data {
   font-family: var(--hx-font-mono);
   font-variant-numeric: tabular-nums slashed-zero;
@@ -500,7 +501,7 @@
 
 /* ---------------------------------------------------------------------------
  * Field frame — shared by inputs, selects, textareas and input groups (a wrapper holding an input and add-ons).
- * Focus: 1.5px Ink border (1px border + 0.5px inset) and a 4px Flame 200 halo.
+ * Focus: 1.5px Ink border (1px border + 0.5px inset) and a 3px Flame 200 halo (translucent Flame in dark).
  * ------------------------------------------------------------------------- */
 @utility skeleton {
   background-color: var(--hx-skeleton);
@@ -554,7 +555,7 @@
     border-color: var(--hx-field-border-focus);
     box-shadow:
       inset 0 0 0 0.5px var(--hx-field-border-focus),
-      0 0 0 4px var(--hx-field-halo);
+      0 0 0 3px var(--hx-field-halo);
   }
 
   &:is([aria-invalid='true'], [data-invalid], :has([aria-invalid='true'], [data-invalid])) {
@@ -568,7 +569,7 @@
     ) {
     box-shadow:
       inset 0 0 0 0.5px var(--hx-error),
-      0 0 0 4px var(--hx-field-halo);
+      0 0 0 3px var(--hx-field-halo);
   }
 
   &:is([readonly], [data-readonly], :has(input[readonly], textarea[readonly])) {
