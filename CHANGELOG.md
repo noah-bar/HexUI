@@ -56,3 +56,7 @@
   and `useToast` (a stack at the bottom right, 6px corners, e2), `Tooltip` (an ink-blue label), `Progress` (2px
   corners, a sweeping bar for an unknown duration) and `EmptyState` (the icon in a hexagon). Status icons are drawn
   in a hexagon instead of a circle. `FileListItem` now uses `Progress`.
+- Overlay components, with the same API as HexUI_v1: `AlertDialog` (built on the `Dialog` look, 448px, the veil does
+  not close it), `Popover` (a floating container, 6px, e2), `ContextMenu` and `Menubar` (the items of `Menu`; menubar
+  triggers are ghost buttons) and `Command` with `CommandDialog` (a palette near the top of the screen, shortcuts in
+  IBM Plex Mono).

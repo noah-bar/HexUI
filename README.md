@@ -104,6 +104,11 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Tooltip` and parts                        | Base UI props (`delay`, `open`…); `TooltipContent` `side`, `align`; an ink-blue label; `TooltipProvider` for toolbars                                            |
 | `Progress`                                 | `value` (`null`: a sweeping bar), `label`, `showValue`, `size` (`md` 4px, `lg` 8px), `intent`                                                                    |
 | `EmptyState`                               | `icon` (in a hexagon), `title`, `description`, `action`                                                                                                          |
+| `AlertDialog` and parts                    | Base UI props; like `Dialog` but 448px wide and the veil does not close it; Cancel left, the action right                                                        |
+| `Popover` and parts                        | Base UI props; `PopoverContent` `side`, `align`; `PopoverTitle`, `PopoverDescription`, `PopoverClose`                                                            |
+| `ContextMenu` and parts                    | the items of `Menu`, opened by a right click or a long press on `ContextMenuTrigger`                                                                             |
+| `Menubar` and parts                        | `variant` (`default`: a framed bar, `ghost`); `MenubarMenu`, `MenubarTrigger`, `MenubarContent` and the items of `Menu`                                          |
+| `Command` and parts                        | Base UI autocomplete props (`items`, `itemToStringValue`…); `CommandInput`, `CommandItem` (`onClick`), `CommandShortcut`, `CommandDialog`                        |
 | Formats                                    | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                        |
 | Hooks                                      | `useTheme`, `themeScript`, `useMediaQuery`, `useDebouncedValue`, `cn`                                                                                            |
 
