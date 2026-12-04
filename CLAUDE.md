@@ -6,8 +6,10 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
 - **The visual direction is validated: translate it, never reinterpret it.** Source of truth: the brief (colors,
   type, radii, component specs). When a value is not specified, ask rather than invent.
 - No circles anywhere: use the hexagon (`hx:shape-hex hx:aspect-hex`). Pill radius is for switches only.
-- Text on Flame is Ink, never white. Links are Flame 700 (`hx:text-link`), never Flame 500 on light.
-- Data (amounts, references, dates, IBAN, codes) uses `hx:type-data` (Geist Mono, tabular figures). Swiss formats
+- The theme is the Hex-Tech site's (`../hex-tech`, the user's choice): cool grays, ink blue, Flame `#d4440b`, Public Sans
+  and IBM Plex Mono. Text on Flame is light (`#fafafa`), as on the site. Links are Flame 700 (`hx:text-link`), never
+  Flame 500 on light.
+- Data (amounts, references, dates, IBAN, codes) uses `hx:type-data` (IBM Plex Mono, tabular figures). Swiss formats
   come from `src/lib/swiss.ts`.
 - Components only use semantic tokens (`hx:bg-surface`, `hx:text-fg-muted`…), never raw palette values, so dark
   mode follows. New tokens go in `src/styles/index.css`, in both the light and the dark block.
@@ -15,12 +17,14 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   around the shape: `outline` and `box-shadow` follow the box, not the hexagon.
 - **Components mirror HexUI_v1**: same component list, same names and props (`startIcon`, `endIcon`, `loading`,
   `iconOnly`…), one folder + one `.stories.tsx` each. Only the look comes from the brief. Build them one at a time,
-  when the user asks: so far `Autocomplete`, `Badge`, `Button`, `Checkbox`, `DataTable`, `Dialog`, `DropdownMenu`, `Input`,
-  `InputNumber`, `Label`, `Menu`, `Pagination`, `Panel`, `Radio`, `Select`, `Sheet`, `Skeleton`, `Spinner`, `Table` and `Textarea`.
+  when the user asks: so far `Autocomplete`, `Badge`, `Button`, `ButtonGroup`, `Calendar`, `Checkbox`, `Combobox`, `DataTable`,
+  `DatePicker`, `Dialog`, `DropdownMenu`, `Field`, `FileUpload`, `FormSection`, `Input`, `InputNumber`, `Label`, `Menu`,
+  `Pagination`, `Panel`, `Radio`, `Select`, `Sheet`, `Skeleton`, `Slider`, `Spinner`, `Switch`, `Table`, `Textarea` and
+  `Toggle`.
 - Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
 - Button variant `primary-outline` replaces v1's `primary-soft` (the user's choice): built like `danger`, in Flame.
 - Buttons use `hx:rounded-button` (3px), fields `hx:rounded-sm` (4px): the user's choice, it overrides the brief.
-- Table header: an Ink band in light, Paper titles and rule without background in dark (the user's choice), set by
+- Table header: an ink-blue band in light, Paper titles and rule without background in dark (the user's choice), set by
   the `--hx-table-head*` tokens.
 - No cube loader (the user's choice): loading is the `Spinner` (Flame arc around a hexagon), also used by `Button`.
 - Dialog footers: Cancel is a `ghost` button on the left, the action on the right; `danger-solid` only there.

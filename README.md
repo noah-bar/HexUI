@@ -8,7 +8,7 @@ v4, shipped as precompiled CSS, with Swiss data formats built in.
 - **No Tailwind required**: the stylesheet is precompiled. If the app does use Tailwind, nothing collides: every class
   is prefixed with `hx:`, every variable with `--hx-*`, and no global reset is shipped.
 - **Light and dark themes**, with a `useTheme` hook and a no-flash script.
-- **Fonts included**: Geist and Geist Mono come with the package.
+- **Fonts included**: Public Sans and IBM Plex Mono come with the package (the Hex-Tech site's fonts).
 - **Typed**: TypeScript, ESM only, tree-shakeable, marked `'use client'`.
 
 ## Installation
@@ -27,7 +27,7 @@ Import the styles once. In an app that uses Tailwind CSS v4, put hex-ui **before
 
 Without Tailwind, import the stylesheet from the entry point instead: `import '@hxtc/hex-ui/styles.css';`
 
-Add `class="hx-app"` to `<body>`: Paper background, Ink text, Geist 15/24, and a 1.75px stroke for Lucide icons.
+Add `class="hx-app"` to `<body>`: Paper background, Ink text, Public Sans 15/24, and a 1.75px stroke for Lucide icons.
 
 ## Example
 
@@ -67,30 +67,40 @@ prefer the semantic tokens.
 
 Same API as HexUI_v1, with the hex-ui look. So far:
 
-| Component                | Props                                                                                                                                                            |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`                 | `variant`, `size` (sm 32 / md 40 / lg 48), `startIcon`, `endIcon`, `loading` (the spinner), `iconOnly` (`true` or `'mobile'`)                                    |
-| `Badge`                  | `variant` (`neutral`, `brand`, `info`, `success`, `warning`, `danger`, `purple`), `dot` (a hexagon), `render`                                                    |
-| `Spinner`                | `size` (xs 12 → xl 40), `tone` (`accent`, `muted`, `current`), `label`; a Flame arc around a hexagon                                                             |
-| `Skeleton`               | `div` props; a 16px bar with a slow shimmer (still under reduced motion), sized with `className`                                                                 |
-| `InputNumber`            | v1 props (`decimalPlaces`, `required`, `showSteppers`, `align`, `min`, `max`, `step`, `locale`, `format`…), plus `size` and a `suffix` block (`CHF`, `%`)        |
-| `Input`                  | `size`, `startIcon`, `endIcon`; a lock when read-only                                                                                                            |
-| `Table` and parts        | `density`; rows `selected`, `current`; heads `align`, `sortDirection`, `onSort`; `TableEmpty`, `TableCaption`                                                    |
-| `Textarea`               | native `textarea` props; same frame and states as `Input`, 3 lines, resizable                                                                                    |
-| `Label`                  | `required` (bordeaux asterisk); `htmlFor` or wrapping a control                                                                                                  |
-| `Panel`                  | `render` (change the element); a white card, 6px corners, elevation e1, 8px padding by default                                                                   |
-| `Pagination`             | `page`, `totalPages`, `onPageChange`, `maxVisible` (default 7), localizable labels; `getVisiblePages`                                                            |
-| `DataTable` and parts    | `ordering` (Django style) / `onOrderingChange`, `pagination` / `onSkipChange`, `rangeLabel`, `showCurrent`; sticky header, loading and empty rows                |
-| `Dialog` and parts       | Base UI props (`open`, `onOpenChange`, `defaultOpen`…); 6px corners, elevation e3, footer with Cancel left and the action right                                  |
-| `Sheet` and parts        | `side` (`right` default, `left`, `top`, `bottom`), `size` (`sm`, `md`, `lg`, `full`); fixed header and footer around a scrolling `SheetBody`, `SheetCloseButton` |
-| `Select` and parts       | Base UI props (`items`, `value`, `onValueChange`…); trigger `size` (sm / md / lg, like `Input`); `mobile="sheet"`, `sheetTitle`                                  |
-| `Autocomplete` and parts | Base UI props (`items`, `filter`, `autoHighlight`…); input `size`, `clearable`; `AutocompleteStatus` with `loading` (the Spinner), `AutocompleteEmpty`           |
-| `Menu` and parts         | items with `variant="danger"`, checkbox and radio items (a hexagon), submenus, `MenuShortcut`; `mobile="sheet"`                                                  |
-| `DropdownMenu` and parts | the same parts as `Menu`, with shadcn/ui names                                                                                                                   |
-| `Checkbox`               | Base UI props (`checked`, `indeterminate`, `onCheckedChange`…); Flame when checked, Ink check                                                                    |
-| `Radio`, `RadioGroup`    | Base UI props (`value`, `defaultValue`, `onValueChange`…); a hexagon, never a circle                                                                             |
-| Formats                  | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                        |
-| Hooks                    | `useTheme`, `themeScript`, `useMediaQuery`, `useDebouncedValue`, `cn`                                                                                            |
+| Component                                  | Props                                                                                                                                                            |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`                                   | `variant`, `size` (sm 32 / md 40 / lg 48), `startIcon`, `endIcon`, `loading` (the spinner), `iconOnly` (`true` or `'mobile'`)                                    |
+| `Badge`                                    | `variant` (`neutral`, `brand`, `info`, `success`, `warning`, `danger`, `purple`), `dot` (a hexagon), `render`                                                    |
+| `Spinner`                                  | `size` (xs 12 → xl 40), `tone` (`accent`, `muted`, `current`), `label`; a Flame arc around a hexagon                                                             |
+| `Skeleton`                                 | `div` props; a 16px bar with a slow shimmer (still under reduced motion), sized with `className`                                                                 |
+| `InputNumber`                              | v1 props (`decimalPlaces`, `required`, `showSteppers`, `align`, `min`, `max`, `step`, `locale`, `format`…), plus `size` and a `suffix` block (`CHF`, `%`)        |
+| `Input`                                    | `size`, `startIcon`, `endIcon`; a lock when read-only                                                                                                            |
+| `Table` and parts                          | `density`; rows `selected`, `current`; heads `align`, `sortDirection`, `onSort`; `TableEmpty`, `TableCaption`                                                    |
+| `Textarea`                                 | native `textarea` props; same frame and states as `Input`, 3 lines, resizable                                                                                    |
+| `Label`                                    | `required` (bordeaux asterisk); `htmlFor` or wrapping a control                                                                                                  |
+| `Panel`                                    | `render` (change the element); a white card, 6px corners, elevation e1, 8px padding by default                                                                   |
+| `Pagination`                               | `page`, `totalPages`, `onPageChange`, `maxVisible` (default 7), localizable labels; `getVisiblePages`                                                            |
+| `DataTable` and parts                      | `ordering` (Django style) / `onOrderingChange`, `pagination` / `onSkipChange`, `rangeLabel`, `showCurrent`; sticky header, loading and empty rows                |
+| `Dialog` and parts                         | Base UI props (`open`, `onOpenChange`, `defaultOpen`…); 6px corners, elevation e3, footer with Cancel left and the action right                                  |
+| `Sheet` and parts                          | `side` (`right` default, `left`, `top`, `bottom`), `size` (`sm`, `md`, `lg`, `full`); fixed header and footer around a scrolling `SheetBody`, `SheetCloseButton` |
+| `Select` and parts                         | Base UI props (`items`, `value`, `onValueChange`…); trigger `size` (sm / md / lg, like `Input`); `mobile="sheet"`, `sheetTitle`                                  |
+| `Autocomplete` and parts                   | Base UI props (`items`, `filter`, `autoHighlight`…); input `size`, `clearable`; `AutocompleteStatus` with `loading` (the Spinner), `AutocompleteEmpty`           |
+| `Menu` and parts                           | items with `variant="danger"`, checkbox and radio items (a hexagon), submenus, `MenuShortcut`; `mobile="sheet"`                                                  |
+| `DropdownMenu` and parts                   | the same parts as `Menu`, with shadcn/ui names                                                                                                                   |
+| `Checkbox`                                 | Base UI props (`checked`, `indeterminate`, `onCheckedChange`…); Flame when checked, light check                                                                  |
+| `Radio`, `RadioGroup`                      | Base UI props (`value`, `defaultValue`, `onValueChange`…); a hexagon, never a circle                                                                             |
+| `Field` and parts                          | `FieldLabel` (the `Label`, `required`), `FieldDescription`, `FieldError` (`match`), `FieldItem`; `FieldRow` (`columns`, `stackBelow`)                            |
+| `FormSection`                              | `title`, `description`; a rule between sections                                                                                                                  |
+| `Switch`                                   | Base UI props (`checked`, `onCheckedChange`…); 40×20, the only pill, with a hexagonal thumb                                                                      |
+| `Slider`                                   | `label`, `showValue`, `thumbLabels`; a range with an array; hexagonal thumbs                                                                                     |
+| `Toggle`, `ToggleGroup`                    | `variant` (`outline`, `subtle`), `size` (32 / 40 / 48); `multiple` on the group                                                                                  |
+| `ButtonGroup`                              | `orientation`; attached buttons, a thin line between filled ones                                                                                                 |
+| `Combobox` and parts                       | Base UI props (`items`, `multiple`…); `ComboboxInput` (`size`, `clearable`), `ComboboxChips`, `ComboboxTrigger` + `ComboboxSearch`; `mobile="sheet"`             |
+| `Calendar`                                 | `mode` (`single`, `range`), `value` as ISO dates, `min`, `max`, `isDateDisabled`, `numberOfMonths`, `locale`, `weekStartsOn`                                     |
+| `DatePicker`, `DateRangePicker`            | ISO `value`, typed as `dd.mm.yyyy`; `size`, `clearable`, `min`, `max`, `name`; range `presets`                                                                   |
+| `FileDropzone`, `FileList`, `FileListItem` | `accept`, `multiple`, `maxSize`, `maxFiles`, `onFilesSelected`, `compact`; items `status`, `progress`, `error`, `onRemove`                                       |
+| Formats                                    | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                        |
+| Hooks                                      | `useTheme`, `themeScript`, `useMediaQuery`, `useDebouncedValue`, `cn`                                                                                            |
 
 ## Development
 

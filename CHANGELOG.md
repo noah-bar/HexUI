@@ -43,3 +43,12 @@
   `size`); checks are Flame, the radio item is a hexagon. Adds the internal `CheckIcon` and `ChevronDownIcon`.
 - `Autocomplete`, with the same API as HexUI_v1: the input is a field (40px, with `size`) with a clear button, the
   popup a floating container (6px, e2), and `AutocompleteStatus` shows the `Spinner` while loading.
+- Theme of the Hex-Tech site: cool gray neutrals, an ink blue (`--hx-color-ink-blue`), Flame `#d4440b` with light text
+  on it, Public Sans and IBM Plex Mono in place of Geist. Field focus: an Ink border and a 3px Flame 200 halo. The primary
+  button darkens to Flame 700 on hover. Token names are unchanged.
+- Form components, with the same API as HexUI_v1: `Field` (and `FieldLabel`, `FieldDescription`, `FieldError`,
+  `FieldItem`, `FieldRow`), `FormSection`, `Switch` (a pill with a hexagonal thumb), `Slider` (hexagonal thumbs),
+  `Toggle` and `ToggleGroup`, `ButtonGroup`, `Combobox` (input, chips, or trigger with a search in the popup),
+  `Calendar`, `DatePicker` and `DateRangePicker` (typed as `dd.mm.yyyy`, ISO values), `FileDropzone`, `FileList` and
+  `FileListItem`. Adds the internal `CalendarIcon`, `SearchIcon` (a hexagonal lens), `UploadIcon` and `FileIcon`, and
+  ISO date helpers (`src/lib/date.ts`).
