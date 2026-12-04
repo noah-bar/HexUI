@@ -331,3 +331,79 @@ export {
   type CommandDialogProps,
   type CommandProps,
 } from './components/command/Command';
+export { AppHeader, AppHeaderBrand, AppHeaderActions } from './components/app-header/AppHeader';
+export {
+  useSidebar,
+  SidebarProvider,
+  Sidebar,
+  SidebarTrigger,
+  SidebarRail,
+  SidebarInset,
+  SidebarInsetHeader,
+  SidebarHeader,
+  SidebarFooter,
+  SidebarSeparator,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupAction,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  sidebarMenuButtonVariants,
+  SidebarMenuButton,
+  SidebarMenuAction,
+  SidebarMenuBadge,
+  SidebarMenuSkeleton,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
+  SidebarMenuCollapsible,
+  SidebarMenuCollapsibleTrigger,
+  SidebarMenuCollapsibleContent,
+  type SidebarProviderProps,
+  type SidebarProps,
+  type SidebarTriggerProps,
+  type SidebarInsetHeaderProps,
+  type SidebarMenuButtonProps,
+  type SidebarMenuActionProps,
+  type SidebarMenuSubButtonProps,
+} from './components/sidebar/Sidebar';
+export {
+  PageHeader,
+  PageHeaderHeading,
+  PageHeaderTitle,
+  PageHeaderDescription,
+  PageHeaderActions,
+  PageHeaderActionSeparator,
+  type PageHeaderProps,
+  type PageHeaderActionsProps,
+} from './components/page-header/PageHeader';
+export {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+  type BreadcrumbProps,
+  type BreadcrumbLinkProps,
+} from './components/breadcrumb/Breadcrumb';
+export { Tabs, TabsList, TabsTab, TabsPanel } from './components/tabs/Tabs';
+export {
+  Stepper,
+  StepperItem,
+  type StepStatus,
+  type StepperProps,
+  type StepperItemProps,
+} from './components/stepper/Stepper';
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './components/accordion/Accordion';
+export {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleChevron,
+  CollapsibleContent,
+} from './components/collapsible/Collapsible';
+export { Separator } from './components/separator/Separator';
+export { SafeArea, type SafeAreaProps } from './components/safe-area/SafeArea';
