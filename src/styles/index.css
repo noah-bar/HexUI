@@ -243,6 +243,7 @@
   --hx-e2: 0 6px 16px rgba(27, 43, 66, 0.1), 0 0 0 1px rgba(27, 43, 66, 0.04);
   --hx-e3: 0 20px 44px rgba(27, 43, 66, 0.18);
   --hx-overlay: rgba(16, 22, 31, 0.48);
+  --hx-overlay-fg: #fafafa; /* text and icons on the overlay */
 
   color-scheme: light;
 }
@@ -343,6 +344,7 @@
   --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #2a3645;
   --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #2a3645;
   --hx-overlay: rgba(0, 0, 0, 0.6);
+  --hx-overlay-fg: #fafafa;
 
   color-scheme: dark;
 }
@@ -434,6 +436,7 @@
   --color-status-neutral-text: var(--hx-neutral-text);
 
   --color-overlay: var(--hx-overlay);
+  --color-overlay-fg: var(--hx-overlay-fg);
 
   --shadow-e1: var(--hx-e1);
   --shadow-e2: var(--hx-e2);

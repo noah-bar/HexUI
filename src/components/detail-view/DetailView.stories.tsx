@@ -1,0 +1,133 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Building2, Mail, MoreHorizontal, Pencil } from 'lucide-react';
+import { formatAmount, formatIban } from '../../lib/swiss';
+import { Badge } from '../badge/Badge';
+import { Button } from '../button/Button';
+import { TabsTab } from '../tabs/Tabs';
+import {
+  DetailItem,
+  DetailList,
+  DetailSection,
+  DetailView,
+  DetailViewActions,
+  DetailViewContent,
+  DetailViewDescription,
+  DetailViewHeader,
+  DetailViewHeading,
+  DetailViewImage,
+  DetailViewMeta,
+  DetailViewTabs,
+  DetailViewTabsList,
+  DetailViewTabsPanel,
+  DetailViewTitle,
+} from './DetailView';
+
+const meta = {
+  title: 'Components/DetailView',
+  component: DetailView,
+  tags: ['autodocs'],
+} satisfies Meta<typeof DetailView>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+function Header() {
+  return (
+    <DetailViewHeader>
+      <DetailViewImage>
+        <Building2 />
+      </DetailViewImage>
+      <DetailViewHeading>
+        <div className="hx:flex hx:items-center hx:gap-2">
+          <DetailViewTitle>Muller SA</DetailViewTitle>
+          <Badge variant="success">Active</Badge>
+        </div>
+        <DetailViewDescription>Avenue de la Gare 12, 1003 Lausanne</DetailViewDescription>
+        <DetailViewMeta>
+          Customer <span className="hx:type-data">C-0042</span> since <span className="hx:type-data">14.03.2019</span>
+        </DetailViewMeta>
+      </DetailViewHeading>
+      <DetailViewActions>
+        <Button variant="ghost" size="sm" startIcon={<Pencil />} iconOnly="mobile">
+          Edit
+        </Button>
+        <Button variant="ghost" size="sm" iconOnly startIcon={<MoreHorizontal />}>
+          More actions
+        </Button>
+      </DetailViewActions>
+    </DetailViewHeader>
+  );
+}
+
+function Fields() {
+  return (
+    <>
+      <DetailSection title="Contact">
+        <DetailList columns={3}>
+          <DetailItem label="Contact person" value="Léa Muller" />
+          <DetailItem
+            label="Email"
+            value={
+              <a href="mailto:lea@muller.ch" className="hx:inline-flex hx:items-center hx:gap-1 hx:text-link">
+                <Mail className="hx:size-3.5" /> lea@muller.ch
+              </a>
+            }
+          />
+          <DetailItem label="Phone" value={<span className="hx:type-data">+41 21 555 12 34</span>} />
+        </DetailList>
+      </DetailSection>
+      <DetailSection title="Billing">
+        <DetailList columns={3}>
+          <DetailItem
+            label="IBAN"
+            value={<span className="hx:type-data">{formatIban('CH9300762011623852957')}</span>}
+          />
+          <DetailItem label="Payment terms" value="30" unit="days" />
+          <DetailItem label="Open balance" value={<span className="hx:type-data">{formatAmount(12450.5)}</span>} />
+          <DetailItem label="VAT number" value="" />
+          <DetailItem
+            label="Notes"
+            span="full"
+            value={'Invoices by email only.\nCall before the 20th for any change.'}
+          />
+        </DetailList>
+      </DetailSection>
+    </>
+  );
+}
+
+export const Default: Story = {
+  render: () => (
+    <DetailView className="hx:max-w-3xl">
+      <Header />
+      <DetailViewContent>
+        <Fields />
+      </DetailViewContent>
+    </DetailView>
+  ),
+};
+
+/** Tabs under the header; the active one is marked by the Flame slash. */
+export const WithTabs: Story = {
+  render: () => (
+    <DetailView className="hx:max-w-3xl">
+      <Header />
+      <DetailViewTabs defaultValue="details">
+        <DetailViewTabsList>
+          <TabsTab value="details">Details</TabsTab>
+          <TabsTab value="invoices">Invoices</TabsTab>
+          <TabsTab value="history">History</TabsTab>
+        </DetailViewTabsList>
+        <DetailViewTabsPanel value="details">
+          <Fields />
+        </DetailViewTabsPanel>
+        <DetailViewTabsPanel value="invoices" className="hx:text-14 hx:text-fg-muted">
+          23 invoices, 1 overdue.
+        </DetailViewTabsPanel>
+        <DetailViewTabsPanel value="history" className="hx:text-14 hx:text-fg-muted">
+          Created on 14.03.2019.
+        </DetailViewTabsPanel>
+      </DetailViewTabs>
+    </DetailView>
+  ),
+};
