@@ -119,12 +119,19 @@ export function StepperItem({
       </svg>
       <span
         className={cn(
-          'hx:relative hx:type-data hx:text-12 hx:transition-colors hx:duration-200',
+          'hx:relative hx:flex hx:items-center hx:justify-center hx:type-data hx:text-12 hx:transition-colors hx:duration-200',
           'hx:[&_svg]:size-3.5 hx:[&_svg]:[stroke-width:2.5]',
           markClassNames[status],
         )}
       >
-        {status === 'complete' ? <CheckIcon /> : status === 'error' ? <XIcon /> : (icon ?? index + 1)}
+        {status === 'complete' ? (
+          // The check's path sits half a unit above its box's center: nudged down to sit in the middle of the hexagon.
+          <CheckIcon className="hx:translate-y-[0.75px]" />
+        ) : status === 'error' ? (
+          <XIcon />
+        ) : (
+          (icon ?? index + 1)
+        )}
       </span>
     </span>
   );
