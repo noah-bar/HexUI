@@ -73,3 +73,8 @@
 - Danger and error go from bordeaux to red (`#b91c1c`, hover `#991b1b`; light tints of red), in light and dark:
   danger buttons, menu items, field errors, the required asterisk, error badges and messages.
 - Field focus halo in dark: Flame at 70% instead of 40%, which barely showed on the dark surface.
+- Data display components, with the same API as HexUI_v1: `Card` (a `Panel` with a header, content and footer),
+  `DetailView` (a record with sections or tabs; labels in the `Label` style, an empty value shows a dash), `Stat` (the
+  value in IBM Plex Mono at the h2 size) and `Avatar` (initials in pale Flame; `shape` is `hexagon` or `square`, in
+  place of v1's `circle`; `AvatarGroup` outlines each avatar with a surface-colored hexagon). Adds the internal
+  `ExpandIcon` and the `--hx-overlay-fg` token. hex-ui now has every component of HexUI_v1.
