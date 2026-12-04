@@ -52,3 +52,7 @@
   `Calendar`, `DatePicker` and `DateRangePicker` (typed as `dd.mm.yyyy`, ISO values), `FileDropzone`, `FileList` and
   `FileListItem`. Adds the internal `CalendarIcon`, `SearchIcon` (a hexagonal lens), `UploadIcon` and `FileIcon`, and
   ISO date helpers (`src/lib/date.ts`).
+- Feedback components, with the same API as HexUI_v1: `MessageBar` (status colors, never the orange), `ToastProvider`
+  and `useToast` (a stack at the bottom right, 6px corners, e2), `Tooltip` (an ink-blue label), `Progress` (2px
+  corners, a sweeping bar for an unknown duration) and `EmptyState` (the icon in a hexagon). Status icons are drawn
+  in a hexagon instead of a circle. `FileListItem` now uses `Progress`.

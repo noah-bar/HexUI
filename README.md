@@ -99,6 +99,11 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Calendar`                                 | `mode` (`single`, `range`), `value` as ISO dates, `min`, `max`, `isDateDisabled`, `numberOfMonths`, `locale`, `weekStartsOn`                                     |
 | `DatePicker`, `DateRangePicker`            | ISO `value`, typed as `dd.mm.yyyy`; `size`, `clearable`, `min`, `max`, `name`; range `presets`                                                                   |
 | `FileDropzone`, `FileList`, `FileListItem` | `accept`, `multiple`, `maxSize`, `maxFiles`, `onFilesSelected`, `compact`; items `status`, `progress`, `error`, `onRemove`                                       |
+| `MessageBar` and parts                     | `intent` (`info`, `success`, `warning`, `danger`), `icon`, `onDismiss`; `MessageBarBody`, `MessageBarTitle`, `MessageBarActions`                                 |
+| `ToastProvider`, `useToast`                | Base UI toast manager (`add`, `close`, `promise`…); `type` (`success`, `error`, `warning`, `info`, `loading`), `actionProps`                                     |
+| `Tooltip` and parts                        | Base UI props (`delay`, `open`…); `TooltipContent` `side`, `align`; an ink-blue label; `TooltipProvider` for toolbars                                            |
+| `Progress`                                 | `value` (`null`: a sweeping bar), `label`, `showValue`, `size` (`md` 4px, `lg` 8px), `intent`                                                                    |
+| `EmptyState`                               | `icon` (in a hexagon), `title`, `description`, `action`                                                                                                          |
 | Formats                                    | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                        |
 | Hooks                                      | `useTheme`, `themeScript`, `useMediaQuery`, `useDebouncedValue`, `cn`                                                                                            |
 
