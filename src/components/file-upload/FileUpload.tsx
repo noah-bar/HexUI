@@ -1,8 +1,8 @@
-import { Progress as BaseProgress } from '@base-ui/react/progress';
 import { useRef, useState, type ChangeEvent, type ComponentProps, type DragEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { FileIcon, UploadIcon, XIcon } from '../../lib/icons';
 import { inputGroupButtonClassName } from '../../lib/popupStyles';
+import { Progress } from '../progress/Progress';
 
 export type FileRejection = {
   file: File;
@@ -256,16 +256,7 @@ export function FileListItem({
           )}
         </span>
         {status === 'uploading' && (
-          <BaseProgress.Root value={progress} aria-label={typeof name === 'string' ? name : undefined}>
-            <BaseProgress.Track className="hx:h-1 hx:overflow-hidden hx:rounded-xs hx:bg-surface-pressed">
-              <BaseProgress.Indicator
-                className={cn(
-                  'hx:block hx:h-full hx:bg-accent hx:transition-[width] hx:duration-200',
-                  progress === null && 'hx:w-1/3 hx:animate-pulse hx:motion-reduce:animate-none',
-                )}
-              />
-            </BaseProgress.Track>
-          </BaseProgress.Root>
+          <Progress value={progress} aria-label={typeof name === 'string' ? name : undefined} />
         )}
         {failed && error && <span className="hx:text-13 hx:text-error-text">{error}</span>}
       </span>
