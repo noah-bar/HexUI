@@ -82,3 +82,10 @@
   full-height table.
 - Table header in dark: a band one step above the surface (`#212c3a`) over a `--hx-border` rule, in place of no
   background over a near-white rule.
+- Page layouts, beyond HexUI_v1: `Page` (the page's padding; `fill` for a full-height list) and `PageContent` (a
+  readable 768px column, or `full`). A sticky `PageHeader` first in a `Page` covers its padding.
+- `SidebarBrand`: the logo and name at the top of a sidebar, the name hidden when it folds to icons.
+- `SidebarInsetHeader` `mobileOnly`: a bar below 768px for the `SidebarTrigger` in an app without an `AppHeader`, on
+  the page background; it sets `--hx-header-offset` so page headers stick below it.
+- `DetailSection` `level`: an h2 title in a `DetailView` without a header, below the page's h1.
+- `DetailViewContent` draws its top rule only below a header, not first in the `DetailView`.

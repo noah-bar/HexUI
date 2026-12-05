@@ -24,11 +24,13 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   `Menubar`, `Command`, `AppHeader`,
   `Sidebar`, `PageHeader`, `Breadcrumb`, `Tabs`, `Stepper`, `Accordion`, `Collapsible`, `Separator`, `SafeArea`, `Card`,
   `DetailView`, `Stat` and `Avatar`.
+- Beyond HexUI_v1 (the user's choice, taken from the Bismuth app): `Page` and `PageContent` (page layouts),
+  `SidebarBrand` and `SidebarInsetHeader mobileOnly` (an app without an `AppHeader`), `DetailSection` `level`.
 - Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
 - Button variant `primary-outline` replaces v1's `primary-soft` (the user's choice): built like `danger`, in Flame.
 - Buttons use `hx:rounded-button` (3px), fields `hx:rounded-sm` (4px): the user's choice, it overrides the brief.
-- Table header: an Ink band in light, like the AppHeader, Paper titles and rule without background in dark (the user's choice), set by
-  the `--hx-table-head*` tokens.
+- Table header: an Ink band in light, like the AppHeader; in dark, a band one step above the surface (`#212c3a`) over a
+  `--hx-border` rule (the user's choice), set by the `--hx-table-head*` tokens.
 - AppHeader: an Ink band (`#18181b`) in light and dark (the user's choice), set by the `--hx-header*` tokens; its buttons use
   the `header` variant (a `SidebarTrigger` inside it takes it on its own).
 - Danger and error are red (`#b91c1c`, the user's choice): it overrides the brief's bordeaux.
@@ -38,6 +40,8 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   (Sheet, sidebars, top bars) is square; every floating container (Panel, Dialog, menus, popovers) is 6px
   (`hx:rounded-md`); controls stay at 2px (badge), 3px (button), 4px (field).
 - A card is the `Panel` component (stories included), never an ad hoc `rounded-md bg-surface shadow-e1` div.
+- Surfaces (the user's choice, see the README's Surfaces section): the page frame (title, breadcrumb, command bar, search)
+  sits on the page background, the main content in one card, forms included; cards never nest, sections group inside one.
 - Every visible label is the `Label` component (stories included), linked with `htmlFor`; never a bare `<span>` or
   `<label>`.
 - Every component has a `.stories.tsx`. `npm test` runs unit tests and every story in Chromium with axe (a violation
