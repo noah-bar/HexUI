@@ -1,4 +1,4 @@
-import { createContext, useContext, type ComponentProps } from 'react';
+import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 
 const PageContext = createContext(false);
@@ -37,20 +37,52 @@ export function Page({ fill = false, className, ...props }: PageProps) {
 }
 
 export type PageContentProps = ComponentProps<'div'> & {
-  /** `readable` (768px) for a record or a form, `full` for a table. */
+  /** Maximum width of the main column: `readable` (768px) or `full`. */
   width?: 'readable' | 'full';
+  /** Supplementary content, alongside the main column when there is room and below it otherwise. */
+  aside?: ReactNode;
+  /** Hide the aside below the application's 768px mobile breakpoint. */
+  hideAsideOnMobile?: boolean;
 };
 
-/** The content below the `PageHeader`: its cards (a `Panel`, a `DetailView`) 16px apart, never cards nested in them. */
-export function PageContent({ width = 'readable', className, ...props }: PageContentProps) {
+const contentClassName = 'hx:flex hx:min-h-0 hx:w-full hx:min-w-0 hx:flex-1 hx:flex-col hx:gap-4';
+
+/** The main content below the header, with an optional supplementary column. */
+export function PageContent({
+  width = 'readable',
+  aside,
+  hideAsideOnMobile = false,
+  className,
+  children,
+  ...props
+}: PageContentProps) {
+  const mainClassName = cn(contentClassName, width === 'readable' && 'hx:max-w-3xl');
+
+  if (aside == null) {
+    return (
+      <div className={cn(mainClassName, className)} {...props}>
+        {children}
+      </div>
+    );
+  }
+
   return (
-    <div
-      className={cn(
-        'hx:flex hx:min-h-0 hx:w-full hx:min-w-0 hx:flex-1 hx:flex-col hx:gap-4',
-        width === 'readable' && 'hx:max-w-3xl',
-        className,
-      )}
-      {...props}
-    />
+    <div className={cn(contentClassName, 'hx:@container', className)} {...props}>
+      <div
+        className={cn(
+          'hx:grid hx:min-h-0 hx:flex-1 hx:content-start hx:gap-4 hx:@min-[69rem]:grid-rows-[minmax(0,1fr)]',
+          width === 'readable'
+            ? 'hx:@min-[69rem]:grid-cols-[48rem_20rem]'
+            : 'hx:@min-[69rem]:grid-cols-[minmax(0,1fr)_20rem]',
+        )}
+      >
+        <div className={mainClassName}>{children}</div>
+        <div
+          className={cn('hx:w-full hx:min-w-0 hx:max-w-80 hx:self-start', hideAsideOnMobile && 'hx:hidden hx:md:block')}
+        >
+          {aside}
+        </div>
+      </div>
+    </div>
   );
 }

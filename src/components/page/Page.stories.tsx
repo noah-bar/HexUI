@@ -148,9 +148,9 @@ export const List: Story = {
   },
 };
 
-/** A form: a sticky header with its title and commands, the fields in one `Panel` of readable width. */
-export const Form: Story = {
-  render: () => (
+/** A form: a sticky header with its title and commands, fields in two panels. */
+export const Form: StoryObj<typeof PageContent> = {
+  render: (args) => (
     <Shell>
       <form onSubmit={(event) => event.preventDefault()}>
         <Page>
@@ -169,9 +169,17 @@ export const Form: Story = {
               </Button>
             </PageHeaderActions>
           </PageHeader>
-          <PageContent>
+          <PageContent {...args}>
             <Panel className="hx:flex hx:flex-col hx:gap-6 hx:p-6">
-              {['Name', 'Email', 'Phone', 'Street', 'City', 'Country'].map((label) => (
+              {['Name', 'Email', 'Phone'].map((label) => (
+                <Field key={label}>
+                  <FieldLabel>{label}</FieldLabel>
+                  <Input />
+                </Field>
+              ))}
+            </Panel>
+            <Panel className="hx:flex hx:flex-col hx:gap-6 hx:p-6">
+              {['Street', 'City', 'Country'].map((label) => (
                 <Field key={label}>
                   <FieldLabel>{label}</FieldLabel>
                   <Input />
@@ -183,6 +191,18 @@ export const Form: Story = {
       </form>
     </Shell>
   ),
+};
+
+export const WithAside: StoryObj<typeof PageContent> = {
+  ...Form,
+  args: {
+    aside: <Panel className="hx:p-4">Customer reference: C-1042</Panel>,
+  },
+};
+
+export const HideAsideOnMobile: StoryObj<typeof PageContent> = {
+  ...WithAside,
+  args: { ...WithAside.args, hideAsideOnMobile: true },
 };
 
 /**
