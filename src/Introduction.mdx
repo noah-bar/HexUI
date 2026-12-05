@@ -25,8 +25,22 @@ dashboards, e-signatures, access rights, Bexio / Abacus / SAP integrations.
 ## Color rules
 
 - Flame covers ~5% of the screen: primary action, focus, selection.
-- Text on Flame is always Ink, never white.
-- Never Flame 500 text on a light background: links are Flame 700.
+- Filled primary controls use the light `--hx-primary-fg` token.
+- Use `hx:text-link` for links so their color follows the active theme.
 - A status always reads through a color **and** a label.
 
 Switch the theme (light / dark) in the toolbar.
+
+## Application pages
+
+Compose listings, records and forms with `SidebarInset`, `Page`, `PageHeader` and `PageContent`. Use
+`Page fill` with `PageContent width="full"` for a listing that scrolls inside its table. The default readable
+width caps the main column at 768px. Pass supplementary panels as `aside` on `PageContent` and use
+`hideAsideOnMobile` when that information can be omitted on small screens.
+
+See <a href="./index.html?path=/docs/components-page--docs" target="_top">Page in Storybook</a> and
+
+<a href="./index.html?path=/docs/components-pageheader--docs" target="_top">
+  PageHeader in Storybook
+</a>
+. The repository README contains the full application composition guide.

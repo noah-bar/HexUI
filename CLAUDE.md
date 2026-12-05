@@ -3,6 +3,9 @@
 Design system of Hex-Tech business apps. React 19 + Base UI + Tailwind CSS v4, precompiled (`hx:` prefix, `--hx-*`
 variables). Tooling and conventions follow the sister libraries `../HexGlass` and `../HexUI_v1`.
 
+When building an app with Hex UI, follow the [application composition guide](README.md#building-a-hex-tech-app).
+Use `SidebarInset → Page → PageHeader + PageContent`, with the optional `aside` on `PageContent`.
+
 - **The visual direction is validated: translate it, never reinterpret it.** Source of truth: the brief (colors,
   type, radii, component specs). When a value is not specified, ask rather than invent.
 - No circles anywhere: use the hexagon (`hx:shape-hex hx:aspect-hex`). Pill radius is for switches only.
@@ -32,7 +35,8 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   title (hidden on a record, whose `DetailView` shows it), command bar. Don't bring the other variants back.
 - The command bar is all ghost (the user's choice): `ghost` buttons, the main action in `ghost-primary` (never a filled
   `primary` there), a search in `Input variant="ghost"`, groups split by separators, all on the left. These ghost
-  variants are for command bars only; forms and content keep framed fields and `primary` buttons.
+  variants keep the toolbar compact. Form fields keep their frames. Save and Cancel can use `ghost` in
+  `PageHeaderActions`. Use filled `primary` for actions such as dialog confirmations.
 - Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
 - Button variants (the user's choice): `primary`, `secondary`, `outline`, `ghost`, `ghost-primary` (Flame text, no fill),
   `ghost-danger` (red text, no fill), `danger` (filled). No outlined Flame or red buttons (v1's `primary-soft`,

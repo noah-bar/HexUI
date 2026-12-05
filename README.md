@@ -70,43 +70,91 @@ card on that background: the sidebar, the page header (breadcrumb, title, comman
 `DataTable` in a `Panel`, a record in a `DetailView`, a form's fields in a `Panel` or a `Card` (their strong border
 keeps them distinct on the surface). Never nest cards: group inside one with sections (`DetailSection`, `FormSection`).
 
-## Page layouts
+## Building a Hex-Tech app
 
-There is one application layout. In a `SidebarProvider`: a `Sidebar`, a floating card 8px from the window's edges,
-with the brand on top (`SidebarBrand` in `SidebarHeader`) and the app-wide commands (theme, account) in its
-`SidebarFooter`; then the `SidebarInset`, with a `SidebarInsetHeader` first (the `SidebarTrigger` and the brand: the bar
-that opens the drawer below 768px, hidden above). A page goes in the `SidebarInset`, as a `Page` with a `PageHeader`
-first and a `PageContent` below. From 768px the `Page` keeps 8px from the window's edges, like the sidebar, so their
-tops and bottoms line up; its cards are 16px apart, and 16px from the sidebar.
+### Application shell
 
-The `PageHeader` is a `Panel`: a `Breadcrumb`, a `PageHeaderHeading` and the `PageHeaderActions`.
+Compose the shell with `SidebarProvider`, `Sidebar` and `SidebarInset`. Use the floating sidebar for application
+navigation. Put the brand in `SidebarHeader`, scrollable navigation groups in `SidebarContent` and app-wide
+commands such as theme and account in `SidebarFooter`. A shared resource such as a standards library can also
+live in the sidebar. Render `SidebarInsetHeader` first inside `SidebarInset`, with the brand and `SidebarTrigger`
+for the mobile drawer below 768px.
 
-- **List**: `<Page fill>` fills the window; the header holds the title, then the ghost search, a separator and the
-  `ghost-primary` create button in the `PageHeaderActions` (see below); `<PageContent width="full">` a `Panel`
-  (`hx:h-full hx:p-0`) with the `DataTable`, which scrolls inside.
-- **Form**: `<PageHeader sticky>` with the title, then Save, a separator and Cancel; the fields in a `Panel`
-  (`hx:p-6`) in a readable `PageContent`. Wrap the `Page` in the `form`.
-- **Record**: `<PageHeader sticky>` with the commands, its heading in `hx:sr-only`: the title, the description and
-  the image go in the `DetailViewHeader` of the `DetailView`, in a readable `PageContent`.
+Inside the inset, use the same `Page` composition for listings, records and forms. Put `PageHeader` first and
+`PageContent` below it. `Page` provides 8px of outer padding on desktop, 16px on mobile and 16px between the
+header and content. Use sibling `Panel` components for independent blocks and `FormSection` or `DetailSection`
+to group related information within a panel.
 
-First in a `Page`, a sticky `PageHeader` also covers the page's padding above it and the gap below it, so content
-scrolls out of sight around it.
+### Size and scroll behavior
 
-### The command bar: everything ghost
+| Need                                                                     | Composition                                  |
+| ------------------------------------------------------------------------ | -------------------------------------------- |
+| Content that grows and scrolls with the page                             | `<Page>`                                     |
+| Content that fills the available viewport height below the mobile header | `<Page fill>` inside `SidebarInset`          |
+| Main column aligned left and capped at 768px                             | `<PageContent>` (default `width="readable"`) |
+| Main column that uses all available width                                | `<PageContent width="full">`                 |
 
-`PageHeaderActions` is built like a desktop toolbar: no control in it has a fill or a frame at rest, so a list's bar
-reads like a record's. Its controls all start on the left, groups split by a `PageHeaderActionSeparator`:
+`fill` controls height and `width` controls the main column. Use them together for a full-height listing. Give the
+table panel the remaining height with `hx:h-full hx:p-0` so the `DataTable` can scroll inside it.
 
-| In the command bar      | Use                                                                              |
-| ----------------------- | -------------------------------------------------------------------------------- |
-| Commands, filters, menu | `Button variant="ghost" size="sm"` (`iconOnly="mobile"`)                         |
-| The main action         | `Button variant="ghost-primary" size="sm"`: Flame text, never a filled button    |
-| A search                | `Input variant="ghost" size="sm" type="search"` with a `startIcon`, `hx:sm:w-60` |
+```tsx
+<Page fill>
+  <PageHeader>{/* Breadcrumb and PageHeaderActions */}</PageHeader>
+  <PageContent width="full">
+    <Panel className="hx:h-full hx:p-0">
+      <DataTable>{/* Table header and body */}</DataTable>
+    </Panel>
+  </PageContent>
+</Page>
+```
 
-On a list: the search, a separator, the create action, a separator, then the other commands (filters, export). A
-ghost input shows no frame until it is hovered (the gray of a ghost button) or focused (the full field, border and
-halo). These ghost variants belong to command bars only: in a form, a dialog or the content, fields keep their frame
-and the main action is a `primary` button.
+### Supplementary panel
+
+Pass one or more main panels as `PageContent` children and supplementary content as `aside`. Use it for content
+that helps with the current task, such as an inspection summary, a form section index or related records.
+With `width="readable"`, the main column keeps its 768px cap with or without the aside. At 69rem of available
+**content width** (1,104px at standard sizing), the aside sits to the right in a 20rem column with a 1rem gap.
+Below that threshold it stacks underneath. The threshold follows the content container, so changing the sidebar
+width can change the arrangement at the same viewport size. Set `hideAsideOnMobile` to hide the aside below
+768px of **viewport width**. Keep required fields, actions and essential information in the main column.
+
+### Page patterns
+
+- **Listing.** Use the breadcrumb on the first row and commands on the second. If the breadcrumb identifies
+  the listing, use a visually hidden heading with `hx:sr-only` when you need a page `h1`. Group search, creation,
+  filters and other commands on the left. Use `DataTable` for server data, with application-controlled sorting
+  and pagination. Choose compact density for data-heavy screens, right-align amounts, and show status labels
+  with their colors. When filters are applied, show their active state and give users a way to remove individual
+  filters or reset them together when several can be active.
+- **Record.** Use `PageHeader sticky` when commands should remain available during scrolling. If `DetailView`
+  carries the visible title and description, keep the page heading visually hidden in the header. Use
+  `DetailSection` and `DetailList` for related fields, and sibling panels or an `aside` when related information
+  should be visible alongside the record.
+- **Form.** Wrap `Page` in the actual `form` so the Save button in `PageHeaderActions` can submit it. Use
+  `PageHeader sticky` on long forms, a readable `PageContent`, and one or more `Panel` children. Use framed
+  controls with `FieldLabel` and `FieldError`. Use `FieldRow` to size fields to their content and stack them
+  when the available width shrinks. Save and Cancel can use `ghost` in the command bar.
+
+### PageHeader commands
+
+| Command                          | Variant                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------- |
+| Standard command or filter       | `Button variant="ghost" size="sm"`                                                     |
+| Main command that needs emphasis | `Button variant="ghost-primary" size="sm"`                                             |
+| Search                           | `Input variant="ghost" size="sm" type="search"`, a search icon and an accessible label |
+| Destructive command              | `ghost-danger` where appropriate, with a confirmation for consequential actions        |
+
+Keep commands in `PageHeaderActions` and use `PageHeaderActionSeparator` between groups. For a listing, use
+`hx:flex-1 hx:sm:w-60 hx:sm:flex-none` on the search so it has a stable width on larger screens and can adapt on
+small screens. Keep the search and commands on their own row so breadcrumb length does not shift them
+horizontally. A long breadcrumb can wrap. Use `primary` for actions that warrant a filled button, such as a
+dialog confirmation. Keep keyboard focus visible and give icon-only controls accessible labels.
+
+Use semantic color tokens and verify the same page in light and dark. Apply `hx:type-data` where tabular digits
+improve scanning, such as dates, amounts, identifiers and technical codes.
+
+See the [Page stories](src/components/page/Page.stories.tsx) for full-page examples and the
+[PageHeader stories](src/components/page-header/PageHeader.stories.tsx) for toolbar compositions.
 
 ## Contents
 
@@ -155,7 +203,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Menubar` and parts                        | `variant` (`default`: a framed bar, `ghost`); `MenubarMenu`, `MenubarTrigger`, `MenubarContent` and the items of `Menu`                                                                                               |
 | `Command` and parts                        | Base UI autocomplete props (`items`, `itemToStringValue`…); `CommandInput`, `CommandItem` (`onClick`), `CommandShortcut`, `CommandDialog`                                                                             |
 | `Sidebar` and parts                        | `SidebarProvider` (`defaultOpen`, `storageKey`), `collapsible` (`offcanvas`, `icon`, `none`); a floating card, a drawer on mobile; `SidebarBrand`, `SidebarInsetHeader` (the mobile bar)                              |
-| `Page`, `PageContent`                      | `fill` (the height of the `SidebarInset`); content `width` (`readable` 768px, `full`)                                                                                                                                 |
+| `Page`, `PageContent`                      | `fill` (the height of the `SidebarInset`); content `width` (`readable` 768px, `full`), `aside?`, `hideAsideOnMobile?`                                                                                                 |
 | `PageHeader` and parts                     | a `Panel`; `sticky`; `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions` (a ghost toolbar)                                                                                                                |
 | `Breadcrumb` and parts                     | `BreadcrumbLink` (`render` for a router link), `BreadcrumbPage`, `BreadcrumbEllipsis`; a Flame slash between levels                                                                                                   |
 | `Tabs` and parts                           | Base UI props (`value`, `defaultValue`, `onValueChange`…); the active tab marked by a sliding Flame slash                                                                                                             |
