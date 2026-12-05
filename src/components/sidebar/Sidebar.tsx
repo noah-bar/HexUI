@@ -354,14 +354,28 @@ export function SidebarInset({ className, ...props }: ComponentProps<'main'>) {
 
 export type SidebarInsetHeaderProps = ComponentProps<'header'> & {
   variant?: 'floating' | 'attached';
+  /**
+   * Show it below 768px only, for an app without an `AppHeader` whose sidebar holds the brand: it then carries the
+   * `SidebarTrigger` that opens the drawer, and page headers stick below it.
+   */
+  mobileOnly?: boolean;
 };
 
-export function SidebarInsetHeader({ variant = 'attached', className, children, ...props }: SidebarInsetHeaderProps) {
+export function SidebarInsetHeader({
+  variant = 'attached',
+  mobileOnly = false,
+  className,
+  children,
+  ...props
+}: SidebarInsetHeaderProps) {
   const floating = variant === 'floating';
   return (
     <header
+      data-hx-mobile-header={mobileOnly ? '' : undefined}
       className={cn(
-        'hx:sticky hx:top-(--hx-header-offset,0px) hx:z-10 hx:shrink-0',
+        'hx:sticky hx:z-10 hx:shrink-0',
+        // Mobile only: it sets --hx-header-offset itself (see index.css), so it must not stick below it.
+        mobileOnly ? 'hx:top-0 hx:z-20 hx:md:hidden' : 'hx:top-(--hx-header-offset,0px)',
         // Floating: the page color fills the gap above the card, so content does not show through while scrolling.
         floating && 'hx:bg-bg hx:p-2 hx:pb-0',
       )}
@@ -369,7 +383,9 @@ export function SidebarInsetHeader({ variant = 'attached', className, children, 
     >
       <div
         className={cn(
-          'hx:flex hx:h-12 hx:items-center hx:gap-2 hx:bg-surface hx:px-2',
+          'hx:flex hx:h-12 hx:items-center hx:gap-2 hx:px-2',
+          // Mobile only: on the page background, like the page headers that stick below it.
+          mobileOnly ? 'hx:bg-[var(--hx-page-bg,var(--hx-bg))]' : 'hx:bg-surface',
           floating ? 'hx:rounded-md hx:border hx:border-border hx:shadow-e1' : 'hx:border-b hx:border-border',
           className,
         )}
@@ -378,6 +394,28 @@ export function SidebarInsetHeader({ variant = 'attached', className, children, 
       </div>
     </header>
   );
+}
+
+/**
+ * The product's logo and name at the top of a sidebar, for an app without an `AppHeader`; usually a link to the home
+ * page: pass `href`, or `render` for a router Link. Put the name in a `span`: it hides when the sidebar folds to icons.
+ */
+export function SidebarBrand({ className, render, ...props }: useRender.ComponentProps<'a'>) {
+  return useRender({
+    defaultTagName: 'a',
+    render,
+    props: {
+      ...props,
+      className: cn(
+        'hx:flex hx:h-10 hx:min-w-0 hx:items-center hx:gap-2 hx:rounded-button hx:px-2 hx:text-body hx:font-semibold hx:whitespace-nowrap hx:text-fg hx:no-underline',
+        'hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:focus-ring',
+        'hx:[&_img]:size-6 hx:[&_img]:shrink-0 hx:[&_svg]:size-6 hx:[&_svg]:shrink-0 hx:[&>span]:truncate',
+        // Folded to icons, the sidebar is 48px wide: the logo alone, centered.
+        'hx:group-data-[collapsible=icon]/sidebar:px-1 hx:group-data-[collapsible=icon]/sidebar:[&>span]:hidden',
+        className,
+      ),
+    },
+  });
 }
 
 export function SidebarHeader({ className, ...props }: ComponentProps<'div'>) {

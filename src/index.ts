@@ -340,6 +340,7 @@ export {
   SidebarRail,
   SidebarInset,
   SidebarInsetHeader,
+  SidebarBrand,
   SidebarHeader,
   SidebarFooter,
   SidebarSeparator,
@@ -369,6 +370,7 @@ export {
   type SidebarMenuActionProps,
   type SidebarMenuSubButtonProps,
 } from './components/sidebar/Sidebar';
+export { Page, PageContent, useInPage, type PageProps, type PageContentProps } from './components/page/Page';
 export {
   PageHeader,
   PageHeaderHeading,
@@ -430,6 +432,7 @@ export {
   DetailViewTabsList,
   DetailViewTabsPanel,
   DetailSection,
+  type DetailSectionProps,
   DetailList,
   DetailItem,
   type DetailViewImageProps,

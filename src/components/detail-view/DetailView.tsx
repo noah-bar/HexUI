@@ -117,7 +117,8 @@ export function DetailViewActions({ className, ...props }: ComponentProps<'div'>
 const contentClassName = 'hx:min-h-0 hx:flex-1 hx:overflow-y-auto hx:p-3 hx:sm:p-4';
 
 export function DetailViewContent({ className, ...props }: ComponentProps<'div'>) {
-  return <div className={cn(contentClassName, 'hx:border-t hx:border-border', className)} {...props} />;
+  // The rule separates it from a DetailViewHeader; first in the card, it would double the card's edge.
+  return <div className={cn(contentClassName, 'hx:not-first:border-t hx:border-border', className)} {...props} />;
 }
 
 export function DetailViewTabs({ className, ...props }: ComponentProps<typeof Tabs>) {
@@ -140,13 +141,15 @@ export function DetailViewTabsPanel({ className, ...props }: ComponentProps<type
   return <TabsPanel className={mergeClassName(contentClassName, className)} {...props} />;
 }
 
+export type DetailSectionProps = Omit<ComponentProps<'section'>, 'title'> & {
+  title?: ReactNode;
+  /** The title's heading level: 3 below a `DetailViewTitle` (h2), 2 in a `DetailView` without a header, below the page's h1. */
+  level?: 2 | 3;
+};
+
 /** A group of fields under a title in the label style; a rule separates it from the previous one. */
-export function DetailSection({
-  title,
-  className,
-  children,
-  ...props
-}: Omit<ComponentProps<'section'>, 'title'> & { title?: ReactNode }) {
+export function DetailSection({ title, level = 3, className, children, ...props }: DetailSectionProps) {
+  const Heading = level === 2 ? 'h2' : 'h3';
   return (
     <section
       className={cn(
@@ -155,7 +158,7 @@ export function DetailSection({
       )}
       {...props}
     >
-      {title && <h3 className="hx:m-0 hx:type-label hx:text-fg-muted">{title}</h3>}
+      {title && <Heading className="hx:m-0 hx:type-label hx:text-fg-muted">{title}</Heading>}
       {children}
     </section>
   );

@@ -1,0 +1,205 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Pencil, Plus, Save, Search, Trash2, X } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { expect, within } from 'storybook/test';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../breadcrumb/Breadcrumb';
+import { Button } from '../button/Button';
+import {
+  DataTable,
+  DataTableBody,
+  DataTableCell,
+  DataTableHead,
+  DataTableHeader,
+  DataTableRow,
+} from '../data-table/DataTable';
+import { DetailItem, DetailList, DetailSection, DetailView, DetailViewContent } from '../detail-view/DetailView';
+import { Field, FieldLabel } from '../field/Field';
+import { Input } from '../input/Input';
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderActionSeparator,
+  PageHeaderHeading,
+  PageHeaderTitle,
+} from '../page-header/PageHeader';
+import { Panel } from '../panel/Panel';
+import { SidebarInset, SidebarProvider } from '../sidebar/Sidebar';
+import { Page, PageContent } from './Page';
+
+const meta = {
+  title: 'Components/Page',
+  component: Page,
+  tags: ['autodocs'],
+  parameters: { stage: 'bare', docs: { story: { inline: false, iframeHeight: 560 } } },
+} satisfies Meta<typeof Page>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const clients = Array.from({ length: 30 }, (_, index) => ({
+  id: index + 1,
+  name: `Client ${String(index + 1).padStart(2, '0')}`,
+  email: `client${index + 1}@example.ch`,
+}));
+
+function Shell({ children }: { children: ReactNode }) {
+  return (
+    <SidebarProvider>
+      <SidebarInset>{children}</SidebarInset>
+    </SidebarProvider>
+  );
+}
+
+function Crumbs({ children }: { children: ReactNode }) {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Clients</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>{children}</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+/** A list: the page fills the window and the table scrolls inside its `Panel`. */
+export const List: Story = {
+  render: () => (
+    <Shell>
+      <Page fill>
+        <PageHeader>
+          <PageHeaderHeading className="hx:sr-only">
+            <PageHeaderTitle>Clients</PageHeaderTitle>
+          </PageHeaderHeading>
+          <PageHeaderActions aria-label="Clients">
+            <Input
+              type="search"
+              aria-label="Search clients"
+              placeholder="Search…"
+              startIcon={<Search />}
+              className="hx:flex-1 hx:sm:w-64 hx:sm:flex-none"
+            />
+            <Button size="sm" startIcon={<Plus />} iconOnly="mobile" className="hx:ms-auto">
+              New client
+            </Button>
+          </PageHeaderActions>
+        </PageHeader>
+        <PageContent width="full">
+          <Panel className="hx:h-full hx:p-0">
+            <DataTable>
+              <DataTableHeader>
+                <DataTableRow>
+                  <DataTableHead>Name</DataTableHead>
+                  <DataTableHead>Email</DataTableHead>
+                </DataTableRow>
+              </DataTableHeader>
+              <DataTableBody colSpan={2}>
+                {clients.map((client) => (
+                  <DataTableRow key={client.id} value={client.id}>
+                    <DataTableCell>{client.name}</DataTableCell>
+                    <DataTableCell>{client.email}</DataTableCell>
+                  </DataTableRow>
+                ))}
+              </DataTableBody>
+            </DataTable>
+          </Panel>
+        </PageContent>
+      </Page>
+    </Shell>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('heading', { name: 'Clients' })).toBeInTheDocument();
+  },
+};
+
+/** A form: a sticky header with the commands, the fields in one `Panel` of readable width. */
+export const Form: Story = {
+  render: () => (
+    <Shell>
+      <form onSubmit={(event) => event.preventDefault()}>
+        <Page>
+          <PageHeader sticky>
+            <Crumbs>Edit</Crumbs>
+            <PageHeaderHeading>
+              <PageHeaderTitle>Muller SA</PageHeaderTitle>
+            </PageHeaderHeading>
+            <PageHeaderActions aria-label="Form">
+              <Button type="submit" variant="ghost" size="sm" startIcon={<Save />}>
+                Save
+              </Button>
+              <PageHeaderActionSeparator />
+              <Button variant="ghost" size="sm" startIcon={<X />}>
+                Cancel
+              </Button>
+            </PageHeaderActions>
+          </PageHeader>
+          <PageContent>
+            <Panel className="hx:flex hx:flex-col hx:gap-6 hx:p-6">
+              {['Name', 'Email', 'Phone', 'Street', 'City', 'Country'].map((label) => (
+                <Field key={label}>
+                  <FieldLabel>{label}</FieldLabel>
+                  <Input />
+                </Field>
+              ))}
+            </Panel>
+          </PageContent>
+        </Page>
+      </form>
+    </Shell>
+  ),
+};
+
+/** A record: its commands in the sticky header, its fields in one `DetailView`, grouped in sections. */
+export const Record: Story = {
+  render: () => (
+    <Shell>
+      <Page>
+        <PageHeader sticky>
+          <Crumbs>Muller SA</Crumbs>
+          <PageHeaderHeading>
+            <PageHeaderTitle>Muller SA</PageHeaderTitle>
+          </PageHeaderHeading>
+          <PageHeaderActions aria-label="Client">
+            <Button variant="ghost" size="sm" startIcon={<Pencil />}>
+              Edit
+            </Button>
+            <PageHeaderActionSeparator />
+            <Button variant="ghost" size="sm" startIcon={<Trash2 />}>
+              Delete
+            </Button>
+          </PageHeaderActions>
+        </PageHeader>
+        <PageContent>
+          <DetailView>
+            <DetailViewContent>
+              <DetailSection title="Contact" level={2}>
+                <DetailList columns={2}>
+                  <DetailItem label="Email" value="info@muller.ch" />
+                  <DetailItem label="Phone" value="+41 21 555 01 02" />
+                </DetailList>
+              </DetailSection>
+              <DetailSection title="Address" level={2}>
+                <DetailList columns={2}>
+                  <DetailItem label="Street" value="Avenue de la Gare 12" />
+                  <DetailItem label="City" value="1003 Lausanne" />
+                </DetailList>
+              </DetailSection>
+            </DetailViewContent>
+          </DetailView>
+        </PageContent>
+      </Page>
+    </Shell>
+  ),
+};

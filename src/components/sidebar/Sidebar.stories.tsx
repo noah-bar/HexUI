@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
+  ChevronsUpDown,
   FileText,
   LayoutDashboard,
   PanelLeft,
@@ -7,6 +8,7 @@ import {
   ReceiptText,
   Search,
   Settings,
+  Sun,
   UserRound,
   Users,
   Wallet,
@@ -24,17 +26,21 @@ import {
 } from '../breadcrumb/Breadcrumb';
 import { Button } from '../button/Button';
 import { PageHeader, PageHeaderDescription, PageHeaderHeading, PageHeaderTitle } from '../page-header/PageHeader';
+import { Page, PageContent } from '../page/Page';
 import { Panel } from '../panel/Panel';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '../tabs/Tabs';
 import {
   Sidebar,
+  SidebarBrand,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
   SidebarGroupAction,
   SidebarGroupContent,
   SidebarGroupLabel,
+  SidebarHeader,
   SidebarInset,
+  SidebarInsetHeader,
   SidebarMenu,
   SidebarMenuBadge,
   SidebarMenuButton,
@@ -48,6 +54,7 @@ import {
   SidebarMenuSubItem,
   SidebarProvider,
   SidebarRail,
+  SidebarSeparator,
   SidebarTrigger,
   type SidebarProps,
 } from './Sidebar';
@@ -245,5 +252,85 @@ export const Toggles: Story = {
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  },
+};
+
+/**
+ * Without an `AppHeader`: the brand heads the sidebar (`SidebarBrand`), the app-wide commands sit in its footer, and
+ * below 768px a mobile-only `SidebarInsetHeader` carries the trigger that opens the drawer.
+ */
+export const WithoutAppHeader: Story = {
+  render: () => (
+    <SidebarProvider>
+      <Sidebar collapsible="icon">
+        <SidebarHeader>
+          <SidebarBrand href="#">
+            <BrandMark />
+            <span>Hex-Tech Billing</span>
+          </SidebarBrand>
+        </SidebarHeader>
+        <SidebarSeparator />
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {pages.map((item) => (
+                  <SidebarMenuItem key={item.id}>
+                    <SidebarMenuButton isActive={item.id === 'invoices'} tooltip={item.label}>
+                      <item.icon />
+                      <span>{item.label}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarSeparator />
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Light theme">
+                <Sun />
+                <span>Light theme</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Ada Muller">
+                <UserRound />
+                <span>Ada Muller</span>
+                <ChevronsUpDown className="hx:ms-auto" />
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+        <SidebarRail />
+      </Sidebar>
+      <SidebarInset>
+        <SidebarInsetHeader mobileOnly>
+          <SidebarTrigger>
+            <PanelLeft />
+          </SidebarTrigger>
+          <SidebarBrand href="#">
+            <BrandMark />
+            <span>Hex-Tech Billing</span>
+          </SidebarBrand>
+        </SidebarInsetHeader>
+        <Page>
+          <PageHeader sticky>
+            <PageHeaderHeading>
+              <PageHeaderTitle>Invoices</PageHeaderTitle>
+            </PageHeaderHeading>
+          </PageHeader>
+          <PageContent>
+            <Panel className="hx:h-96 hx:p-4 hx:text-14 hx:text-fg-muted">The invoices.</Panel>
+          </PageContent>
+        </Page>
+      </SidebarInset>
+    </SidebarProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByRole('link', { name: 'Hex-Tech Billing' })[0]).toBeVisible();
   },
 };

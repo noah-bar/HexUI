@@ -1,23 +1,27 @@
 import { useRender } from '@base-ui/react/use-render';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn';
+import { useInPage } from '../page/Page';
 import { Separator } from '../separator/Separator';
 
 export type PageHeaderProps = ComponentProps<'div'> & {
   /**
    * Keep the whole header (breadcrumb, title, command bar) at the top of the window while the page scrolls, below the
-   * `AppHeader` if any. To cover the page's padding as well, pull it out with negative margins and pad it back.
+   * `AppHeader` if any. First in a `Page`, it covers the page's padding too, so content doesn't show beside it.
    */
   sticky?: boolean;
 };
 
 /** The top of a page: a `Breadcrumb`, then `PageHeaderHeading`, then `PageHeaderActions`. */
 export function PageHeader({ sticky = false, className, ...props }: PageHeaderProps) {
+  const inPage = useInPage();
   return (
     <div
       className={cn(
         'hx:flex hx:flex-col hx:gap-3',
         sticky && 'hx:sticky hx:top-(--hx-header-offset,0px) hx:z-10 hx:bg-[var(--hx-page-bg,var(--hx-bg))]',
+        // Pulled over the Page's padding (p-4 sm:p-6) and padded back.
+        sticky && inPage && 'hx:-mx-4 hx:-mt-4 hx:px-4 hx:pt-4 hx:sm:-mx-6 hx:sm:-mt-6 hx:sm:px-6 hx:sm:pt-6',
         className,
       )}
       {...props}

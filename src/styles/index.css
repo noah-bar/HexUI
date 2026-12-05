@@ -775,3 +775,10 @@
 :root:has([data-hx-app-header]) {
   --hx-header-offset: var(--hx-header-height);
 }
+
+/* A mobile-only SidebarInsetHeader (48px) plays the AppHeader's part below 768px. */
+@media (width < 48rem) {
+  :root:has([data-hx-mobile-header]) {
+    --hx-header-offset: 3rem;
+  }
+}
