@@ -16,7 +16,6 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { MOBILE_QUERY } from '../../lib/sheetPopup';
 import { cn, mergeClassName } from '../../lib/cn';
 import { ChevronRightIcon } from '../../lib/icons';
-import { useInAppHeader } from '../app-header/AppHeader';
 import { Button } from '../button/Button';
 import { Sheet, SheetContent, SheetTitle } from '../sheet/Sheet';
 import { Skeleton } from '../skeleton/Skeleton';
@@ -125,10 +124,7 @@ export function SidebarProvider({
           <div
             ref={providerRef}
             className={cn(
-              'hx:flex hx:min-h-[calc(100svh-var(--hx-header-offset,0px))] hx:w-full hx:overflow-x-clip hx:text-fg',
-              // An AppHeader as first child takes the whole first row; the sidebar and the page wrap below it.
-              'hx:has-[>[data-hx-app-header]]:min-h-svh hx:has-[>[data-hx-app-header]]:flex-wrap hx:has-[>[data-hx-app-header]]:content-start',
-              'hx:has-[>[data-variant=inset]]:bg-bg',
+              'hx:flex hx:min-h-svh hx:w-full hx:overflow-x-clip hx:text-fg',
               className,
             )}
             style={
@@ -151,18 +147,16 @@ export function SidebarProvider({
 
 export type SidebarProps = ComponentProps<'div'> & {
   side?: 'left' | 'right';
-  /**
-   * `sidebar`: a white column against the edge. `floating`: a card beside the page. `inset`: a gray column with no
-   * edge, and `SidebarInset` becomes a white card on the same gray.
-   */
-  variant?: 'floating' | 'sidebar' | 'inset';
   collapsible?: 'offcanvas' | 'icon' | 'none';
   mobileTitle?: string;
 };
 
+/**
+ * The application's navigation: a card floating 8px from the edges of the window, 16px from the page beside it (the
+ * page's own 8px included). Below 768px, a drawer.
+ */
 export function Sidebar({
   side = 'left',
-  variant = 'sidebar',
   collapsible = 'offcanvas',
   mobileTitle = 'Navigation',
   className,
@@ -171,15 +165,8 @@ export function Sidebar({
 }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
   const portalContainer = useContext(SidebarPortalContext);
-  const floating = variant === 'floating';
-
-  // Floating: a card beside the page. Sidebar: a flat column against the edge, set apart by a border.
-  // Inset: a flat gray column; the page card beside it sets it apart.
   const panelClassName = cn(
-    'hx:flex hx:size-full hx:flex-col',
-    variant === 'inset' ? 'hx:bg-bg' : 'hx:bg-surface',
-    floating && 'hx:rounded-md hx:border hx:border-border hx:shadow-e1',
-    variant === 'sidebar' && (side === 'left' ? 'hx:border-r hx:border-border' : 'hx:border-l hx:border-border'),
+    'hx:flex hx:size-full hx:flex-col hx:rounded-md hx:border hx:border-border hx:bg-surface hx:shadow-e1',
     className,
   );
 
@@ -187,12 +174,8 @@ export function Sidebar({
     return (
       <div
         data-sidebar="sidebar"
-        data-variant={variant}
         data-side={side}
-        className={cn(
-          'hx:group/sidebar hx:peer hx:w-(--hx-sidebar-width) hx:shrink-0',
-          floating && (side === 'left' ? 'hx:py-2 hx:pr-1 hx:pl-2' : 'hx:py-2 hx:pr-2 hx:pl-1'),
-        )}
+        className="hx:group/sidebar hx:w-[calc(var(--hx-sidebar-width)+1rem)] hx:shrink-0 hx:p-2"
         {...props}
       >
         <div className={panelClassName}>{children}</div>
@@ -203,8 +186,6 @@ export function Sidebar({
   if (isMobile) {
     return (
       <>
-        {/* The drawer is portaled: this marker keeps the variant in the flow for SidebarInset (peer-data-*). */}
-        <span aria-hidden="true" data-variant={variant} data-side={side} className="hx:peer hx:hidden" />
         <Sheet open={openMobile} onOpenChange={setOpenMobile}>
           <SheetContent
             side={side}
@@ -235,20 +216,17 @@ export function Sidebar({
     <div
       data-state={state}
       data-collapsible={collapsed ? collapsible : undefined}
-      data-variant={variant}
       data-side={side}
       className={cn(
         // Sticky, not fixed: stays in the page flow, so it also works inside a container.
-        // Below the AppHeader when there is one (see --hx-header-offset).
-        'hx:group/sidebar hx:peer hx:sticky hx:top-(--hx-header-offset,0px) hx:hidden hx:h-[calc(100svh-var(--hx-header-offset,0px))] hx:shrink-0 hx:self-start hx:md:block',
+        'hx:group/sidebar hx:sticky hx:top-0 hx:hidden hx:h-svh hx:shrink-0 hx:self-start hx:md:block',
         'hx:transition-[width] hx:duration-200 hx:ease-linear hx:motion-reduce:transition-none',
+        // The card and 8px on each side; hidden, nothing, so the page keeps its own 8px from the edge.
         hidden
           ? 'hx:w-0'
           : iconOnly
-            ? floating
-              ? 'hx:w-[calc(var(--hx-sidebar-width-icon)+0.75rem)]'
-              : 'hx:w-(--hx-sidebar-width-icon)'
-            : 'hx:w-(--hx-sidebar-width)',
+            ? 'hx:w-[calc(var(--hx-sidebar-width-icon)+1rem)]'
+            : 'hx:w-[calc(var(--hx-sidebar-width)+1rem)]',
       )}
     >
       <div
@@ -257,9 +235,9 @@ export function Sidebar({
           'hx:absolute hx:inset-y-0 hx:flex',
           'hx:transition-[translate,width] hx:duration-200 hx:ease-linear hx:motion-reduce:transition-none',
           side === 'left' ? 'hx:left-0' : 'hx:right-0',
-          iconOnly ? 'hx:w-full' : 'hx:w-(--hx-sidebar-width)',
+          iconOnly ? 'hx:w-full' : 'hx:w-[calc(var(--hx-sidebar-width)+1rem)]',
           hidden && (side === 'left' ? 'hx:-translate-x-full' : 'hx:translate-x-full'),
-          floating && (side === 'left' ? 'hx:py-2 hx:pr-1 hx:pl-2' : 'hx:py-2 hx:pr-2 hx:pl-1'),
+          'hx:p-2',
         )}
       >
         <div data-sidebar="sidebar" className={panelClassName} {...props}>
@@ -278,10 +256,9 @@ export type SidebarTriggerProps = ComponentProps<typeof Button> & {
 
 export function SidebarTrigger({ label = 'Toggle navigation', onClick, children, ...props }: SidebarTriggerProps) {
   const { toggleSidebar, open, openMobile, isMobile } = useSidebar();
-  const inAppHeader = useInAppHeader();
   return (
     <Button
-      variant={inAppHeader ? 'header' : 'ghost'}
+      variant="ghost"
       size="sm"
       iconOnly
       startIcon={children}
@@ -324,27 +301,15 @@ export function SidebarRail({
 }
 
 /**
- * The page beside the sidebar. `--hx-inset-height` is the height it fills in the window (below the AppHeader, inside
- * the margins of the `inset` variant): give it to a page that scrolls inside, such as a full-height table.
+ * The page beside the sidebar. `--hx-inset-height` is the height it fills in the window (below the
+ * `SidebarInsetHeader` on mobile): give it to a page that scrolls inside, such as a full-height table.
  */
 export function SidebarInset({ className, ...props }: ComponentProps<'main'>) {
   return (
     <main
       className={cn(
         'hx:relative hx:flex hx:min-h-(--hx-inset-height) hx:min-w-0 hx:flex-1 hx:flex-col',
-        // Below 768px the sidebar is a drawer, out of the flow: a zero basis would let the page fit beside an AppHeader,
-        // on its row, with no width. A full basis sends it to the next row.
-        'hx:max-md:basis-full',
         'hx:[--hx-inset-height:calc(100svh-var(--hx-header-offset,0px))]',
-        // Inset variant: a surface card. Full width on mobile; on larger screens, 0.5rem from the edges of the window
-        // and flush with the gray sidebar (or 0.5rem from the edge when the sidebar slides out).
-        'hx:peer-data-[variant=inset]:bg-surface hx:peer-data-[variant=inset]:[--hx-page-bg:var(--hx-surface)]',
-        'hx:md:peer-data-[variant=inset]:m-2 hx:md:peer-data-[variant=inset]:rounded-md hx:md:peer-data-[variant=inset]:border hx:md:peer-data-[variant=inset]:border-border hx:md:peer-data-[variant=inset]:shadow-e1',
-        'hx:md:peer-data-[variant=inset]:[--hx-inset-height:calc(100svh-var(--hx-header-offset,0px)-1rem)]',
-        'hx:md:peer-data-[variant=inset]:peer-data-[side=left]:ms-0 hx:md:peer-data-[variant=inset]:peer-data-[side=right]:me-0',
-        // One more condition than the rules above, so it wins over them.
-        'hx:md:peer-data-[variant=inset]:peer-data-[side=left]:peer-data-[collapsible=offcanvas]:ms-2',
-        'hx:md:peer-data-[variant=inset]:peer-data-[side=right]:peer-data-[collapsible=offcanvas]:me-2',
         className,
       )}
       {...props}
@@ -352,41 +317,16 @@ export function SidebarInset({ className, ...props }: ComponentProps<'main'>) {
   );
 }
 
-export type SidebarInsetHeaderProps = ComponentProps<'header'> & {
-  variant?: 'floating' | 'attached';
-  /**
-   * Show it below 768px only, for an app without an `AppHeader` whose sidebar holds the brand: it then carries the
-   * `SidebarTrigger` that opens the drawer, and page headers stick below it.
-   */
-  mobileOnly?: boolean;
-};
-
-export function SidebarInsetHeader({
-  variant = 'attached',
-  mobileOnly = false,
-  className,
-  children,
-  ...props
-}: SidebarInsetHeaderProps) {
-  const floating = variant === 'floating';
+/**
+ * The bar at the top of the page below 768px, where the sidebar is a drawer: the `SidebarTrigger` that opens it and
+ * the `SidebarBrand`. Hidden from 768px. Page headers stick below it (it sets `--hx-header-offset`, see index.css).
+ */
+export function SidebarInsetHeader({ className, children, ...props }: ComponentProps<'header'>) {
   return (
-    <header
-      data-hx-mobile-header={mobileOnly ? '' : undefined}
-      className={cn(
-        'hx:sticky hx:z-10 hx:shrink-0',
-        // Mobile only: it sets --hx-header-offset itself (see index.css), so it must not stick below it.
-        mobileOnly ? 'hx:top-0 hx:z-20 hx:md:hidden' : 'hx:top-(--hx-header-offset,0px)',
-        // Floating: the page color fills the gap above the card, so content does not show through while scrolling.
-        floating && 'hx:bg-bg hx:p-2 hx:pb-0',
-      )}
-      {...props}
-    >
+    <header data-hx-mobile-header="" className="hx:sticky hx:top-0 hx:z-20 hx:shrink-0 hx:md:hidden" {...props}>
       <div
         className={cn(
-          'hx:flex hx:h-12 hx:items-center hx:gap-2 hx:px-2',
-          // Mobile only: on the page background, like the page headers that stick below it.
-          mobileOnly ? 'hx:bg-[var(--hx-page-bg,var(--hx-bg))]' : 'hx:bg-surface',
-          floating ? 'hx:rounded-md hx:border hx:border-border hx:shadow-e1' : 'hx:border-b hx:border-border',
+          'hx:flex hx:h-12 hx:items-center hx:gap-2 hx:px-2 hx:bg-[var(--hx-page-bg,var(--hx-bg))]',
           className,
         )}
       >
@@ -397,7 +337,7 @@ export function SidebarInsetHeader({
 }
 
 /**
- * The product's logo and name at the top of a sidebar, for an app without an `AppHeader`; usually a link to the home
+ * The product's logo and name at the top of the sidebar and in the `SidebarInsetHeader`; usually a link to the home
  * page: pass `href`, or `render` for a router Link. Put the name in a `span`: it hides when the sidebar folds to icons.
  */
 export function SidebarBrand({ className, render, ...props }: useRender.ComponentProps<'a'>) {

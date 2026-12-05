@@ -21,11 +21,15 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   `DatePicker`, `Dialog`, `DropdownMenu`, `Field`, `FileUpload`, `FormSection`, `Input`, `InputNumber`, `Label`, `Menu`,
   `Pagination`, `Panel`, `Radio`, `Select`, `Sheet`, `Skeleton`, `Slider`, `Spinner`, `Switch`, `Table`, `Textarea`,
   `Toggle`, `MessageBar`, `Toast`, `Tooltip`, `Progress`, `EmptyState`, `AlertDialog`, `Popover`, `ContextMenu`,
-  `Menubar`, `Command`, `AppHeader`,
+  `Menubar`, `Command`,
   `Sidebar`, `PageHeader`, `Breadcrumb`, `Tabs`, `Stepper`, `Accordion`, `Collapsible`, `Separator`, `SafeArea`, `Card`,
   `DetailView`, `Stat` and `Avatar`.
 - Beyond HexUI_v1 (the user's choice, taken from the Bismuth app): `Page` and `PageContent` (page layouts),
-  `SidebarBrand` and `SidebarInsetHeader mobileOnly` (an app without an `AppHeader`), `DetailSection` `level`.
+  `SidebarBrand`, `SidebarInsetHeader` (the mobile bar), `DetailSection` `level`.
+- One application layout only (the user's choice): no `AppHeader`, no attached or inset sidebar. The sidebar is a
+  floating card 8px from the window's edges, holding the brand and the app-wide commands; the `Page` keeps 8px from the
+  edges too (16px on mobile), 16px between its cards and from the sidebar. The `PageHeader` is a `Panel`: breadcrumb,
+  title (hidden on a record, whose `DetailView` shows it), command bar. Don't bring the other variants back.
 - Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
 - Button variant `primary-outline` replaces v1's `primary-soft` (the user's choice): built like `danger`, in Flame.
 - Buttons use `hx:rounded-button` (3px), fields `hx:rounded-sm` (4px): the user's choice, it overrides the brief.
@@ -33,17 +37,15 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   melts into the Paper page); in dark, a band one step above the surface (`#212c3a`); both over a `--hx-border` rule,
   set by the `--hx-table-head*` tokens.
 - Pagination: the current page is a `primary` (Flame) button (the user's choice).
-- AppHeader: an Ink band (`#18181b`) in light and dark (the user's choice), set by the `--hx-header*` tokens; its buttons use
-  the `header` variant (a `SidebarTrigger` inside it takes it on its own).
 - Danger and error are red (`#b91c1c`, the user's choice): it overrides the brief's bordeaux.
 - No cube loader (the user's choice): loading is the `Spinner` (Flame arc around a hexagon), also used by `Button`.
 - Dialog footers: Cancel is a `ghost` button on the left, the action on the right; `danger-solid` only there.
 - Radii (the user's choice, it overrides the brief's 8px for modals and drawers): anything attached to a screen edge
-  (Sheet, sidebars, top bars) is square; every floating container (Panel, Dialog, menus, popovers) is 6px
+  (Sheet) is square; every floating container (Panel, Dialog, menus, popovers) is 6px
   (`hx:rounded-md`); controls stay at 2px (badge), 3px (button), 4px (field).
 - A card is the `Panel` component (stories included), never an ad hoc `rounded-md bg-surface shadow-e1` div.
-- Surfaces (the user's choice, see the README's Surfaces section): the page frame (title, breadcrumb, command bar, search)
-  sits on the page background, the main content in one card, forms included; cards never nest, sections group inside one.
+- Surfaces (the user's choice, see the README's Surfaces section): every block is a card on the page background: the
+  sidebar, the page header, the content (forms included); cards never nest, sections group inside one.
 - Every visible label is the `Label` component (stories included), linked with `htmlFor`; never a bare `<span>` or
   `<label>`.
 - Every component has a `.stories.tsx`. `npm test` runs unit tests and every story in Chromium with axe (a violation

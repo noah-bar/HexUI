@@ -7,7 +7,6 @@ import {
   Plus,
   ReceiptText,
   Search,
-  Settings,
   Sun,
   UserRound,
   Users,
@@ -15,7 +14,6 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
-import { AppHeader, AppHeaderActions, AppHeaderBrand } from '../app-header/AppHeader';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -25,10 +23,15 @@ import {
   BreadcrumbSeparator,
 } from '../breadcrumb/Breadcrumb';
 import { Button } from '../button/Button';
-import { PageHeader, PageHeaderDescription, PageHeaderHeading, PageHeaderTitle } from '../page-header/PageHeader';
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderDescription,
+  PageHeaderHeading,
+  PageHeaderTitle,
+} from '../page-header/PageHeader';
 import { Page, PageContent } from '../page/Page';
 import { Panel } from '../panel/Panel';
-import { Tabs, TabsList, TabsPanel, TabsTab } from '../tabs/Tabs';
 import {
   Sidebar,
   SidebarBrand,
@@ -84,27 +87,19 @@ const pages = [
   { id: 'customers', label: 'Customers', icon: Users },
 ];
 
-function App({ variant, collapsible = 'icon' }: Pick<SidebarProps, 'variant' | 'collapsible'>) {
+function App({ collapsible = 'icon' }: Pick<SidebarProps, 'collapsible'>) {
   const [page, setPage] = useState('invoices');
+  const label = pages.find((item) => item.id === page)?.label ?? 'Invoices';
   return (
     <SidebarProvider>
-      <AppHeader>
-        <SidebarTrigger>
-          <PanelLeft />
-        </SidebarTrigger>
-        <AppHeaderBrand href="#">
-          <BrandMark /> Hex-Tech Billing
-        </AppHeaderBrand>
-        <AppHeaderActions>
-          <Button variant="header" size="sm" iconOnly startIcon={<Search />}>
-            Search
-          </Button>
-          <Button variant="header" size="sm" iconOnly startIcon={<UserRound />}>
-            Account
-          </Button>
-        </AppHeaderActions>
-      </AppHeader>
-      <Sidebar variant={variant} collapsible={collapsible}>
+      <Sidebar collapsible={collapsible}>
+        <SidebarHeader>
+          <SidebarBrand href="#">
+            <BrandMark />
+            <span>Hex-Tech Billing</span>
+          </SidebarBrand>
+        </SidebarHeader>
+        <SidebarSeparator />
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>Billing</SidebarGroupLabel>
@@ -146,12 +141,20 @@ function App({ variant, collapsible = 'icon' }: Pick<SidebarProps, 'variant' | '
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
+        <SidebarSeparator />
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Settings">
-                <Settings />
-                <span>Settings</span>
+              <SidebarMenuButton tooltip="Light theme">
+                <Sun />
+                <span>Light theme</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Ada Muller">
+                <UserRound />
+                <span>Ada Muller</span>
+                <ChevronsUpDown className="hx:ms-auto" />
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -159,7 +162,16 @@ function App({ variant, collapsible = 'icon' }: Pick<SidebarProps, 'variant' | '
         <SidebarRail />
       </Sidebar>
       <SidebarInset>
-        <div className="hx:flex hx:flex-col hx:gap-6 hx:p-6">
+        <SidebarInsetHeader>
+          <SidebarTrigger>
+            <PanelLeft />
+          </SidebarTrigger>
+          <SidebarBrand href="#">
+            <BrandMark />
+            <span>Hex-Tech Billing</span>
+          </SidebarBrand>
+        </SidebarInsetHeader>
+        <Page fill>
           <PageHeader>
             <Breadcrumb>
               <BreadcrumbList>
@@ -168,53 +180,48 @@ function App({ variant, collapsible = 'icon' }: Pick<SidebarProps, 'variant' | '
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbPage>{pages.find((item) => item.id === page)?.label ?? 'Invoices'}</BreadcrumbPage>
+                  <BreadcrumbPage>{label}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
             <PageHeaderHeading>
-              <PageHeaderTitle>{pages.find((item) => item.id === page)?.label ?? 'Invoices'}</PageHeaderTitle>
+              <PageHeaderTitle>{label}</PageHeaderTitle>
               <PageHeaderDescription>87 invoices, 6 overdue.</PageHeaderDescription>
             </PageHeaderHeading>
+            <PageHeaderActions aria-label={label}>
+              <Button variant="ghost" size="sm" startIcon={<Search />}>
+                Search
+              </Button>
+              <Button size="sm" startIcon={<Plus />} className="hx:ms-auto">
+                New invoice
+              </Button>
+            </PageHeaderActions>
           </PageHeader>
-          <Tabs defaultValue="open">
-            <TabsList>
-              <TabsTab value="open">Open</TabsTab>
-              <TabsTab value="paid">Paid</TabsTab>
-              <TabsTab value="drafts">Drafts</TabsTab>
-            </TabsList>
-            <TabsPanel value="open">
-              <Panel className="hx:h-64 hx:p-4 hx:text-14 hx:text-fg-muted">The open invoices.</Panel>
-            </TabsPanel>
-            <TabsPanel value="paid">
-              <Panel className="hx:h-64 hx:p-4 hx:text-14 hx:text-fg-muted">The paid invoices.</Panel>
-            </TabsPanel>
-            <TabsPanel value="drafts">
-              <Panel className="hx:h-64 hx:p-4 hx:text-14 hx:text-fg-muted">The drafts.</Panel>
-            </TabsPanel>
-          </Tabs>
-        </div>
+          <PageContent width="full">
+            <Panel className="hx:h-full hx:overflow-y-auto hx:p-4 hx:text-14">
+              {Array.from({ length: 40 }, (_, index) => (
+                <p key={index} className="hx:m-0 hx:py-2 hx:text-fg-muted">
+                  Invoice <span className="hx:type-data">INV-2026-{String(index + 101).padStart(4, '0')}</span>
+                </p>
+              ))}
+            </Panel>
+          </PageContent>
+        </Page>
       </SidebarInset>
     </SidebarProvider>
   );
 }
 
-/** A column against the edge, under the AppHeader; the trigger folds it down to icons (tooltips name them). */
+/**
+ * The only layout: the sidebar is a card 8px from the edges of the window, headed by the brand, with the app-wide
+ * commands in its footer; the rail folds it to icons (tooltips name them). Below 768px it becomes a drawer, opened from
+ * the `SidebarInsetHeader`.
+ */
 export const Default: Story = {
   render: () => <App />,
 };
 
-/** `floating`: a card beside the page. */
-export const Floating: Story = {
-  render: () => <App variant="floating" />,
-};
-
-/** `inset`: a gray column with no edge; the page becomes a card. */
-export const Inset: Story = {
-  render: () => <App variant="inset" />,
-};
-
-/** `offcanvas`: the trigger slides it out entirely. */
+/** `offcanvas`: the rail slides it out entirely; the page keeps 8px from the edge. */
 export const Offcanvas: Story = {
   render: () => <App collapsible="offcanvas" />,
 };
@@ -247,90 +254,12 @@ export const Toggles: Story = {
   render: () => <App />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // The first one is the SidebarTrigger in the AppHeader; the second, the rail along the sidebar's edge.
-    const [trigger] = canvas.getAllByRole('button', { name: 'Toggle navigation' });
-    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    await userEvent.click(trigger);
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-  },
-};
-
-/**
- * Without an `AppHeader`: the brand heads the sidebar (`SidebarBrand`), the app-wide commands sit in its footer, and
- * below 768px a mobile-only `SidebarInsetHeader` carries the trigger that opens the drawer.
- */
-export const WithoutAppHeader: Story = {
-  render: () => (
-    <SidebarProvider>
-      <Sidebar collapsible="icon">
-        <SidebarHeader>
-          <SidebarBrand href="#">
-            <BrandMark />
-            <span>Hex-Tech Billing</span>
-          </SidebarBrand>
-        </SidebarHeader>
-        <SidebarSeparator />
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {pages.map((item) => (
-                  <SidebarMenuItem key={item.id}>
-                    <SidebarMenuButton isActive={item.id === 'invoices'} tooltip={item.label}>
-                      <item.icon />
-                      <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarSeparator />
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Light theme">
-                <Sun />
-                <span>Light theme</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Ada Muller">
-                <UserRound />
-                <span>Ada Muller</span>
-                <ChevronsUpDown className="hx:ms-auto" />
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
-        <SidebarRail />
-      </Sidebar>
-      <SidebarInset>
-        <SidebarInsetHeader mobileOnly>
-          <SidebarTrigger>
-            <PanelLeft />
-          </SidebarTrigger>
-          <SidebarBrand href="#">
-            <BrandMark />
-            <span>Hex-Tech Billing</span>
-          </SidebarBrand>
-        </SidebarInsetHeader>
-        <Page>
-          <PageHeader sticky>
-            <PageHeaderHeading>
-              <PageHeaderTitle>Invoices</PageHeaderTitle>
-            </PageHeaderHeading>
-          </PageHeader>
-          <PageContent>
-            <Panel className="hx:h-96 hx:p-4 hx:text-14 hx:text-fg-muted">The invoices.</Panel>
-          </PageContent>
-        </Page>
-      </SidebarInset>
-    </SidebarProvider>
-  ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
     await expect(canvas.getAllByRole('link', { name: 'Hex-Tech Billing' })[0]).toBeVisible();
+    // From 768px, the rail along the sidebar's edge folds it; the trigger, in the mobile bar, is hidden.
+    const rail = canvas.getByTitle('Toggle navigation');
+    const sidebar = canvasElement.querySelector('[data-state]');
+    await expect(sidebar).toHaveAttribute('data-state', 'expanded');
+    await userEvent.click(rail);
+    await expect(sidebar).toHaveAttribute('data-state', 'collapsed');
   },
 };

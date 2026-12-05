@@ -95,3 +95,10 @@
 - `label` type: letter spacing from 0.06em to 0.04em.
 - Table: the sort icon of the sorted column in Flame.
 - Muted and placeholder text in dark: `#9ba5b2` instead of `#8a95a3` (6.3:1 on a card instead of 5.2:1).
+- One application layout (breaking): the sidebar is always a floating card (`Sidebar` loses `variant`; the `sidebar`
+  and `inset` variants are gone), 8px from the window's edges; `--hx-sidebar-width` is now the card's width.
+  `AppHeader`, its parts, `Button variant="header"` and the `--hx-header*` color tokens are removed; the brand heads the
+  sidebar. `SidebarInsetHeader` is the mobile bar only (it loses `variant` and `mobileOnly`).
+- `PageHeader` is a `Panel` (breadcrumb, heading, command bar); `PageHeaderActions` loses its rule and `sticky`, and
+  its first ghost button's icon lines up with the breadcrumb. A sticky `PageHeader` also covers the gap below it.
+- `Page`: 8px from the window's edges from 768px (16px below), 16px between cards (`gap-4`, `PageContent` too).

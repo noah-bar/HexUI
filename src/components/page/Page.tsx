@@ -3,7 +3,7 @@ import { cn } from '../../lib/cn';
 
 const PageContext = createContext(false);
 
-/** True inside a `Page`: a sticky `PageHeader` there covers the page's padding as well. */
+/** True inside a `Page`: a sticky `PageHeader` there covers the page's padding and the gap below it as well. */
 export function useInPage() {
   return useContext(PageContext);
 }
@@ -17,16 +17,17 @@ export type PageProps = ComponentProps<'div'> & {
 };
 
 /**
- * A page of the application inside a `SidebarInset`: its padding, a `PageHeader` first, then its content. A list
- * fills the height (`fill`) with its table in a `Panel`; a record or a form keeps a readable `PageContent`.
+ * A page of the application inside a `SidebarInset`: a `PageHeader` first, then its content, 16px apart. From 768px,
+ * 8px from the edges of the window, like the sidebar, so every card lines up with it; 16px on mobile. A list fills the
+ * height (`fill`) with its table in a `Panel`; a record or a form keeps a readable `PageContent`.
  */
 export function Page({ fill = false, className, ...props }: PageProps) {
   return (
     <PageContext value={true}>
       <div
         className={cn(
-          'hx:flex hx:min-w-0 hx:flex-col hx:p-4 hx:sm:p-6',
-          fill ? 'hx:h-(--hx-inset-height) hx:gap-4' : 'hx:gap-6',
+          'hx:flex hx:min-w-0 hx:flex-col hx:gap-4 hx:p-4 hx:md:p-2',
+          fill && 'hx:h-(--hx-inset-height)',
           className,
         )}
         {...props}
@@ -40,12 +41,12 @@ export type PageContentProps = ComponentProps<'div'> & {
   width?: 'readable' | 'full';
 };
 
-/** The content below the `PageHeader`: one card (a `Panel`, a `DetailView`), never cards nested in it. */
+/** The content below the `PageHeader`: its cards (a `Panel`, a `DetailView`) 16px apart, never cards nested in them. */
 export function PageContent({ width = 'readable', className, ...props }: PageContentProps) {
   return (
     <div
       className={cn(
-        'hx:flex hx:min-h-0 hx:w-full hx:min-w-0 hx:flex-1 hx:flex-col hx:gap-6',
+        'hx:flex hx:min-h-0 hx:w-full hx:min-w-0 hx:flex-1 hx:flex-col hx:gap-4',
         width === 'readable' && 'hx:max-w-3xl',
         className,
       )}

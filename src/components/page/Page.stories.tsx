@@ -19,7 +19,17 @@ import {
   DataTableHeader,
   DataTableRow,
 } from '../data-table/DataTable';
-import { DetailItem, DetailList, DetailSection, DetailView, DetailViewContent } from '../detail-view/DetailView';
+import {
+  DetailItem,
+  DetailList,
+  DetailSection,
+  DetailView,
+  DetailViewContent,
+  DetailViewDescription,
+  DetailViewHeader,
+  DetailViewHeading,
+  DetailViewTitle,
+} from '../detail-view/DetailView';
 import { Field, FieldLabel } from '../field/Field';
 import { Input } from '../input/Input';
 import {
@@ -73,13 +83,24 @@ function Crumbs({ children }: { children: ReactNode }) {
   );
 }
 
-/** A list: the page fills the window and the table scrolls inside its `Panel`. */
+/** A list: breadcrumb, title and commands (the search, the main action) in the header; the table fills the height. */
 export const List: Story = {
   render: () => (
     <Shell>
       <Page fill>
         <PageHeader>
-          <PageHeaderHeading className="hx:sr-only">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#">Home</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Clients</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <PageHeaderHeading>
             <PageHeaderTitle>Clients</PageHeaderTitle>
           </PageHeaderHeading>
           <PageHeaderActions aria-label="Clients">
@@ -124,7 +145,7 @@ export const List: Story = {
   },
 };
 
-/** A form: a sticky header with the commands, the fields in one `Panel` of readable width. */
+/** A form: a sticky header with its title and commands, the fields in one `Panel` of readable width. */
 export const Form: Story = {
   render: () => (
     <Shell>
@@ -161,14 +182,17 @@ export const Form: Story = {
   ),
 };
 
-/** A record: its commands in the sticky header, its fields in one `DetailView`, grouped in sections. */
+/**
+ * A record: the breadcrumb and the commands in the sticky header, the title (hidden there, still read aloud) at the
+ * head of its `DetailView`, the fields grouped in sections.
+ */
 export const Record: Story = {
   render: () => (
     <Shell>
       <Page>
         <PageHeader sticky>
           <Crumbs>Muller SA</Crumbs>
-          <PageHeaderHeading>
+          <PageHeaderHeading className="hx:sr-only">
             <PageHeaderTitle>Muller SA</PageHeaderTitle>
           </PageHeaderHeading>
           <PageHeaderActions aria-label="Client">
@@ -183,14 +207,20 @@ export const Record: Story = {
         </PageHeader>
         <PageContent>
           <DetailView>
+            <DetailViewHeader>
+              <DetailViewHeading>
+                <DetailViewTitle>Muller SA</DetailViewTitle>
+                <DetailViewDescription>Lausanne · Client since 2019</DetailViewDescription>
+              </DetailViewHeading>
+            </DetailViewHeader>
             <DetailViewContent>
-              <DetailSection title="Contact" level={2}>
+              <DetailSection title="Contact">
                 <DetailList columns={2}>
                   <DetailItem label="Email" value="info@muller.ch" />
                   <DetailItem label="Phone" value="+41 21 555 01 02" />
                 </DetailList>
               </DetailSection>
-              <DetailSection title="Address" level={2}>
+              <DetailSection title="Address">
                 <DetailList columns={2}>
                   <DetailItem label="Street" value="Avenue de la Gare 12" />
                   <DetailItem label="City" value="1003 Lausanne" />

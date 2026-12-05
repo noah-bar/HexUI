@@ -160,12 +160,6 @@
   --hx-table-head-fg: var(--hx-fg-muted);
   --hx-table-head-rule: var(--hx-border);
   --hx-table-head-hover: var(--hx-bg);
-  /* AppHeader: an Ink band, light text; translucent white for hover and press. */
-  --hx-header: #18181b;
-  --hx-header-fg: #fafafa;
-  --hx-header-border: #18181b;
-  --hx-header-hover: rgba(250, 250, 250, 0.12);
-  --hx-header-pressed: rgba(250, 250, 250, 0.2);
   --hx-surface-inverse: #1b2b42;
   --hx-fg-inverse: #fafafa;
 
@@ -274,12 +268,6 @@
   --hx-table-head-fg: #e6e9ec;
   --hx-table-head-rule: var(--hx-border);
   --hx-table-head-hover: #2a3647;
-  /* AppHeader: the Ink band too, over a rule that sets it apart from the dark page. */
-  --hx-header: #18181b;
-  --hx-header-fg: #fafafa;
-  --hx-header-border: #2e2e33;
-  --hx-header-hover: rgba(250, 250, 250, 0.1);
-  --hx-header-pressed: rgba(250, 250, 250, 0.16);
   --hx-surface-inverse: #e6e9ec;
   --hx-fg-inverse: #10161f;
 
@@ -373,11 +361,6 @@
   --color-table-head-fg: var(--hx-table-head-fg);
   --color-table-head-rule: var(--hx-table-head-rule);
   --color-table-head-hover: var(--hx-table-head-hover);
-  --color-header: var(--hx-header);
-  --color-header-fg: var(--hx-header-fg);
-  --color-header-border: var(--hx-header-border);
-  --color-header-hover: var(--hx-header-hover);
-  --color-header-pressed: var(--hx-header-pressed);
   --color-surface-inverse: var(--hx-surface-inverse);
 
   --color-border: var(--hx-border);
@@ -767,16 +750,7 @@
   }
 }
 
-/* App layout: the height of the AppHeader; with one on the page, sticky sidebars and page headers start below it. */
-:root {
-  --hx-header-height: 3rem;
-}
-
-:root:has([data-hx-app-header]) {
-  --hx-header-offset: var(--hx-header-height);
-}
-
-/* A mobile-only SidebarInsetHeader (48px) plays the AppHeader's part below 768px. */
+/* Below 768px, the SidebarInsetHeader (48px) sits above the page: sticky page headers start below it. */
 @media (width < 48rem) {
   :root:has([data-hx-mobile-header]) {
     --hx-header-offset: 3rem;

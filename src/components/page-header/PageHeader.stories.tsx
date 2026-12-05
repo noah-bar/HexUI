@@ -28,6 +28,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+function Crumbs() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Invoices</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage className="hx:type-data">INV-2026-0142</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
 function Actions() {
   return (
     <PageHeaderActions aria-label="Invoice actions">
@@ -51,20 +67,11 @@ function Actions() {
   );
 }
 
+/** In its own `Panel`: the breadcrumb, the title with its status and summary, then the commands. */
 export const Default: Story = {
   render: () => (
     <PageHeader className="hx:max-w-3xl">
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href="#">Invoices</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage className="hx:type-data">INV-2026-0142</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <Crumbs />
       <PageHeaderHeading>
         <div className="hx:flex hx:flex-wrap hx:items-center hx:gap-3">
           <PageHeaderTitle>Muller SA</PageHeaderTitle>
@@ -80,17 +87,31 @@ export const Default: Story = {
   ),
 };
 
-/** Title only, with the main action on the right. */
-export const Simple: Story = {
+/**
+ * On a record's page: the breadcrumb and the commands; the title is the `DetailView`'s, and stays here for screen
+ * readers only.
+ */
+export const Record: Story = {
   render: () => (
     <PageHeader className="hx:max-w-3xl">
-      <div className="hx:flex hx:flex-wrap hx:items-end hx:justify-between hx:gap-3">
-        <PageHeaderHeading>
-          <PageHeaderTitle>Invoices</PageHeaderTitle>
-          <PageHeaderDescription>87 invoices, 6 overdue.</PageHeaderDescription>
-        </PageHeaderHeading>
-        <Button>New invoice</Button>
-      </div>
+      <Crumbs />
+      <PageHeaderHeading className="hx:sr-only">
+        <PageHeaderTitle>Muller SA</PageHeaderTitle>
+      </PageHeaderHeading>
+      <Actions />
+    </PageHeader>
+  ),
+};
+
+/** A form without commands: the breadcrumb and the title. */
+export const TitleOnly: Story = {
+  render: () => (
+    <PageHeader className="hx:max-w-3xl">
+      <Crumbs />
+      <PageHeaderHeading>
+        <PageHeaderTitle>Invoices</PageHeaderTitle>
+        <PageHeaderDescription>87 invoices, 6 overdue.</PageHeaderDescription>
+      </PageHeaderHeading>
     </PageHeader>
   ),
 };

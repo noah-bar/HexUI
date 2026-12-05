@@ -331,7 +331,6 @@ export {
   type CommandDialogProps,
   type CommandProps,
 } from './components/command/Command';
-export { AppHeader, AppHeaderBrand, AppHeaderActions } from './components/app-header/AppHeader';
 export {
   useSidebar,
   SidebarProvider,
@@ -365,7 +364,6 @@ export {
   type SidebarProviderProps,
   type SidebarProps,
   type SidebarTriggerProps,
-  type SidebarInsetHeaderProps,
   type SidebarMenuButtonProps,
   type SidebarMenuActionProps,
   type SidebarMenuSubButtonProps,
@@ -379,7 +377,6 @@ export {
   PageHeaderActions,
   PageHeaderActionSeparator,
   type PageHeaderProps,
-  type PageHeaderActionsProps,
 } from './components/page-header/PageHeader';
 export {
   Breadcrumb,

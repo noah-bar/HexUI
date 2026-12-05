@@ -63,14 +63,6 @@ export const buttonVariants = cva(
           'hx:bg-danger hx:font-semibold hx:text-danger-fg',
           'hx:hover:bg-danger-hover hx:active:bg-danger',
         ],
-        /** The buttons of the AppHeader: light text on the Ink band, a translucent white on hover. */
-        header: [
-          'hx:bg-transparent hx:font-medium hx:text-header-fg',
-          'hx:hover:bg-header-hover hx:active:bg-header-pressed hx:data-popup-open:bg-header-pressed',
-          // On the band, the focus ring is a light outline: the Ink ring of the other buttons would not show.
-          'hx:focus-visible:shadow-none hx:focus-visible:outline-header-fg',
-          'hx:data-disabled:not-aria-busy:bg-transparent hx:data-disabled:not-aria-busy:text-header-fg/50',
-        ],
       },
       size: {
         sm: 'hx:h-8 hx:px-3 hx:text-13 hx:[&_svg]:size-3.5',
