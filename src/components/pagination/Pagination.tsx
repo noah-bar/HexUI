@@ -47,7 +47,7 @@ export function getVisiblePages(current: number, totalPages: number, maxVisible 
 // A disabled arrow stays transparent: a grey square at the end of the row would read as a button to press.
 const arrowClassName = 'hx:data-disabled:not-aria-busy:bg-transparent';
 
-/** 32px buttons: the current page in Ink, the others ghost; numbers in IBM Plex Mono. Renders nothing without pages. */
+/** 32px buttons: the current page in Flame, the others ghost; numbers in IBM Plex Mono. Renders nothing without pages. */
 export function Pagination({
   page,
   totalPages,
@@ -85,7 +85,7 @@ export function Pagination({
         ) : (
           <Button
             key={p}
-            variant={p === page ? 'secondary' : 'ghost'}
+            variant={p === page ? 'primary' : 'ghost'}
             size="sm"
             className="hx:min-w-8 hx:px-2 hx:type-data hx:font-normal hx:aria-[current=page]:font-semibold"
             aria-label={pageLabel(p)}
