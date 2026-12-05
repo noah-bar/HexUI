@@ -30,7 +30,8 @@ import {
   DetailViewHeading,
   DetailViewTitle,
 } from '../detail-view/DetailView';
-import { Field, FieldLabel } from '../field/Field';
+import { FormField } from '../field/Field';
+import { FormContent, FormRow } from '../form-content/FormContent';
 import { Input } from '../input/Input';
 import {
   PageHeader,
@@ -170,22 +171,24 @@ export const Form: StoryObj<typeof PageContent> = {
             </PageHeaderActions>
           </PageHeader>
           <PageContent {...args}>
-            <Panel className="hx:flex hx:flex-col hx:gap-6 hx:p-6">
+            <FormContent>
               {['Name', 'Email', 'Phone'].map((label) => (
-                <Field key={label}>
-                  <FieldLabel>{label}</FieldLabel>
-                  <Input />
-                </Field>
+                <FormRow key={label}>
+                  <FormField label={label}>
+                    <Input />
+                  </FormField>
+                </FormRow>
               ))}
-            </Panel>
-            <Panel className="hx:flex hx:flex-col hx:gap-6 hx:p-6">
+            </FormContent>
+            <FormContent>
               {['Street', 'City', 'Country'].map((label) => (
-                <Field key={label}>
-                  <FieldLabel>{label}</FieldLabel>
-                  <Input />
-                </Field>
+                <FormRow key={label}>
+                  <FormField label={label}>
+                    <Input />
+                  </FormField>
+                </FormRow>
               ))}
-            </Panel>
+            </FormContent>
           </PageContent>
         </Page>
       </form>

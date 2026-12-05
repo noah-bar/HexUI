@@ -22,8 +22,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Label above, hint 12px below: a stand-in until the Field component exists. `id` goes on the Root, Base UI puts it on the input. */
-function FormField({
+/** An explicit label and optional hint for the control examples. `id` goes on the Root, Base UI puts it on the input. */
+function ExampleField({
   label,
   hint,
   children,
@@ -45,18 +45,18 @@ function FormField({
 /** Left-aligned field without steppers, which is the default presentation. */
 export const Default: Story = {
   render: () => (
-    <FormField label="Quantity">
+    <ExampleField label="Quantity">
       <InputNumber defaultValue={3} min={1} max={999} />
-    </FormField>
+    </ExampleField>
   ),
 };
 
 /** `showSteppers` adds − and + buttons on each side. */
 export const Steppers: Story = {
   render: () => (
-    <FormField label="Inspection interval (months)" hint="Between 6 and 60, by steps of 6.">
+    <ExampleField label="Inspection interval (months)" hint="Between 6 and 60, by steps of 6.">
       <InputNumber defaultValue={12} min={6} max={60} step={6} showSteppers />
-    </FormField>
+    </ExampleField>
   ),
 };
 
@@ -64,9 +64,9 @@ export const Steppers: Story = {
 export const LabelTargetsInput: Story = {
   tags: ['!autodocs'],
   render: () => (
-    <FormField label="Quantity">
+    <ExampleField label="Quantity">
       <InputNumber defaultValue={12} showSteppers />
-    </FormField>
+    </ExampleField>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -82,18 +82,18 @@ export const LabelTargetsInput: Story = {
 /** `decimalPlaces` controls the fixed number of digits after the decimal separator. */
 export const Decimals: Story = {
   render: () => (
-    <FormField label="Weight (kg)" hint="Shown with two decimal places.">
+    <ExampleField label="Weight (kg)" hint="Shown with two decimal places.">
       <InputNumber defaultValue={12.5} min={0} step={0.01} decimalPlaces={2} locale="de-CH" />
-    </FormField>
+    </ExampleField>
   ),
 };
 
 /** A required field restores `0` when the user clears it and moves focus away. */
 export const Required: Story = {
   render: () => (
-    <FormField label="Quantity" hint="Clear the value and leave the field: it goes back to zero.">
+    <ExampleField label="Quantity" hint="Clear the value and leave the field: it goes back to zero.">
       <InputNumber required />
-    </FormField>
+    </ExampleField>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -109,16 +109,16 @@ export const Required: Story = {
 /** An amount: right-aligned, Swiss grouping, `CHF` in a Paper block. Typing "12450.5" is understood. */
 export const Amount: Story = {
   render: () => (
-    <FormField label="Unit price" hint="Excluding VAT.">
+    <ExampleField label="Unit price" hint="Excluding VAT.">
       <InputNumber defaultValue={12450} min={0} step={5} decimalPlaces={2} align="right" locale="de-CH" suffix="CHF" />
-    </FormField>
+    </ExampleField>
   ),
 };
 
 /** `format` and `locale` can also display the value with Intl, here as a percentage. */
 export const Percent: Story = {
   render: () => (
-    <FormField label="Discount">
+    <ExampleField label="Discount">
       <InputNumber
         defaultValue={0.1}
         min={0}
@@ -128,7 +128,7 @@ export const Percent: Story = {
         locale="de-CH"
         format={{ style: 'percent' }}
       />
-    </FormField>
+    </ExampleField>
   ),
 };
 
@@ -137,9 +137,9 @@ export const Sizes: Story = {
   render: () => (
     <div className="hx:flex hx:flex-col hx:gap-3">
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <FormField key={size} label={`Quantity (${size})`}>
+        <ExampleField key={size} label={`Quantity (${size})`}>
           <InputNumber size={size} defaultValue={12} showSteppers />
-        </FormField>
+        </ExampleField>
       ))}
     </div>
   ),
@@ -149,15 +149,15 @@ export const Sizes: Story = {
 export const InvoiceLine: Story = {
   render: () => (
     <div className="hx:grid hx:grid-cols-[1.5fr_1.5fr_1fr] hx:gap-3">
-      <FormField label="Hours">
+      <ExampleField label="Hours">
         <InputNumber defaultValue={32} min={0} step={0.5} decimalPlaces={1} showSteppers locale="de-CH" />
-      </FormField>
-      <FormField label="Hourly rate">
+      </ExampleField>
+      <ExampleField label="Hourly rate">
         <InputNumber defaultValue={140} min={0} decimalPlaces={2} align="right" locale="de-CH" suffix="CHF" />
-      </FormField>
-      <FormField label="Discount">
+      </ExampleField>
+      <ExampleField label="Discount">
         <InputNumber defaultValue={10} min={0} max={100} align="right" suffix="%" />
-      </FormField>
+      </ExampleField>
     </div>
   ),
 };
@@ -165,9 +165,9 @@ export const InvoiceLine: Story = {
 export const Invalid: Story = {
   render: () => (
     <BaseField.Root invalid>
-      <FormField label="Quantity">
+      <ExampleField label="Quantity">
         <InputNumber defaultValue={0} showSteppers />
-      </FormField>
+      </ExampleField>
       <span className="hx:mt-1.5 hx:block hx:text-12 hx:text-error-text">The quantity must be at least 1.</span>
     </BaseField.Root>
   ),
@@ -175,8 +175,8 @@ export const Invalid: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <FormField label="Quantity">
+    <ExampleField label="Quantity">
       <InputNumber defaultValue={12} showSteppers disabled />
-    </FormField>
+    </ExampleField>
   ),
 };

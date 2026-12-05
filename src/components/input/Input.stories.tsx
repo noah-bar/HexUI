@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Eye, Mail, Search } from 'lucide-react';
 import { cloneElement, useId, type ReactElement } from 'react';
-import { Button } from '../button/Button';
 import { Label } from '../label/Label';
 import { Input } from './Input';
 import { Panel } from '../panel/Panel';
@@ -29,8 +28,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Label above, hint 12px below: a stand-in until the Field component exists. */
-function FormField({
+/** An explicit label and optional hint for the control examples. */
+function ExampleField({
   label,
   hint,
   error,
@@ -56,9 +55,9 @@ export const Default: Story = {};
 
 export const WithLabel: Story = {
   render: (args) => (
-    <FormField label="Email address">
+    <ExampleField label="Email address">
       <Input {...args} aria-label={undefined} type="email" />
-    </FormField>
+    </ExampleField>
   ),
 };
 
@@ -66,9 +65,9 @@ export const WithLabel: Story = {
 export const Invalid: Story = {
   args: { 'aria-invalid': true, defaultValue: 'invalid-address' },
   render: (args) => (
-    <FormField label="Email address" error="Enter a valid email address.">
+    <ExampleField label="Email address" error="Enter a valid email address.">
       <Input {...args} aria-label={undefined} type="email" />
-    </FormField>
+    </ExampleField>
   ),
 };
 
@@ -111,9 +110,9 @@ export const Disabled: Story = {
 /** Read-only: Paper fill, dashed border, a lock. */
 export const ReadOnly: Story = {
   render: () => (
-    <FormField label="UID number" hint="Taken from the commercial register.">
+    <ExampleField label="UID number" hint="Taken from the commercial register.">
       <Input readOnly defaultValue="CHE-123.456.789" className="hx:type-data" />
-    </FormField>
+    </ExampleField>
   ),
 };
 
@@ -131,41 +130,18 @@ export const Sizes: Story = {
 export const Types: Story = {
   render: () => (
     <div className="hx:flex hx:flex-col hx:gap-4">
-      <FormField label="Password">
+      <ExampleField label="Password">
         <Input type="password" defaultValue="secret-password" />
-      </FormField>
-      <FormField label="Quantity">
+      </ExampleField>
+      <ExampleField label="Quantity">
         <Input type="number" defaultValue={12} className="hx:type-data" />
-      </FormField>
-      <FormField label="Due date">
+      </ExampleField>
+      <ExampleField label="Due date">
         <Input type="date" defaultValue="2026-11-30" className="hx:type-data" />
-      </FormField>
-      <FormField label="Attachment">
+      </ExampleField>
+      <ExampleField label="Attachment">
         <Input type="file" />
-      </FormField>
+      </ExampleField>
     </div>
-  ),
-};
-
-/** A short form: fields stacked 16px apart, then Cancel on the left and the action on the right. */
-export const InForm: Story = {
-  render: () => (
-    <form className="hx:flex hx:flex-col hx:gap-4" onSubmit={(event) => event.preventDefault()}>
-      <FormField label="Company name">
-        <Input placeholder="Hex-Tech Sàrl" />
-      </FormField>
-      <FormField label="Billing email" hint="Shown on quotes and invoices.">
-        <Input type="email" placeholder="billing@company.ch" />
-      </FormField>
-      <FormField label="VAT number">
-        <Input placeholder="CHE-123.456.789" className="hx:type-data" />
-      </FormField>
-      <div className="hx:mt-2 hx:flex hx:justify-end hx:gap-3">
-        <Button type="button" variant="ghost">
-          Cancel
-        </Button>
-        <Button type="submit">Save client</Button>
-      </div>
-    </form>
   ),
 };

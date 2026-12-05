@@ -22,8 +22,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Label above, hint below: a stand-in until the Field component exists. */
-function FormField({
+/** An explicit label and optional hint for the control examples. */
+function ExampleField({
   label,
   hint,
   error,
@@ -53,17 +53,17 @@ export const Default: Story = {};
 
 export const WithLabel: Story = {
   render: (args) => (
-    <FormField label="Comment" hint="Visible on the inspection report.">
+    <ExampleField label="Comment" hint="Visible on the inspection report.">
       <Textarea {...args} aria-label={undefined} />
-    </FormField>
+    </ExampleField>
   ),
 };
 
 export const Required: Story = {
   render: (args) => (
-    <FormField label="Delivery address" required>
+    <ExampleField label="Delivery address" required>
       <Textarea {...args} aria-label={undefined} placeholder={'Rue du Rhône 42\n1204 Genève'} required />
-    </FormField>
+    </ExampleField>
   ),
 };
 
@@ -71,9 +71,9 @@ export const Required: Story = {
 export const Invalid: Story = {
   render: (args) => (
     <BaseField.Root invalid>
-      <FormField label="Comment" error="A comment is required for a failed check.">
+      <ExampleField label="Comment" error="A comment is required for a failed check.">
         <Textarea {...args} aria-label={undefined} />
-      </FormField>
+      </ExampleField>
     </BaseField.Root>
   ),
 };
@@ -81,9 +81,9 @@ export const Invalid: Story = {
 /** Read-only: dashed border on Paper, the text stays selectable. */
 export const ReadOnly: Story = {
   render: () => (
-    <FormField label="Inspector's note">
+    <ExampleField label="Inspector's note">
       <Textarea readOnly defaultValue="Checked on 12.10.2026, no defect. Next inspection due on 12.10.2027." />
-    </FormField>
+    </ExampleField>
   ),
 };
 
@@ -94,8 +94,8 @@ export const Disabled: Story = {
 /** `rows` sets the starting height; the user can still drag it taller. */
 export const Rows: Story = {
   render: (args) => (
-    <FormField label="Terms and conditions">
+    <ExampleField label="Terms and conditions">
       <Textarea {...args} aria-label={undefined} rows={6} placeholder="Payment within 30 days, net." />
-    </FormField>
+    </ExampleField>
   ),
 };

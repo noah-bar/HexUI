@@ -8,8 +8,8 @@ export type FormSectionProps = Omit<ComponentProps<'section'>, 'title'> & {
 };
 
 /**
- * A group of fields under a heading (an h2 in the h3 size). A rule separates it from the section before. Put the sections in a plain
- * `<form>` (or the one of your form library, such as react-hook-form) spaced with `flex flex-col gap-6`.
+ * A group of form rows under a heading (an h2 in the h3 size). A rule separates consecutive sections.
+ * Place sections in a `FormContent` panel inside the application's form.
  */
 export function FormSection({ title, description, className, children, ...props }: FormSectionProps) {
   const titleId = useId();

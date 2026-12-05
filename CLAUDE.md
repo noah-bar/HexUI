@@ -5,6 +5,9 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
 
 When building an app with Hex UI, follow the [application composition guide](README.md#building-a-hex-tech-app).
 Use `SidebarInset → Page → PageHeader + PageContent`, with the optional `aside` on `PageContent`.
+Follow [Form composition](README.md#form-composition) for form spacing and row placement. The
+[Form stories](src/components/form-content/Form.stories.tsx) are the reference for composition.
+Individual control stories cover their states and interactions.
 
 - **The visual direction is validated: translate it, never reinterpret it.** Source of truth: the brief (colors,
   type, radii, component specs). When a value is not specified, ask rather than invent.
