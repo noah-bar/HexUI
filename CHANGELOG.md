@@ -92,3 +92,4 @@
 - Table header in light: the surface with muted titles (`--hx-fg-muted`) over a `--hx-border` rule, in place of the
   Ink band.
 - `Pagination`: the current page in Flame (`primary`) instead of Ink.
+- `label` type: letter spacing from 0.06em to 0.04em.
