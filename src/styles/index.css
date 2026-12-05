@@ -103,7 +103,7 @@
   --text-label: 12px;
   --text-label--line-height: 16px;
   --text-label--font-weight: 500;
-  --text-label--letter-spacing: 0.06em;
+  --text-label--letter-spacing: 0.04em;
   /* Component sizes that sit outside the reading scale (buttons, fields, help text). */
   --text-12: 12px;
   --text-12--line-height: 16px;
