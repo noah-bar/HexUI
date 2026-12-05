@@ -155,11 +155,11 @@
   --hx-surface-pressed: #d3d9e1;
   --hx-surface-disabled: #e5e9ef;
   --hx-surface-selected: #fdf1ec; /* selected table row */
-  /* Table header: an Ink band in light, like the AppHeader; titles and rule over no background in dark. */
-  --hx-table-head: #18181b;
-  --hx-table-head-fg: #fafafa;
-  --hx-table-head-rule: #18181b;
-  --hx-table-head-hover: rgba(250, 250, 250, 0.12);
+  /* Table header: white with muted titles in light (a band would melt into the page); a band in dark. */
+  --hx-table-head: var(--hx-surface);
+  --hx-table-head-fg: var(--hx-fg-muted);
+  --hx-table-head-rule: var(--hx-border);
+  --hx-table-head-hover: var(--hx-bg);
   /* AppHeader: an Ink band, light text; translucent white for hover and press. */
   --hx-header: #18181b;
   --hx-header-fg: #fafafa;
@@ -270,7 +270,7 @@
   --hx-surface-pressed: #3a4859;
   --hx-surface-disabled: #1a2431;
   --hx-surface-selected: rgba(212, 68, 11, 0.16);
-  --hx-table-head: #212c3a; /* a band one step above the surface, like the Ink band in light */
+  --hx-table-head: #212c3a; /* a band one step above the surface */
   --hx-table-head-fg: #e6e9ec;
   --hx-table-head-rule: var(--hx-border);
   --hx-table-head-hover: #2a3647;
