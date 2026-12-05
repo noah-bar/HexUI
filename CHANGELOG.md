@@ -102,3 +102,8 @@
 - `PageHeader` is a `Panel` (breadcrumb, heading, command bar); `PageHeaderActions` loses its rule and `sticky`, and
   its first ghost button's icon lines up with the breadcrumb. A sticky `PageHeader` also covers the gap below it.
 - `Page`: 8px from the window's edges from 768px (16px below), 16px between cards (`gap-4`, `PageContent` too).
+- Ghost controls for the command bar: `Button variant="ghost-primary"` (Flame text, no fill) for its main action, and
+  `Input variant="ghost"` (no frame at rest, the gray of a ghost button on hover, the full field on focus) for its
+  search. `PageHeaderActions` lines a first ghost input up with the breadcrumb, like a ghost button.
+- `Button` variants (breaking): `primary-outline` and the outlined `danger` are removed, `danger-solid` is renamed
+  `danger`, and `ghost-danger` (red text, no fill) joins `ghost-primary` for destructive commands.

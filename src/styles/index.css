@@ -595,6 +595,23 @@
   &:is(:disabled, [data-disabled], :has(:disabled)) ::placeholder {
     color: var(--hx-fg-disabled);
   }
+
+  /* Ghost (a command bar's search): no frame at rest, the hover gray of a ghost button, the full field once focused. */
+  &[data-variant='ghost'] {
+    background-color: transparent;
+  }
+
+  &[data-variant='ghost']:not(:focus-visible, :focus-within, [data-popup-open]) {
+    border-color: transparent;
+  }
+
+  &[data-variant='ghost']:hover:not(:focus-visible, :focus-within, [data-popup-open]) {
+    background-color: var(--hx-surface-hover);
+  }
+
+  &[data-variant='ghost']:is(:focus-visible, :focus-within, [data-popup-open]) {
+    background-color: var(--hx-field);
+  }
 }
 
 /* lucide-react icons inside a hex-ui app get the system's 1.75px stroke. */

@@ -83,7 +83,7 @@ function Crumbs({ children }: { children: ReactNode }) {
   );
 }
 
-/** A list: breadcrumb, title and commands (the search, the main action) in the header; the table fills the height. */
+/** A list: breadcrumb, title, then the ghost search and create action in the header; the table fills the height. */
 export const List: Story = {
   render: () => (
     <Shell>
@@ -105,13 +105,16 @@ export const List: Story = {
           </PageHeaderHeading>
           <PageHeaderActions aria-label="Clients">
             <Input
+              variant="ghost"
+              size="sm"
               type="search"
               aria-label="Search clients"
               placeholder="Search…"
               startIcon={<Search />}
-              className="hx:flex-1 hx:sm:w-64 hx:sm:flex-none"
+              className="hx:flex-1 hx:sm:w-60 hx:sm:flex-none"
             />
-            <Button size="sm" startIcon={<Plus />} iconOnly="mobile" className="hx:ms-auto">
+            <PageHeaderActionSeparator />
+            <Button variant="ghost-primary" size="sm" startIcon={<Plus />} iconOnly="mobile">
               New client
             </Button>
           </PageHeaderActions>

@@ -12,7 +12,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'primary-outline', 'secondary', 'outline', 'ghost', 'danger', 'danger-solid'],
+      options: ['primary', 'secondary', 'outline', 'ghost', 'ghost-primary', 'ghost-danger', 'danger'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     iconOnly: { control: 'inline-radio', options: [false, true, 'mobile'] },
@@ -28,15 +28,15 @@ const row = 'hx:flex hx:flex-wrap hx:items-center hx:gap-3';
 
 export const Primary: Story = {};
 
-/** One Primary per view at most; Primary outline for repeated actions; Outline next to a Primary. */
+/**
+ * One `primary` per view at most, `secondary` and `outline` beside it. In a command bar everything is ghost: `ghost`,
+ * `ghost-primary` for its main action, `ghost-danger` for a deletion. `danger` (filled) only in the confirmation of one.
+ */
 export const Variants: Story = {
   render: (args) => (
     <div className={row}>
       <Button {...args} variant="primary">
         Create invoice
-      </Button>
-      <Button {...args} variant="primary-outline">
-        Send reminder
       </Button>
       <Button {...args} variant="secondary">
         Approve batch
@@ -47,10 +47,13 @@ export const Variants: Story = {
       <Button {...args} variant="ghost">
         Cancel
       </Button>
-      <Button {...args} variant="danger">
+      <Button {...args} variant="ghost-primary">
+        New invoice
+      </Button>
+      <Button {...args} variant="ghost-danger">
         Delete
       </Button>
-      <Button {...args} variant="danger-solid">
+      <Button {...args} variant="danger">
         Delete permanently
       </Button>
     </div>
@@ -86,7 +89,7 @@ export const WithIcons: Story = {
       <Button {...args} variant="outline" endIcon={<ChevronDown />}>
         More actions
       </Button>
-      <Button {...args} variant="danger" startIcon={<Trash2 />}>
+      <Button {...args} variant="ghost-danger" startIcon={<Trash2 />}>
         Delete
       </Button>
     </div>
@@ -115,7 +118,7 @@ export const IconOnly: Story = {
 export const Disabled: Story = {
   render: (args) => (
     <div className={row}>
-      {(['primary', 'primary-outline', 'secondary', 'outline', 'ghost', 'danger', 'danger-solid'] as const).map(
+      {(['primary', 'secondary', 'outline', 'ghost', 'ghost-primary', 'ghost-danger', 'danger'] as const).map(
         (variant) => (
           <Button key={variant} {...args} variant={variant} disabled>
             {variant}

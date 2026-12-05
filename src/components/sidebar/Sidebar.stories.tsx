@@ -23,9 +23,11 @@ import {
   BreadcrumbSeparator,
 } from '../breadcrumb/Breadcrumb';
 import { Button } from '../button/Button';
+import { Input } from '../input/Input';
 import {
   PageHeader,
   PageHeaderActions,
+  PageHeaderActionSeparator,
   PageHeaderDescription,
   PageHeaderHeading,
   PageHeaderTitle,
@@ -189,10 +191,17 @@ function App({ collapsible = 'icon' }: Pick<SidebarProps, 'collapsible'>) {
               <PageHeaderDescription>87 invoices, 6 overdue.</PageHeaderDescription>
             </PageHeaderHeading>
             <PageHeaderActions aria-label={label}>
-              <Button variant="ghost" size="sm" startIcon={<Search />}>
-                Search
-              </Button>
-              <Button size="sm" startIcon={<Plus />} className="hx:ms-auto">
+              <Input
+                variant="ghost"
+                size="sm"
+                type="search"
+                startIcon={<Search />}
+                placeholder="Search…"
+                aria-label="Search invoices"
+                className="hx:flex-1 hx:sm:w-60 hx:sm:flex-none"
+              />
+              <PageHeaderActionSeparator />
+              <Button variant="ghost-primary" size="sm" startIcon={<Plus />} iconOnly="mobile">
                 New invoice
               </Button>
             </PageHeaderActions>

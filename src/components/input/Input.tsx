@@ -12,6 +12,11 @@ export type InputProps = Omit<ComponentProps<typeof BaseInput>, 'size'> & {
   startIcon?: ReactNode;
   /** Icon after the text, or a small button (show password, clear). A read-only input shows a lock here. */
   endIcon?: ReactNode;
+  /**
+   * `ghost`: no frame until hovered or focused, for a search or a filter in a command bar (`PageHeaderActions`), among
+   * `ghost` buttons. Never in a form: there, a field must look like one before it is touched.
+   */
+  variant?: 'default' | 'ghost';
 };
 
 const sizeClassNames: Record<InputSize, string> = {
@@ -30,13 +35,23 @@ const fileClassName =
  * Text input. Use it under a label, never with the placeholder as the only label. Values that are data (references,
  * amounts, IBAN) take `className="hx:type-data"` (IBM Plex Mono, tabular figures).
  */
-export function Input({ size = 'md', className, startIcon, endIcon, readOnly, ...props }: InputProps) {
+export function Input({
+  size = 'md',
+  variant = 'default',
+  className,
+  startIcon,
+  endIcon,
+  readOnly,
+  ...props
+}: InputProps) {
+  const variantProps = variant === 'ghost' ? { 'data-variant': 'ghost' } : {};
   const trailing = endIcon ?? (readOnly ? <LockIcon /> : undefined);
 
   if (!startIcon && !trailing) {
     return (
       <BaseInput
         readOnly={readOnly}
+        {...variantProps}
         className={mergeClassName(
           [frameClassName, sizeClassNames[size], fileClassName, 'hx:disabled:cursor-not-allowed'].join(' '),
           className,
@@ -49,6 +64,7 @@ export function Input({ size = 'md', className, startIcon, endIcon, readOnly, ..
   // With icons, the frame moves to a wrapper and the input inside is bare. A string className styles the frame.
   return (
     <span
+      {...variantProps}
       className={cn(
         frameClassName,
         sizeClassNames[size],

@@ -65,7 +65,7 @@ export const Default: Story = {
 export const Destructive: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button variant="danger" />}>Delete the client</DialogTrigger>
+      <DialogTrigger render={<Button variant="ghost-danger" />}>Delete the client</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Delete Banque Cantonale permanently?</DialogTitle>
@@ -75,7 +75,7 @@ export const Destructive: Story = {
         </DialogHeader>
         <DialogFooter>
           <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
-          <DialogClose render={<Button variant="danger-solid" />}>Delete the client</DialogClose>
+          <DialogClose render={<Button variant="danger" />}>Delete the client</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

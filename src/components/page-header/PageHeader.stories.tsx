@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, Download, Pencil, Send, Trash2 } from 'lucide-react';
+import { Columns3, Copy, Download, Filter, Pencil, Plus, Search, Send, Trash2 } from 'lucide-react';
 import { Badge } from '../badge/Badge';
 import {
   Breadcrumb,
@@ -10,6 +10,7 @@ import {
   BreadcrumbSeparator,
 } from '../breadcrumb/Breadcrumb';
 import { Button } from '../button/Button';
+import { Input } from '../input/Input';
 import {
   PageHeader,
   PageHeaderActions,
@@ -112,6 +113,52 @@ export const TitleOnly: Story = {
         <PageHeaderTitle>Invoices</PageHeaderTitle>
         <PageHeaderDescription>87 invoices, 6 overdue.</PageHeaderDescription>
       </PageHeaderHeading>
+    </PageHeader>
+  ),
+};
+
+/**
+ * A list: everything ghost, grouped on the left. The search (`Input variant="ghost"`), a separator, the create action
+ * (`ghost-primary`), a separator, then the other commands.
+ */
+export const List: Story = {
+  render: () => (
+    <PageHeader className="hx:max-w-3xl">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbPage>Invoices</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <PageHeaderHeading className="hx:sr-only">
+        <PageHeaderTitle>Invoices</PageHeaderTitle>
+      </PageHeaderHeading>
+      <PageHeaderActions aria-label="Invoices">
+        <Input
+          variant="ghost"
+          size="sm"
+          type="search"
+          startIcon={<Search />}
+          placeholder="Search…"
+          aria-label="Search invoices"
+          className="hx:flex-1 hx:sm:w-60 hx:sm:flex-none"
+        />
+        <PageHeaderActionSeparator />
+        <Button variant="ghost-primary" size="sm" startIcon={<Plus />} iconOnly="mobile">
+          New invoice
+        </Button>
+        <PageHeaderActionSeparator />
+        <Button variant="ghost" size="sm" startIcon={<Filter />} iconOnly="mobile">
+          Filters
+        </Button>
+        <Button variant="ghost" size="sm" startIcon={<Download />} iconOnly="mobile">
+          Export
+        </Button>
+        <Button variant="ghost" size="sm" startIcon={<Columns3 />} iconOnly="mobile">
+          Columns
+        </Button>
+      </PageHeaderActions>
     </PageHeader>
   ),
 };

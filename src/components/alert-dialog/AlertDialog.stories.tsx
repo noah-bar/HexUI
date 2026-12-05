@@ -23,11 +23,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A deletion: the question names what goes, Cancel on the left, `danger-solid` on the right. */
+/** A deletion: the question names what goes, Cancel on the left, `danger` on the right. */
 export const Default: Story = {
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="danger" startIcon={<Trash2 />} />}>
+      <AlertDialogTrigger render={<Button variant="ghost-danger" startIcon={<Trash2 />} />}>
         Delete the invoice
       </AlertDialogTrigger>
       <AlertDialogContent>
@@ -39,7 +39,7 @@ export const Default: Story = {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogClose render={<Button variant="ghost" />}>Cancel</AlertDialogClose>
-          <AlertDialogClose render={<Button variant="danger-solid" />}>Delete the invoice</AlertDialogClose>
+          <AlertDialogClose render={<Button variant="danger" />}>Delete the invoice</AlertDialogClose>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

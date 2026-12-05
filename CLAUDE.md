@@ -30,8 +30,13 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
   floating card 8px from the window's edges, holding the brand and the app-wide commands; the `Page` keeps 8px from the
   edges too (16px on mobile), 16px between its cards and from the sidebar. The `PageHeader` is a `Panel`: breadcrumb,
   title (hidden on a record, whose `DetailView` shows it), command bar. Don't bring the other variants back.
+- The command bar is all ghost (the user's choice): `ghost` buttons, the main action in `ghost-primary` (never a filled
+  `primary` there), a search in `Input variant="ghost"`, groups split by separators, all on the left. These ghost
+  variants are for command bars only; forms and content keep framed fields and `primary` buttons.
 - Hexagon and Slash are not public components (the user's choice): each component that needs one draws it itself.
-- Button variant `primary-outline` replaces v1's `primary-soft` (the user's choice): built like `danger`, in Flame.
+- Button variants (the user's choice): `primary`, `secondary`, `outline`, `ghost`, `ghost-primary` (Flame text, no fill),
+  `ghost-danger` (red text, no fill), `danger` (filled). No outlined Flame or red buttons (v1's `primary-soft`,
+  `primary-outline`, the outlined `danger` are gone).
 - Buttons use `hx:rounded-button` (3px), fields `hx:rounded-sm` (4px): the user's choice, it overrides the brief.
 - Table header (the user's choice): in light, the surface with `--hx-fg-muted` titles (a band one step off white
   melts into the Paper page); in dark, a band one step above the surface (`#212c3a`); both over a `--hx-border` rule,
@@ -39,7 +44,7 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
 - Pagination: the current page is a `primary` (Flame) button (the user's choice).
 - Danger and error are red (`#b91c1c`, the user's choice): it overrides the brief's bordeaux.
 - No cube loader (the user's choice): loading is the `Spinner` (Flame arc around a hexagon), also used by `Button`.
-- Dialog footers: Cancel is a `ghost` button on the left, the action on the right; `danger-solid` only there.
+- Dialog footers: Cancel is a `ghost` button on the left, the action on the right; `danger` (filled) only there.
 - Radii (the user's choice, it overrides the brief's 8px for modals and drawers): anything attached to a screen edge
   (Sheet) is square; every floating container (Panel, Dialog, menus, popovers) is 6px
   (`hx:rounded-md`); controls stay at 2px (badge), 3px (button), 4px (field).

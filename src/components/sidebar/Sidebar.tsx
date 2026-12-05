@@ -123,10 +123,7 @@ export function SidebarProvider({
         <TooltipProvider delay={0}>
           <div
             ref={providerRef}
-            className={cn(
-              'hx:flex hx:min-h-svh hx:w-full hx:overflow-x-clip hx:text-fg',
-              className,
-            )}
+            className={cn('hx:flex hx:min-h-svh hx:w-full hx:overflow-x-clip hx:text-fg', className)}
             style={
               {
                 '--hx-sidebar-width': '14rem',

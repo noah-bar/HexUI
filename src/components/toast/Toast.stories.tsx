@@ -69,7 +69,7 @@ function UndoButton() {
   const toast = useToast();
   return (
     <Button
-      variant="danger"
+      variant="ghost-danger"
       onClick={() => {
         const id = toast.add({
           title: 'Invoice archived',

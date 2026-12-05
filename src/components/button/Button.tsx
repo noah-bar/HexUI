@@ -28,13 +28,6 @@ export const buttonVariants = cva(
           'hx:bg-primary hx:font-semibold hx:text-primary-fg',
           'hx:hover:bg-primary-hover hx:active:bg-primary',
         ],
-        /** Repeated actions (one per row), recommended alternatives. Never in a view without a Primary. */
-        'primary-outline': [
-          // Built like Danger: surface, a light Flame border that darkens on hover, Flame 700 text.
-          'hx:border-primary-outline-border hx:bg-surface hx:font-semibold hx:text-primary-soft-fg',
-          'hx:hover:border-primary-outline-border-hover hx:hover:bg-primary-soft hx:active:bg-primary-soft-hover',
-          'hx:data-popup-open:border-primary-outline-border-hover hx:data-popup-open:bg-primary-soft',
-        ],
         /** Strong action that is not the priority. Next to a Primary, prefer Outline. */
         secondary: [
           'hx:bg-secondary hx:font-medium hx:text-secondary-fg',
@@ -53,16 +46,21 @@ export const buttonVariants = cva(
           'hx:bg-transparent hx:font-medium hx:text-fg-secondary hx:dark:text-fg',
           'hx:hover:bg-surface-hover hx:active:bg-surface-pressed hx:data-popup-open:bg-surface-hover',
         ],
-        /** Destructive action that opens a confirmation. */
-        danger: [
-          'hx:border-danger-border hx:bg-surface hx:font-medium hx:text-danger-text',
-          'hx:hover:border-danger-border-hover hx:hover:bg-danger-soft hx:active:bg-danger-soft-pressed',
+        /**
+         * The main action of a command bar (`PageHeaderActions`), among `ghost` buttons; repeated actions (one per row,
+         * `+ Document`). Flame text, no fill. A form's or a dialog's main action is `primary`.
+         */
+        'ghost-primary': [
+          'hx:bg-transparent hx:font-semibold hx:text-primary-soft-fg',
+          'hx:hover:bg-primary-soft hx:active:bg-primary-soft-hover hx:data-popup-open:bg-primary-soft',
+        ],
+        /** A destructive action that opens a confirmation (Delete in a command bar): red text, no fill. */
+        'ghost-danger': [
+          'hx:bg-transparent hx:font-medium hx:text-danger-text',
+          'hx:hover:bg-danger-soft hx:active:bg-danger-soft-pressed hx:data-popup-open:bg-danger-soft',
         ],
         /** Filled: only in the final confirmation of a deletion. */
-        'danger-solid': [
-          'hx:bg-danger hx:font-semibold hx:text-danger-fg',
-          'hx:hover:bg-danger-hover hx:active:bg-danger',
-        ],
+        danger: ['hx:bg-danger hx:font-semibold hx:text-danger-fg', 'hx:hover:bg-danger-hover hx:active:bg-danger'],
       },
       size: {
         sm: 'hx:h-8 hx:px-3 hx:text-13 hx:[&_svg]:size-3.5',

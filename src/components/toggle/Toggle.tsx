@@ -11,7 +11,7 @@ export const toggleVariants = cva(
     'hx:rounded-button hx:border hx:font-medium hx:text-fg hx:cursor-pointer',
     'hx:transition-[background-color,border-color,color] hx:duration-100 hx:ease-out',
     'hx:outline-2 hx:outline-offset-2 hx:outline-transparent hx:focus-visible:shadow-focus',
-    // Pressed: like a `primary-outline` button that stays down — a pale Flame fill, a Flame edge and Flame 700 text.
+    // Pressed: a pale Flame fill, a Flame edge and Flame 700 text.
     'hx:data-pressed:border-primary-outline-border-hover hx:data-pressed:bg-primary-soft hx:data-pressed:text-primary-soft-fg',
     'hx:data-pressed:hover:bg-primary-soft-hover hx:data-pressed:active:bg-primary-soft-pressed',
     'hx:data-disabled:pointer-events-none hx:data-disabled:text-fg-disabled',

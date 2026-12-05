@@ -49,9 +49,7 @@ export function PageHeader({ sticky = false, className, children, ...props }: Pa
 
 /** Groups the title and the description. */
 export function PageHeaderHeading({ className, ...props }: ComponentProps<'div'>) {
-  return (
-    <div className={cn('hx:flex hx:min-w-0 hx:flex-col hx:gap-1 hx:py-1 hx:last:pb-2', className)} {...props} />
-  );
+  return <div className={cn('hx:flex hx:min-w-0 hx:flex-col hx:gap-1 hx:py-1 hx:last:pb-2', className)} {...props} />;
 }
 
 /** The page title: an `h1` set in the h2 size of the scale (28/36), so it stays compact in an application. */
@@ -71,8 +69,10 @@ export function PageHeaderDescription({ className, ...props }: ComponentProps<'p
 }
 
 /**
- * The command bar of the page, last in the `PageHeader`: a row of `ghost` buttons, the first one's icon lined up with
- * the breadcrumb. On a list, a search field opens it and the main action ends it (`className="ms-auto"`).
+ * The command bar of the page, last in the `PageHeader`. Everything in it is ghost, like a desktop toolbar: `ghost`
+ * buttons, the main action in `ghost-primary`, a search in an `Input variant="ghost"` (`size="sm"`, `hx:sm:w-60`),
+ * groups split by a `PageHeaderActionSeparator`. All start on the left, the first one's icon lined up with the
+ * breadcrumb. On a list: the search, a separator, the create action, a separator, then the other commands.
  */
 export function PageHeaderActions({ className, ...props }: ComponentProps<'div'>) {
   return (
@@ -81,8 +81,8 @@ export function PageHeaderActions({ className, ...props }: ComponentProps<'div'>
       aria-orientation="horizontal"
       className={cn(
         'hx:flex hx:min-w-0 hx:flex-wrap hx:items-center hx:gap-1',
-        // A first ghost button moves left, so its icon (not its hover box) lines up with the breadcrumb; a field doesn't.
-        'hx:-ms-3 hx:[&:has(>:first-child:not(button,a))]:ms-0',
+        // A first ghost control moves left, so its icon (not its hover box) lines up with the breadcrumb.
+        'hx:-ms-3 hx:[&:has(>:first-child:not(button,a,[data-variant=ghost]))]:ms-0',
         // Buttons size to their content, so an icon-only button stays square on narrow screens.
         'hx:[&_button]:min-w-0',
         className,

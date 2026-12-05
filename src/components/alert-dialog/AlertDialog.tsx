@@ -13,7 +13,7 @@ import {
 /**
  * A dialog that asks for a confirmation before an action, such as a deletion. Unlike `Dialog`, a click on the veil
  * does not close it: the user has to choose. In `AlertDialogFooter`, Cancel is a `ghost` button on the left and the
- * action on the right (`danger-solid` for a deletion).
+ * action on the right (`danger` for a deletion).
  */
 export const AlertDialog = BaseAlertDialog.Root;
 export const AlertDialogTrigger = BaseAlertDialog.Trigger;

@@ -84,6 +84,26 @@ export const WithIcons: Story = {
   ),
 };
 
+/**
+ * `ghost`: no frame at rest, a gray fill on hover, the full field (border and halo) once focused. Only for a search
+ * or a filter in a command bar among ghost buttons (see `PageHeader`); a form field keeps its frame.
+ */
+export const Ghost: Story = {
+  render: () => (
+    <div className="hx:flex hx:flex-col hx:gap-4">
+      <Input
+        variant="ghost"
+        size="sm"
+        type="search"
+        startIcon={<Search />}
+        placeholder="Search…"
+        aria-label="Search invoices"
+      />
+      <Input variant="ghost" size="sm" type="search" placeholder="Filter…" aria-label="Filter" />
+    </div>
+  ),
+};
+
 export const Disabled: Story = {
   args: { disabled: true, defaultValue: 'contact@hex-tech.ch' },
 };
