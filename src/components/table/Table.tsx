@@ -112,7 +112,10 @@ export function TableHead({ align = 'left', sortDirection, onSort, className, ch
           )}
         >
           {children}
-          <SortIcon direction={sortDirection} className="hx:size-3.5" />
+          <SortIcon
+            direction={sortDirection}
+            className={cn('hx:size-3.5', sortDirection !== 'none' && 'hx:text-accent')}
+          />
         </button>
       ) : (
         children
