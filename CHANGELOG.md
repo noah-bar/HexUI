@@ -89,3 +89,6 @@
   the page background; it sets `--hx-header-offset` so page headers stick below it.
 - `DetailSection` `level`: an h2 title in a `DetailView` without a header, below the page's h1.
 - `DetailViewContent` draws its top rule only below a header, not first in the `DetailView`.
+- Table header in light: the surface with muted titles (`--hx-fg-muted`) over a `--hx-border` rule, in place of the
+  Ink band.
+- `Pagination`: the current page in Flame (`primary`) instead of Ink.
