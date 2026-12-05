@@ -78,3 +78,5 @@
   value in IBM Plex Mono at the h2 size) and `Avatar` (initials in pale Flame; `shape` is `hexagon` or `square`, in
   place of v1's `circle`; `AvatarGroup` outlines each avatar with a surface-colored hexagon). Adds the internal
   `ExpandIcon` and the `--hx-overlay-fg` token. hex-ui now has every component of HexUI_v1.
+- `DataTable`: the scrolling area is positioned, so the rows' `sr-only` labels no longer make the page scroll past a
+  full-height table.

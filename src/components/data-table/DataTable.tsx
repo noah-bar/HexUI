@@ -96,7 +96,8 @@ export function DataTable({
       <div
         className={cn('hx:flex hx:size-full hx:min-h-0 hx:flex-col hx:overflow-hidden hx:rounded-[inherit]', className)}
       >
-        <div className="hx:min-h-0 hx:flex-1 hx:overflow-auto hx:overscroll-contain hx:rounded-t-[inherit]">
+        {/* Relative: the rows' sr-only labels are absolute, and would otherwise make the page scroll past the table. */}
+        <div className="hx:relative hx:min-h-0 hx:flex-1 hx:overflow-auto hx:overscroll-contain hx:rounded-t-[inherit]">
           <table data-density={density} className={cn(tableClassName, 'hx:rounded-t-[inherit] hx:whitespace-nowrap')}>
             {children}
           </table>
