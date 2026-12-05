@@ -93,3 +93,4 @@
   Ink band.
 - `Pagination`: the current page in Flame (`primary`) instead of Ink.
 - `label` type: letter spacing from 0.06em to 0.04em.
+- Table: the sort icon of the sorted column in Flame.
