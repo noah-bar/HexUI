@@ -80,3 +80,5 @@
   `ExpandIcon` and the `--hx-overlay-fg` token. hex-ui now has every component of HexUI_v1.
 - `DataTable`: the scrolling area is positioned, so the rows' `sr-only` labels no longer make the page scroll past a
   full-height table.
+- Table header in dark: a band one step above the surface (`#212c3a`) over a `--hx-border` rule, in place of no
+  background over a near-white rule.

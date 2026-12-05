@@ -23,7 +23,7 @@ export function Table({ density = 'comfortable', className, ...props }: TablePro
 export const tableClassName =
   'hx:group/table hx:w-full hx:caption-bottom hx:border-collapse hx:text-start hx:text-14 hx:text-fg hx:tabular-nums';
 
-/** An Ink band in light, like the AppHeader; in dark, Paper titles over a Paper rule, without background. */
+/** An Ink band in light, like the AppHeader; in dark, a band one step above the surface, over a quiet rule. */
 export function TableHeader({ className, ...props }: ComponentProps<'thead'>) {
   return <thead className={cn('hx:bg-table-head hx:text-table-head-fg', className)} {...props} />;
 }
@@ -55,7 +55,7 @@ export function TableRow({ selected, current, className, ...props }: TableRowPro
         props.onClick && 'hx:cursor-pointer',
         'hx:[tbody>&]:hover:bg-surface-hover',
         'hx:data-selected:bg-surface-selected hx:[tbody>&]:data-selected:hover:bg-primary-soft-hover',
-        // Under the header, its own rule (the band's color in light, Paper in dark); the first body row drops its own.
+        // Under the header, its own rule (the band's color in light, the border color in dark); the first body row drops its own.
         'hx:[thead>&]:border-t-0 hx:[thead>&]:border-b hx:[thead>&]:border-table-head-rule hx:[tbody>&]:first:border-t-0',
         // A row can't draw a border on one side in a collapsed table: the first cell draws the bar, inside.
         'hx:data-current:[&>td:first-child]:shadow-[inset_3px_0_0_var(--hx-accent)]',

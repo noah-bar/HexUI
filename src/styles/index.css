@@ -270,10 +270,10 @@
   --hx-surface-pressed: #3a4859;
   --hx-surface-disabled: #1a2431;
   --hx-surface-selected: rgba(212, 68, 11, 0.16);
-  --hx-table-head: var(--hx-surface); /* looks like no background, but opaque for sticky headers */
+  --hx-table-head: #212c3a; /* a band one step above the surface, like the Ink band in light */
   --hx-table-head-fg: #e6e9ec;
-  --hx-table-head-rule: #e6e9ec;
-  --hx-table-head-hover: #253041;
+  --hx-table-head-rule: var(--hx-border);
+  --hx-table-head-hover: #2a3647;
   /* AppHeader: the Ink band too, over a rule that sets it apart from the dark page. */
   --hx-header: #18181b;
   --hx-header-fg: #fafafa;
