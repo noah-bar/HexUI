@@ -94,3 +94,4 @@
 - `Pagination`: the current page in Flame (`primary`) instead of Ink.
 - `label` type: letter spacing from 0.06em to 0.04em.
 - Table: the sort icon of the sorted column in Flame.
+- Muted and placeholder text in dark: `#9ba5b2` instead of `#8a95a3` (6.3:1 on a card instead of 5.2:1).
