@@ -1,6 +1,7 @@
 import { Field as BaseField } from '@base-ui/react/field';
-import { Children, type ComponentProps, type CSSProperties } from 'react';
+import { Children, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
+import { formRowPlacement, type FormRowPlacement } from '../../lib/formRowPlacement';
 import { Label } from '../label/Label';
 
 /**
@@ -40,6 +41,23 @@ export function FieldDescription({ className, ...props }: ComponentProps<typeof 
 /** Error under the control, in red. Shown when the field is invalid (or always, with `match`). */
 export function FieldError({ className, ...props }: ComponentProps<typeof BaseField.Error>) {
   return <BaseField.Error className={mergeClassName('hx:text-13 hx:text-error-text', className)} {...props} />;
+}
+
+export type FormFieldProps = FormRowPlacement & {
+  label: ReactNode;
+  error?: string;
+  children: ReactNode;
+};
+
+/** A labeled control with an optional validation message supplied by the application. */
+export function FormField({ label, error, children, span, start }: FormFieldProps) {
+  return (
+    <Field invalid={Boolean(error)} style={formRowPlacement({ span, start })}>
+      <FieldLabel>{label}</FieldLabel>
+      {children}
+      {error && <FieldError match>{error}</FieldError>}
+    </Field>
+  );
 }
 
 /** One option of a group (a checkbox or a radio with its label) inside a field. */
