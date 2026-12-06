@@ -127,6 +127,13 @@ export const Disabled: Story = {
       )}
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const name of ['ghost', 'ghost-primary', 'ghost-danger']) {
+      const button = canvas.getByRole('button', { name, exact: true });
+      await expect(button).toHaveStyle('background-color: rgba(0, 0, 0, 0)');
+    }
+  },
 };
 
 /** `loading`: the spinner replaces the start icon; the button is disabled but keeps the focus. Click to try. */

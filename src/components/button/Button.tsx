@@ -18,7 +18,7 @@ export const buttonVariants = cva(
     // Disabled (and loading) buttons ignore the pointer, so no hover or press state shows.
     'hx:data-disabled:pointer-events-none',
     // Disabled look — but a loading button keeps the look of its variant.
-    'hx:data-disabled:not-aria-busy:border-transparent hx:data-disabled:not-aria-busy:bg-surface-disabled hx:data-disabled:not-aria-busy:text-fg-disabled',
+    'hx:data-disabled:not-aria-busy:border-transparent hx:data-disabled:not-aria-busy:text-fg-disabled',
   ],
   {
     variants: {
@@ -68,6 +68,16 @@ export const buttonVariants = cva(
         lg: 'hx:h-12 hx:px-5 hx:text-[15px] hx:leading-6 hx:[&_svg]:size-4.5',
       },
     },
+    compoundVariants: [
+      {
+        variant: ['primary', 'secondary', 'outline', 'danger'],
+        className: 'hx:data-disabled:not-aria-busy:bg-surface-disabled',
+      },
+      {
+        variant: ['ghost', 'ghost-primary', 'ghost-danger'],
+        className: 'hx:data-disabled:not-aria-busy:bg-transparent',
+      },
+    ],
     defaultVariants: {
       variant: 'primary',
       size: 'md',
