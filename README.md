@@ -161,10 +161,10 @@ and wrap `Page` in the form so the toolbar's submit button can reach it.
 </FormContent>
 ```
 
-- **Full width.** Put each field or control group in a `FormRow`. A direct child fills all three columns.
+- **Full width.** Put each field or control group in a `FormRow`. A direct child fills the row. Use `columns={4}` on `FormRow` to opt into four columns. The default is three.
   A simple form can put its rows directly in `FormContent`. Use `FormSection` when rows need a shared heading.
-- **Shared rows.** Set `span` (1–3) on `FormField` to split the row. Use `start` (1–3) to place a field
-  in an explicit column. For instance, `span={1}` followed by `span={1} start={3}` leaves the middle column
+- **Shared rows.** Set `span` on `FormField` to split the row. Use `start` to place a field
+  in an explicit column. Both values range from 1 to the row’s column count. For instance, `span={1}` followed by `span={1} start={3}` leaves the middle column
   empty. Write the items in reading order and start a new row when they do not fit.
 - **Control groups.** Use `FormRowItem` with the same `span` and `start` props to place a radio group, a
   labeled checkbox or any block that has its own structure. Keep related options together in one cell.
@@ -226,7 +226,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Radio`, `RadioGroup`                      | Base UI props (`value`, `defaultValue`, `onValueChange`…); a hexagon, never a circle                                                                                                                                  |
 | `Field` and parts                          | `FieldLabel` (the `Label`, `required`), `FieldDescription`, `FieldError` (`match`), `FieldItem`; `FieldRow` (`columns`, `stackBelow`)                                                                                 |
 | `FormField`                                | `label`, `error?`, a control as `children` and optional `span` and `start` in a `FormRow`                                                                                                                             |
-| `FormContent`, `FormRow`, `FormRowItem`    | Form panel and responsive three-column rows; `span`, `start`                                                                                                                                                          |
+| `FormContent`, `FormRow`, `FormRowItem`    | Form panel and responsive rows; `columns` (3 or 4), `span`, `start`                                                                                                                                                   |
 | `FormSection`                              | `title`, `description`; a rule between sections                                                                                                                                                                       |
 | `Switch`                                   | Base UI props (`checked`, `onCheckedChange`…); 40×20, the only pill, with a hexagonal thumb                                                                                                                           |
 | `Slider`                                   | `label`, `showValue`, `thumbLabels`; a range with an array; hexagonal thumbs                                                                                                                                          |
