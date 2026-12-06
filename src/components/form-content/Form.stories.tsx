@@ -127,3 +127,52 @@ export const Narrow: Story = {
     },
   },
 };
+
+export const FourColumns: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Opt into four columns per row. An unspanned field still fills its row. Set two fields to span two columns for equal halves, or set start to four to skip to the last column.',
+      },
+    },
+  },
+  decorators: ThreeColumns.decorators,
+  render: () => (
+    <FormContent>
+      <FormRow columns={4}>
+        <FormField label="Street">
+          <Input name="street" />
+        </FormField>
+      </FormRow>
+      <FormRow columns={4}>
+        <FormField label="Postal code" span={2}>
+          <Input name="postalCode" />
+        </FormField>
+        <FormField label="City" span={2}>
+          <Input name="city" />
+        </FormField>
+      </FormRow>
+      <FormRow columns={4}>
+        <FormField label="Building" span={1}>
+          <Input name="building" />
+        </FormField>
+        <FormField label="Reference" span={1} start={4}>
+          <Input name="reference" />
+        </FormField>
+      </FormRow>
+    </FormContent>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const street = canvas.getByRole('textbox', { name: 'Street' });
+    const postalCode = canvas.getByRole('textbox', { name: 'Postal code' });
+    const reference = canvas.getByRole('textbox', { name: 'Reference' });
+
+    await expect(street.closest('[style*="--hx-form-row-column:"]')).toBeNull();
+    await expect(postalCode.closest('[style*="--hx-form-row-column:"]')).toHaveStyle(
+      '--hx-form-row-column: auto / span 2',
+    );
+    await expect(reference.closest('[style*="--hx-form-row-column:"]')).toHaveStyle('--hx-form-row-column: 4 / span 1');
+  },
+};

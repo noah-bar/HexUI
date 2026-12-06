@@ -1,6 +1,9 @@
-import type { CSSProperties } from 'react';
+import { createContext, useContext, type CSSProperties } from 'react';
 
-type FormColumn = 1 | 2 | 3;
+type FormColumn = 1 | 2 | 3 | 4;
+
+export type FormRowColumns = 3 | 4;
+export const FormRowColumnsContext = createContext<FormRowColumns>(3);
 
 export type FormRowPlacement = {
   /** Number of columns to occupy on a wide FormRow. Defaults to the full row. */
@@ -9,8 +12,14 @@ export type FormRowPlacement = {
   start?: FormColumn;
 };
 
-export function formRowPlacement({ span = 3, start }: FormRowPlacement): CSSProperties | undefined {
-  if (span === 3 && start === undefined) return undefined;
-  const columns = start === undefined ? span : Math.min(span, 4 - start);
-  return { '--hx-form-row-column': `${start ?? 'auto'} / span ${columns}` } as CSSProperties;
+export function useFormRowPlacement({ span, start }: FormRowPlacement): CSSProperties | undefined {
+  const columns = useContext(FormRowColumnsContext);
+  if (span === undefined && start === undefined) return undefined;
+
+  const firstColumn = Math.min(start ?? 1, columns);
+  const available = columns - firstColumn + 1;
+  const columnSpan = Math.min(span ?? columns, available);
+  return {
+    '--hx-form-row-column': `${start === undefined ? 'auto' : firstColumn} / span ${columnSpan}`,
+  } as CSSProperties;
 }

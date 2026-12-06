@@ -1,7 +1,7 @@
 import { Field as BaseField } from '@base-ui/react/field';
 import { Children, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
-import { formRowPlacement, type FormRowPlacement } from '../../lib/formRowPlacement';
+import { useFormRowPlacement, type FormRowPlacement } from '../../lib/formRowPlacement';
 import { Label } from '../label/Label';
 
 /**
@@ -51,8 +51,9 @@ export type FormFieldProps = FormRowPlacement & {
 
 /** A labeled control with an optional validation message supplied by the application. */
 export function FormField({ label, error, children, span, start }: FormFieldProps) {
+  const placement = useFormRowPlacement({ span, start });
   return (
-    <Field invalid={Boolean(error)} style={formRowPlacement({ span, start })}>
+    <Field invalid={Boolean(error)} style={placement}>
       <FieldLabel>{label}</FieldLabel>
       {children}
       {error && <FieldError match>{error}</FieldError>}
