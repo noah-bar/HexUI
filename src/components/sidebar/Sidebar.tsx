@@ -441,6 +441,9 @@ export function SidebarMenuItem({ className, ...props }: ComponentProps<'li'>) {
   return <li data-sidebar="menu-item" className={cn('hx:group/menu-item hx:relative', className)} {...props} />;
 }
 
+const selectedMenuItemClassName =
+  'hx:data-active:bg-primary-soft hx:data-active:font-semibold hx:data-active:text-primary-soft-fg';
+
 export const sidebarMenuButtonVariants = cva(
   [
     'hx:relative hx:flex hx:w-full hx:items-center hx:gap-3 hx:overflow-hidden hx:rounded-xs hx:px-3 hx:text-left hx:text-fg',
@@ -448,8 +451,7 @@ export const sidebarMenuButtonVariants = cva(
     'hx:transition-[width,height,padding,background-color] hx:duration-100 hx:ease-linear',
     'hx:hover:bg-surface-hover hx:active:bg-surface-pressed hx:focus-ring',
     'hx:disabled:pointer-events-none hx:disabled:text-fg-disabled hx:aria-disabled:pointer-events-none hx:aria-disabled:text-fg-disabled',
-    // Active item: a darker gray fill, semibold text and a short Flame bar on its left edge.
-    'hx:data-active:bg-surface-pressed hx:data-active:font-semibold',
+    selectedMenuItemClassName,
     'hx:before:absolute hx:before:inset-y-2 hx:before:left-0 hx:before:w-[3px]',
     'hx:data-active:before:bg-accent',
     'hx:[&>svg]:size-[18px] hx:[&>svg]:shrink-0 hx:[&>span]:min-w-0 hx:[&>span]:truncate',
@@ -626,7 +628,7 @@ export function SidebarMenuSubButton({
         'hx:relative hx:flex hx:h-8 hx:min-w-0 hx:items-center hx:gap-2 hx:overflow-hidden hx:rounded-xs hx:px-3 hx:text-fg-muted hx:no-underline hx:outline-none',
         'hx:cursor-pointer hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:hover:text-fg hx:active:bg-surface-pressed',
         'hx:focus-ring hx:aria-disabled:pointer-events-none hx:aria-disabled:text-fg-disabled',
-        'hx:data-active:bg-surface-pressed hx:data-active:font-semibold hx:data-active:text-fg',
+        selectedMenuItemClassName,
         'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0 hx:[&>span]:truncate',
         size === 'sm' ? 'hx:text-13' : 'hx:text-14',
         className,
