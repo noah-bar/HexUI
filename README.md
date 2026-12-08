@@ -123,9 +123,11 @@ In a `fill` page, set `scrollAside` to keep the aside beside the main column whi
 of growing past the bottom of the page. Pass a single card, such as a `DetailView` or a `Panel`, as the aside.
 When the aside stacks underneath, the main column and the aside scroll together below the page header.
 
-Set `asideFirst` to put the aside before the main column: above it once stacked, and first in reading order. Use it
-when the aside summarizes the record, such as its status and totals, and the main column holds long content like a
-document preview. Beside the main column, the aside stays on the right.
+Set `asideAfter` to place the aside among the main column's children once stacked: `asideAfter={0}` puts it
+first, above a long document preview, and `asideAfter={1}` puts it after the first card, such as a form's billing
+section between its details and its lines. Reading order follows. Beside the main column, the aside stays on the
+right, alongside every card. Each child of the main column then takes its own row: in a `fill` page, give it a
+single child.
 
 ### Page patterns
 
@@ -262,7 +264,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Menubar` and parts                        | `variant` (`default`: a framed bar, `ghost`); `MenubarMenu`, `MenubarTrigger`, `MenubarContent` and the items of `Menu`                                                                                               |
 | `Command` and parts                        | Base UI autocomplete props (`items`, `itemToStringValue`…); `CommandInput`, `CommandItem` (`onClick`), `CommandShortcut`, `CommandDialog`                                                                             |
 | `Sidebar` and parts                        | `SidebarProvider` (`defaultOpen`, `storageKey`), `collapsible` (`offcanvas`, `icon`, `none`); a floating card, a drawer on mobile; `SidebarBrand`, `SidebarInsetHeader` (the mobile bar)                              |
-| `Page`, `PageContent`                      | `fill` (the height of the `SidebarInset`); content `width` (`readable` 768px, `full`), `aside?`, `hideAsideOnMobile?`, `scrollAside?`, `asideFirst?`                                                                  |
+| `Page`, `PageContent`                      | `fill` (the height of the `SidebarInset`); content `width` (`readable` 768px, `full`), `aside?`, `hideAsideOnMobile?`, `scrollAside?`, `asideAfter?`                                                                  |
 | `PageHeader` and parts                     | a `Panel`; `sticky`; `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions` (a ghost toolbar)                                                                                                                |
 | `Breadcrumb` and parts                     | `BreadcrumbLink` (`render` for a router link), `BreadcrumbPage`, `BreadcrumbEllipsis`; a Flame slash between levels                                                                                                   |
 | `Tabs` and parts                           | Base UI props (`value`, `defaultValue`, `onValueChange`…); the active tab marked by a sliding Flame slash                                                                                                             |

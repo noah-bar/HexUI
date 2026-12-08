@@ -208,10 +208,10 @@ export const HideAsideOnMobile: StoryObj<typeof PageContent> = {
   args: { ...WithAside.args, hideAsideOnMobile: true },
 };
 
-/** With `asideFirst`, the aside comes before the main column: above it once stacked, still on the right beside it. */
-export const AsideFirst: StoryObj<typeof PageContent> = {
+/** With `asideAfter={1}`, the aside sits between the first and second cards once stacked, on the right beside them. */
+export const AsideAfter: StoryObj<typeof PageContent> = {
   ...WithAside,
-  args: { ...WithAside.args, asideFirst: true },
+  args: { ...WithAside.args, asideAfter: 1 },
 };
 
 /**
