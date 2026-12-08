@@ -130,7 +130,7 @@ export const Disabled: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     for (const name of ['ghost', 'ghost-primary', 'ghost-danger']) {
-      const button = canvas.getByRole('button', { name, exact: true });
+      const button = canvas.getByRole('button', { name });
       await expect(button).toHaveStyle('background-color: rgba(0, 0, 0, 0)');
     }
   },
