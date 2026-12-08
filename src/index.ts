@@ -75,6 +75,7 @@ export {
   MenuTrigger,
   menuPopupClassName,
   type MenuContentProps,
+  type MenuTriggerProps,
   type MenuItemProps,
 } from './components/menu/Menu';
 export {
@@ -144,6 +145,7 @@ export {
   type DataTableSortableHeadProps,
 } from './components/data-table/DataTable';
 export { Input, type InputProps, type InputSize } from './components/input/Input';
+export type { FieldVariant } from './lib/field';
 export { Checkbox, type CheckboxProps } from './components/checkbox/Checkbox';
 export { Label, type LabelProps } from './components/label/Label';
 export { Panel, type PanelProps } from './components/panel/Panel';

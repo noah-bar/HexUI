@@ -1,6 +1,7 @@
 import { Menu as BaseMenu } from '@base-ui/react/menu';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, RefAttributes } from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
+import type { FieldVariant } from '../../lib/field';
 import { CheckIcon, ChevronRightIcon } from '../../lib/icons';
 import {
   groupLabelClassName,
@@ -18,10 +19,32 @@ import {
 } from '../../lib/sheetPopup';
 
 export const Menu = BaseMenu.Root;
-export const MenuTrigger = BaseMenu.Trigger;
 export const MenuGroup = BaseMenu.Group;
 export const MenuRadioGroup = BaseMenu.RadioGroup;
 export const MenuSub = BaseMenu.SubmenuRoot;
+
+export type MenuTriggerProps<Payload = unknown> = BaseMenu.Trigger.Props<Payload> &
+  RefAttributes<HTMLElement> & {
+    /** An unframed command-bar trigger. */
+    variant?: FieldVariant;
+  };
+
+export function MenuTrigger<Payload>({ variant, className, ...props }: MenuTriggerProps<Payload>) {
+  if (variant !== 'ghost') {
+    return <BaseMenu.Trigger className={className} {...props} />;
+  }
+
+  return (
+    <BaseMenu.Trigger
+      data-variant="ghost"
+      className={mergeClassName(
+        'hx:field hx:h-8 hx:w-auto hx:cursor-pointer hx:gap-2 hx:px-3 hx:text-13 hx:whitespace-nowrap',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
 
 type PositionerProps = ComponentProps<typeof BaseMenu.Positioner>;
 

@@ -51,6 +51,21 @@ export const Default: Story = {
   ),
 };
 
+export const Ghost: Story = {
+  render: () => (
+    <ExampleField label="Quantity">
+      <InputNumber variant="ghost" size="sm" defaultValue={3} min={1} />
+    </ExampleField>
+  ),
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: 'Quantity' });
+    await expect(input.closest('[data-variant="ghost"]')).not.toBeNull();
+    await userEvent.click(input);
+    await userEvent.keyboard('{ArrowUp}');
+    await expect(input).toHaveValue('4');
+  },
+};
+
 /** `showSteppers` adds − and + buttons on each side. */
 export const Steppers: Story = {
   render: () => (

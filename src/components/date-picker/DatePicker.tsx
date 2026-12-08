@@ -2,6 +2,7 @@ import { Input as BaseInput } from '@base-ui/react/input';
 import { Popover as BasePopover } from '@base-ui/react/popover';
 import { useRef, useState, type ComponentProps } from 'react';
 import { cn } from '../../lib/cn';
+import type { FieldVariant } from '../../lib/field';
 import { formatShortDate, parseShortDate, type IsoDate } from '../../lib/date';
 import { Calendar } from '../calendar/Calendar';
 import {
@@ -24,6 +25,7 @@ export type DatePickerProps = Omit<
   onValueChange?: (value: IsoDate | null) => void;
   /** Height, like `Input`: sm 32 / md 40 (default) / lg 48. */
   size?: PickerSize;
+  variant?: FieldVariant;
   /** Language of the calendar's month and weekday names. The field always reads and writes `dd.mm.yyyy`. */
   locale?: string;
   weekStartsOn?: number;
@@ -48,6 +50,7 @@ export function DatePicker({
   defaultValue = null,
   onValueChange,
   size = 'md',
+  variant,
   locale,
   weekStartsOn,
   min,
@@ -106,6 +109,7 @@ export function DatePicker({
       ref={frameRef}
       data-disabled={disabled || undefined}
       data-popup-open={open || undefined}
+      data-variant={variant}
       className={cn(pickerFrameClassName(size), className)}
     >
       <BaseInput

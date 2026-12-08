@@ -1,6 +1,7 @@
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox';
 import type { ComponentProps } from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
+import type { FieldVariant } from '../../lib/field';
 import { CheckIcon, ChevronDownIcon, SearchIcon, XIcon } from '../../lib/icons';
 import {
   groupLabelClassName,
@@ -44,6 +45,7 @@ export type ComboboxInputProps = Omit<ComponentProps<typeof BaseCombobox.Input>,
   InputGroupButtonsProps & {
     /** Height, like `Input`: sm 32 / md 40 (default) / lg 48. */
     size?: TriggerSize;
+    variant?: FieldVariant;
     /** Styles the frame. */
     className?: string;
   };
@@ -52,13 +54,17 @@ export type ComboboxInputProps = Omit<ComponentProps<typeof BaseCombobox.Input>,
 export function ComboboxInput({
   className,
   size = 'md',
+  variant,
   clearable = true,
   clearLabel = 'Clear',
   triggerLabel = 'Show options',
   ...props
 }: ComboboxInputProps) {
   return (
-    <BaseCombobox.InputGroup className={cn(inputGroupClassName, triggerSizeClassNames[size], className)}>
+    <BaseCombobox.InputGroup
+      data-variant={variant}
+      className={cn(inputGroupClassName, triggerSizeClassNames[size], className)}
+    >
       <BaseCombobox.Input className={inputGroupInputClassName} {...props} />
       <InputGroupButtons clearable={clearable} clearLabel={clearLabel} triggerLabel={triggerLabel} />
     </BaseCombobox.InputGroup>
@@ -75,6 +81,7 @@ export type ComboboxChipsProps<Item> = Omit<ComboboxInputProps, 'size'> & {
 export function ComboboxChips<Item>({
   className,
   placeholder,
+  variant,
   clearable = true,
   clearLabel = 'Clear all',
   triggerLabel = 'Show options',
@@ -83,7 +90,10 @@ export function ComboboxChips<Item>({
   ...props
 }: ComboboxChipsProps<Item>) {
   return (
-    <BaseCombobox.InputGroup className={cn(inputGroupClassName, 'hx:min-h-10 hx:py-1 hx:ps-1', className)}>
+    <BaseCombobox.InputGroup
+      data-variant={variant}
+      className={cn(inputGroupClassName, 'hx:min-h-10 hx:py-1 hx:ps-1', className)}
+    >
       <BaseCombobox.Value>
         {(value: Item[]) => (
           <BaseCombobox.Chips className="hx:flex hx:min-w-0 hx:flex-1 hx:flex-wrap hx:items-center hx:gap-1">
@@ -148,12 +158,14 @@ function InputGroupButtons({ clearable, clearLabel, triggerLabel }: InputGroupBu
 export type ComboboxTriggerProps = ComponentProps<typeof BaseCombobox.Trigger> & {
   /** Height, like `Input`: sm 32 / md 40 (default) / lg 48. */
   size?: TriggerSize;
+  variant?: FieldVariant;
 };
 
 /** A button like `SelectTrigger`, for a combobox that searches inside its popup (with `ComboboxSearch`). */
-export function ComboboxTrigger({ className, size = 'md', children, ...props }: ComboboxTriggerProps) {
+export function ComboboxTrigger({ className, size = 'md', variant, children, ...props }: ComboboxTriggerProps) {
   return (
     <BaseCombobox.Trigger
+      data-variant={variant}
       className={mergeClassName(
         `${triggerClassName} ${triggerSizeClassNames[size]} hx:data-placeholder:text-fg-placeholder`,
         className,

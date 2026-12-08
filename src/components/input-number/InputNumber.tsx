@@ -1,6 +1,7 @@
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
+import type { FieldVariant } from '../../lib/field';
 import { MinusIcon, PlusIcon } from '../../lib/icons';
 
 type BaseNumberFieldProps = ComponentProps<typeof BaseNumberField.Root>;
@@ -23,6 +24,7 @@ export type InputNumberProps = Omit<BaseNumberFieldProps, 'className' | 'require
   incrementLabel?: string;
   /** Height: sm 32 / md 40 (default) / lg 48 — lg on touch screens. */
   size?: InputNumberSize;
+  variant?: FieldVariant;
   /** Add-on block after the value, on Paper: `CHF`, `%`, `h`, `days`. */
   suffix?: ReactNode;
   /** Class of the frame. */
@@ -54,6 +56,7 @@ export function InputNumber({
   decrementLabel = 'Decrease',
   incrementLabel = 'Increase',
   size = 'md',
+  variant,
   suffix,
   className,
   format,
@@ -104,7 +107,10 @@ export function InputNumber({
       {...props}
     >
       {/* The `field` utility draws the frame and its states (focus halo, error, disabled, read-only). */}
-      <BaseNumberField.Group className={cn('hx:field hx:overflow-hidden', sizeClassNames[size], className)}>
+      <BaseNumberField.Group
+        data-variant={variant}
+        className={cn('hx:field hx:overflow-hidden', sizeClassNames[size], className)}
+      >
         <BaseNumberField.Input
           placeholder={placeholder}
           className={cn(

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronsUpDown, CreditCard, LogOut, Settings, User } from 'lucide-react';
 import { useState } from 'react';
+import { expect, userEvent, within } from 'storybook/test';
 import { Button } from '../button/Button';
 import { Panel } from '../panel/Panel';
 import {
@@ -72,6 +73,25 @@ export const Default: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
+};
+
+export const Ghost: Story = {
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenuTrigger variant="ghost">
+        View <ChevronsUpDown className="hx:size-4" aria-hidden />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>Columns</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'View' });
+    await expect(trigger).toHaveAttribute('data-variant', 'ghost');
+    await userEvent.click(trigger);
+    await within(canvasElement.ownerDocument.body).findByRole('menuitem', { name: 'Columns' });
+  },
 };
 
 /** Checkbox and radio items keep the menu's state (here, the columns and order of a table). */

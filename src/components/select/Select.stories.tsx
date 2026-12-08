@@ -101,6 +101,14 @@ export const Default: Story = {
   },
 };
 
+export const Ghost: Story = {
+  render: () => <Field label="Role">{(id) => <RoleSelect id={id} size="sm" variant="ghost" />}</Field>,
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('combobox', { name: 'Role' });
+    await expect(trigger).toHaveAttribute('data-variant', 'ghost');
+  },
+};
+
 /** `size`: sm 32 / md 40 / lg 48, like `Input`. */
 export const Sizes: Story = {
   render: () => (

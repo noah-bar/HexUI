@@ -1,6 +1,7 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
 import type { ComponentProps } from 'react';
 import { mergeClassName } from '../../lib/cn';
+import type { FieldVariant } from '../../lib/field';
 import { CheckIcon, ChevronDownIcon } from '../../lib/icons';
 import {
   groupLabelClassName,
@@ -26,12 +27,14 @@ export const SelectGroup = BaseSelect.Group;
 export type SelectTriggerProps = ComponentProps<typeof BaseSelect.Trigger> & {
   /** Height, like `Input`: sm 32 / md 40 (default) / lg 48. */
   size?: TriggerSize;
+  variant?: FieldVariant;
 };
 
 /** The same frame as a field: hover, focus halo (also while open), error and disabled states included. */
-export function SelectTrigger({ className, children, size = 'md', ...props }: SelectTriggerProps) {
+export function SelectTrigger({ className, children, size = 'md', variant, ...props }: SelectTriggerProps) {
   return (
     <BaseSelect.Trigger
+      data-variant={variant}
       className={mergeClassName(`${triggerClassName} ${triggerSizeClassNames[size]}`, className)}
       {...props}
     >

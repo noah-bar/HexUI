@@ -16,6 +16,7 @@ import {
   MenuTrigger,
   type MenuContentProps,
   type MenuItemProps,
+  type MenuTriggerProps,
 } from '../menu/Menu';
 
 // shadcn/ui names for Menu: same parts, same look.
@@ -24,7 +25,7 @@ export function DropdownMenu(props: ComponentProps<typeof Menu>) {
   return <Menu {...props} />;
 }
 
-export function DropdownMenuTrigger(props: ComponentProps<typeof MenuTrigger>) {
+export function DropdownMenuTrigger<Payload>(props: MenuTriggerProps<Payload>) {
   return <MenuTrigger {...props} />;
 }
 

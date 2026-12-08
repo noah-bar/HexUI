@@ -1,6 +1,7 @@
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete';
 import type { ComponentProps } from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
+import type { FieldVariant } from '../../lib/field';
 import { XIcon } from '../../lib/icons';
 import {
   groupLabelClassName,
@@ -25,6 +26,7 @@ export const useAutocompleteFilter = BaseAutocomplete.useFilter;
 export type AutocompleteInputProps = Omit<ComponentProps<typeof BaseAutocomplete.Input>, 'className' | 'size'> & {
   /** Height, like `Input`: sm 32 / md 40 (default) / lg 48. */
   size?: TriggerSize;
+  variant?: FieldVariant;
   /** A × button that empties the field, shown once there is text. Default `true`. */
   clearable?: boolean;
   clearLabel?: string;
@@ -36,12 +38,16 @@ export type AutocompleteInputProps = Omit<ComponentProps<typeof BaseAutocomplete
 export function AutocompleteInput({
   className,
   size = 'md',
+  variant,
   clearable = true,
   clearLabel = 'Clear',
   ...props
 }: AutocompleteInputProps) {
   return (
-    <BaseAutocomplete.InputGroup className={cn(inputGroupClassName, triggerSizeClassNames[size], className)}>
+    <BaseAutocomplete.InputGroup
+      data-variant={variant}
+      className={cn(inputGroupClassName, triggerSizeClassNames[size], className)}
+    >
       <BaseAutocomplete.Input className={inputGroupInputClassName} {...props} />
       {clearable && (
         <BaseAutocomplete.Clear aria-label={clearLabel} className={inputGroupButtonClassName}>

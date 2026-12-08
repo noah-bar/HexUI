@@ -3,6 +3,7 @@ import { Popover as BasePopover } from '@base-ui/react/popover';
 import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { cn } from '../../lib/cn';
+import type { FieldVariant } from '../../lib/field';
 import { formatShortDate, parseShortDate, type DateRange, type IsoDate } from '../../lib/date';
 import { MOBILE_QUERY } from '../../lib/sheetPopup';
 import { Calendar } from '../calendar/Calendar';
@@ -37,6 +38,7 @@ export type DateRangePickerProps = Omit<
   onValueChange?: (value: DateRange) => void;
   /** Height, like `Input`: sm 32 / md 40 (default) / lg 48. */
   size?: PickerSize;
+  variant?: FieldVariant;
   locale?: string;
   weekStartsOn?: number;
   min?: IsoDate;
@@ -69,6 +71,7 @@ export function DateRangePicker({
   defaultValue = emptyRange,
   onValueChange,
   size = 'md',
+  variant,
   locale,
   weekStartsOn,
   min,
@@ -147,6 +150,7 @@ export function DateRangePicker({
       ref={frameRef}
       data-disabled={disabled || undefined}
       data-popup-open={open || undefined}
+      data-variant={variant}
       className={cn(pickerFrameClassName(size), className)}
     >
       <BaseInput

@@ -596,21 +596,26 @@
     color: var(--hx-fg-disabled);
   }
 
-  /* Ghost (a command bar's search): no frame at rest, the hover gray of a ghost button, the full field once focused. */
-  &[data-variant='ghost'] {
+  /* Ghost fields show their frame when focused or open, and preserve read-only and disabled styling. */
+  &[data-variant='ghost']:not(
+      :focus-visible,
+      :focus-within,
+      [data-popup-open],
+      :disabled,
+      [data-disabled],
+      [readonly],
+      [data-readonly],
+      :has(input:disabled, textarea:disabled, select:disabled, input[readonly], textarea[readonly])
+    ) {
     background-color: transparent;
-  }
 
-  &[data-variant='ghost']:not(:focus-visible, :focus-within, [data-popup-open]) {
-    border-color: transparent;
-  }
+    &:not([aria-invalid='true'], [data-invalid], :has([aria-invalid='true'], [data-invalid])) {
+      border-color: transparent;
+    }
 
-  &[data-variant='ghost']:hover:not(:focus-visible, :focus-within, [data-popup-open]) {
-    background-color: var(--hx-surface-hover);
-  }
-
-  &[data-variant='ghost']:is(:focus-visible, :focus-within, [data-popup-open]) {
-    background-color: var(--hx-field);
+    &:hover {
+      background-color: var(--hx-surface-hover);
+    }
   }
 }
 

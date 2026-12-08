@@ -1,6 +1,7 @@
 import { Input as BaseInput } from '@base-ui/react/input';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
+import type { FieldVariant } from '../../lib/field';
 import { LockIcon } from '../../lib/icons';
 
 export type InputSize = 'sm' | 'md' | 'lg';
@@ -16,7 +17,7 @@ export type InputProps = Omit<ComponentProps<typeof BaseInput>, 'size'> & {
    * `ghost`: no frame until hovered or focused, for a search or a filter in a command bar (`PageHeaderActions`), among
    * `ghost` buttons. Never in a form: there, a field must look like one before it is touched.
    */
-  variant?: 'default' | 'ghost';
+  variant?: FieldVariant;
 };
 
 const sizeClassNames: Record<InputSize, string> = {
