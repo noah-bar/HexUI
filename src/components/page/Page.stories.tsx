@@ -208,6 +208,12 @@ export const HideAsideOnMobile: StoryObj<typeof PageContent> = {
   args: { ...WithAside.args, hideAsideOnMobile: true },
 };
 
+/** With `asideFirst`, the aside comes before the main column: above it once stacked, still on the right beside it. */
+export const AsideFirst: StoryObj<typeof PageContent> = {
+  ...WithAside,
+  args: { ...WithAside.args, asideFirst: true },
+};
+
 /**
  * A `fill` page whose aside is taller than the page: with `scrollAside`, the summary stays beside the table and scrolls
  * inside its card. Shown at a desktop width, where the aside sits beside the main column.

@@ -49,6 +49,11 @@ export type PageContentProps = ComponentProps<'div'> & {
    * scroll together below the page header.
    */
   scrollAside?: boolean;
+  /**
+   * Put the aside before the main column: above it once stacked, and first in reading order. Beside the main column,
+   * it stays on the right.
+   */
+  asideFirst?: boolean;
 };
 
 const contentClassName = 'hx:flex hx:min-h-0 hx:w-full hx:min-w-0 hx:flex-1 hx:flex-col hx:gap-4';
@@ -62,6 +67,8 @@ const asideLayouts = {
       'hx:@min-[69rem]:flex hx:@min-[69rem]:max-h-full hx:@min-[69rem]:flex-col hx:@min-[69rem]:*:min-h-0 hx:@min-[69rem]:*:overflow-y-auto',
     scrollStacked:
       'hx:@max-[69rem]:-m-2 hx:@max-[69rem]:auto-rows-max hx:@max-[69rem]:overflow-y-auto hx:@max-[69rem]:p-2',
+    mainSecond: 'hx:@min-[69rem]:col-start-1 hx:@min-[69rem]:row-start-1',
+    asideFirst: 'hx:@min-[69rem]:col-start-2 hx:@min-[69rem]:row-start-1',
   },
   full: {
     beside: 'hx:@min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] hx:@min-[56rem]:grid-rows-[minmax(0,1fr)]',
@@ -69,6 +76,8 @@ const asideLayouts = {
       'hx:@min-[56rem]:flex hx:@min-[56rem]:max-h-full hx:@min-[56rem]:flex-col hx:@min-[56rem]:*:min-h-0 hx:@min-[56rem]:*:overflow-y-auto',
     scrollStacked:
       'hx:@max-[56rem]:-m-2 hx:@max-[56rem]:auto-rows-max hx:@max-[56rem]:overflow-y-auto hx:@max-[56rem]:p-2',
+    mainSecond: 'hx:@min-[56rem]:col-start-1 hx:@min-[56rem]:row-start-1',
+    asideFirst: 'hx:@min-[56rem]:col-start-2 hx:@min-[56rem]:row-start-1',
   },
 };
 
@@ -78,6 +87,7 @@ export function PageContent({
   aside,
   hideAsideOnMobile = false,
   scrollAside = false,
+  asideFirst = false,
   className,
   children,
   ...props
@@ -103,7 +113,7 @@ export function PageContent({
           scrollAside && layout.scrollStacked,
         )}
       >
-        <div className={mainClassName}>{children}</div>
+        {!asideFirst && <div className={mainClassName}>{children}</div>}
         <div
           className={cn(
             // Beside, its 20rem column sets its width; stacked, it takes the width of the main column.
@@ -112,10 +122,12 @@ export function PageContent({
             hideAsideOnMobile && 'hx:hidden hx:md:block',
             // The card scrolls rather than this column, so that the column does not clip the card's shadow.
             scrollAside && layout.scrollBeside,
+            asideFirst && layout.asideFirst,
           )}
         >
           {aside}
         </div>
+        {asideFirst && <div className={cn(mainClassName, layout.mainSecond)}>{children}</div>}
       </div>
     </div>
   );
