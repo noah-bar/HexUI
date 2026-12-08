@@ -118,6 +118,9 @@ Below that threshold it stacks underneath. The threshold follows the content con
 width can change the arrangement at the same viewport size. Set `hideAsideOnMobile` to hide the aside below
 768px of **viewport width**. Keep required fields, actions and essential information in the main column.
 
+In a `fill` page, set `scrollAside` to keep the aside beside the main column while its card scrolls inside, instead
+of growing past the bottom of the page. Pass a single card, such as a `DetailView` or a `Panel`, as the aside.
+
 ### Page patterns
 
 - **Listing.** Use the breadcrumb on the first row and commands on the second. If the breadcrumb identifies
@@ -253,7 +256,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Menubar` and parts                        | `variant` (`default`: a framed bar, `ghost`); `MenubarMenu`, `MenubarTrigger`, `MenubarContent` and the items of `Menu`                                                                                               |
 | `Command` and parts                        | Base UI autocomplete props (`items`, `itemToStringValue`…); `CommandInput`, `CommandItem` (`onClick`), `CommandShortcut`, `CommandDialog`                                                                             |
 | `Sidebar` and parts                        | `SidebarProvider` (`defaultOpen`, `storageKey`), `collapsible` (`offcanvas`, `icon`, `none`); a floating card, a drawer on mobile; `SidebarBrand`, `SidebarInsetHeader` (the mobile bar)                              |
-| `Page`, `PageContent`                      | `fill` (the height of the `SidebarInset`); content `width` (`readable` 768px, `full`), `aside?`, `hideAsideOnMobile?`                                                                                                 |
+| `Page`, `PageContent`                      | `fill` (the height of the `SidebarInset`); content `width` (`readable` 768px, `full`), `aside?`, `hideAsideOnMobile?`, `scrollAside?`                                                                                 |
 | `PageHeader` and parts                     | a `Panel`; `sticky`; `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions` (a ghost toolbar)                                                                                                                |
 | `Breadcrumb` and parts                     | `BreadcrumbLink` (`render` for a router link), `BreadcrumbPage`, `BreadcrumbEllipsis`; a Flame slash between levels                                                                                                   |
 | `Tabs` and parts                           | Base UI props (`value`, `defaultValue`, `onValueChange`…); the active tab marked by a sliding Flame slash                                                                                                             |
