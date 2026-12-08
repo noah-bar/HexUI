@@ -45,12 +45,32 @@ export type PageContentProps = ComponentProps<'div'> & {
   hideAsideOnMobile?: boolean;
   /**
    * In a `fill` page, keep the aside in place beside the main column and scroll its card inside, rather than letting
-   * it grow past the bottom of the page. Stacked under the main column, the aside grows as usual.
+   * it grow past the bottom of the page. Stacked under the main column, the aside grows as usual and both columns
+   * scroll together below the page header.
    */
   scrollAside?: boolean;
 };
 
 const contentClassName = 'hx:flex hx:min-h-0 hx:w-full hx:min-w-0 hx:flex-1 hx:flex-col hx:gap-4';
+
+// The aside goes beside a readable column from 69rem (48rem + 1rem + 20rem) and beside a full column from 56rem, which
+// leaves the main column at least 35rem. Tailwind only finds whole class names, so each threshold is spelled out.
+const asideLayouts = {
+  readable: {
+    beside: 'hx:@min-[69rem]:grid-cols-[48rem_20rem] hx:@min-[69rem]:grid-rows-[minmax(0,1fr)]',
+    scrollBeside:
+      'hx:@min-[69rem]:flex hx:@min-[69rem]:max-h-full hx:@min-[69rem]:flex-col hx:@min-[69rem]:*:min-h-0 hx:@min-[69rem]:*:overflow-y-auto',
+    scrollStacked:
+      'hx:@max-[69rem]:-m-2 hx:@max-[69rem]:auto-rows-max hx:@max-[69rem]:overflow-y-auto hx:@max-[69rem]:p-2',
+  },
+  full: {
+    beside: 'hx:@min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] hx:@min-[56rem]:grid-rows-[minmax(0,1fr)]',
+    scrollBeside:
+      'hx:@min-[56rem]:flex hx:@min-[56rem]:max-h-full hx:@min-[56rem]:flex-col hx:@min-[56rem]:*:min-h-0 hx:@min-[56rem]:*:overflow-y-auto',
+    scrollStacked:
+      'hx:@max-[56rem]:-m-2 hx:@max-[56rem]:auto-rows-max hx:@max-[56rem]:overflow-y-auto hx:@max-[56rem]:p-2',
+  },
+};
 
 /** The main content below the header, with an optional supplementary column. */
 export function PageContent({
@@ -63,6 +83,7 @@ export function PageContent({
   ...props
 }: PageContentProps) {
   const mainClassName = cn(contentClassName, width === 'readable' && 'hx:max-w-3xl');
+  const layout = asideLayouts[width];
 
   if (aside == null) {
     return (
@@ -76,20 +97,21 @@ export function PageContent({
     <div className={cn(contentClassName, 'hx:@container', className)} {...props}>
       <div
         className={cn(
-          'hx:grid hx:min-h-0 hx:flex-1 hx:content-start hx:gap-4 hx:@min-[69rem]:grid-rows-[minmax(0,1fr)]',
-          width === 'readable'
-            ? 'hx:@min-[69rem]:grid-cols-[48rem_20rem]'
-            : 'hx:@min-[69rem]:grid-cols-[minmax(0,1fr)_20rem]',
+          'hx:grid hx:min-h-0 hx:flex-1 hx:content-start hx:gap-4',
+          layout.beside,
+          // Stacked, the columns outgrow the fill page: they scroll together below its header, with room for shadows.
+          scrollAside && layout.scrollStacked,
         )}
       >
         <div className={mainClassName}>{children}</div>
         <div
           className={cn(
-            'hx:w-full hx:min-w-0 hx:max-w-80 hx:self-start',
+            // Beside, its 20rem column sets its width; stacked, it takes the width of the main column.
+            'hx:w-full hx:min-w-0 hx:self-start',
+            width === 'readable' && 'hx:max-w-3xl',
             hideAsideOnMobile && 'hx:hidden hx:md:block',
             // The card scrolls rather than this column, so that the column does not clip the card's shadow.
-            scrollAside &&
-              'hx:@min-[69rem]:flex hx:@min-[69rem]:max-h-full hx:@min-[69rem]:flex-col hx:@min-[69rem]:*:min-h-0 hx:@min-[69rem]:*:overflow-y-auto',
+            scrollAside && layout.scrollBeside,
           )}
         >
           {aside}

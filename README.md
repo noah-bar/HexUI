@@ -114,12 +114,14 @@ Pass one or more main panels as `PageContent` children and supplementary content
 that helps with the current task, such as an inspection summary, a form section index or related records.
 With `width="readable"`, the main column keeps its 768px cap with or without the aside. At 69rem of available
 **content width** (1,104px at standard sizing), the aside sits to the right in a 20rem column with a 1rem gap.
-Below that threshold it stacks underneath. The threshold follows the content container, so changing the sidebar
-width can change the arrangement at the same viewport size. Set `hideAsideOnMobile` to hide the aside below
+With `width="full"`, it does so from 56rem (896px), which leaves the main column at least 35rem.
+Below that threshold it stacks underneath, as wide as the main column. The threshold follows the content container,
+so changing the sidebar width can change the arrangement at the same viewport size. Set `hideAsideOnMobile` to hide the aside below
 768px of **viewport width**. Keep required fields, actions and essential information in the main column.
 
 In a `fill` page, set `scrollAside` to keep the aside beside the main column while its card scrolls inside, instead
 of growing past the bottom of the page. Pass a single card, such as a `DetailView` or a `Panel`, as the aside.
+When the aside stacks underneath, the main column and the aside scroll together below the page header.
 
 ### Page patterns
 
