@@ -184,7 +184,13 @@ empty middle column, the inline error, and radio and checkbox placement.
 | Standard command or filter       | `Button variant="ghost" size="sm"`                                                     |
 | Main command that needs emphasis | `Button variant="ghost-primary" size="sm"`                                             |
 | Search                           | `Input variant="ghost" size="sm" type="search"`, a search icon and an accessible label |
+| Select filter                    | `SelectTrigger variant="ghost" size="sm"`                                              |
+| Dropdown command                 | `DropdownMenuTrigger variant="ghost"`                                                  |
 | Destructive command              | `ghost-danger` where appropriate, with a confirmation for consequential actions        |
+
+`InputNumber`, `Textarea`, `AutocompleteInput`, `ComboboxInput`, `ComboboxChips`,
+`ComboboxTrigger`, `DatePicker`, and `DateRangePicker` also accept `variant="ghost"` for use in toolbars.
+A ghost control acquires its frame on focus or while its popup is open.
 
 Keep commands in `PageHeaderActions` and use `PageHeaderActionSeparator` between groups. For a listing, use
 `hx:flex-1 hx:sm:w-60 hx:sm:flex-none` on the search so it has a stable width on larger screens and can adapt on
