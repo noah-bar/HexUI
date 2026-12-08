@@ -209,6 +209,62 @@ export const HideAsideOnMobile: StoryObj<typeof PageContent> = {
 };
 
 /**
+ * A `fill` page whose aside is taller than the page: with `scrollAside`, the summary stays beside the table and scrolls
+ * inside its card. Shown at a desktop width, where the aside sits beside the main column.
+ */
+export const ScrollAside: Story = {
+  render: () => (
+    <Shell>
+      <div className="hx:min-w-[72rem]">
+        <Page fill>
+          <PageHeader>
+            <Crumbs>Muller SA</Crumbs>
+          </PageHeader>
+          <PageContent
+            width="full"
+            scrollAside
+            aside={
+              <DetailView aria-label="Summary">
+                <DetailViewContent>
+                  {['Contact', 'Billing', 'Delivery', 'Notes'].map((section) => (
+                    <DetailSection key={section} title={section}>
+                      <DetailList columns={1}>
+                        {['Name', 'Email', 'Phone', 'Street', 'City'].map((label) => (
+                          <DetailItem key={label} label={label} value={`${section} ${label.toLowerCase()}`} />
+                        ))}
+                      </DetailList>
+                    </DetailSection>
+                  ))}
+                </DetailViewContent>
+              </DetailView>
+            }
+          >
+            <Panel className="hx:h-full hx:p-0">
+              <DataTable>
+                <DataTableHeader>
+                  <DataTableRow>
+                    <DataTableHead>Name</DataTableHead>
+                    <DataTableHead>Email</DataTableHead>
+                  </DataTableRow>
+                </DataTableHeader>
+                <DataTableBody colSpan={2}>
+                  {clients.map((client) => (
+                    <DataTableRow key={client.id} value={client.id}>
+                      <DataTableCell>{client.name}</DataTableCell>
+                      <DataTableCell>{client.email}</DataTableCell>
+                    </DataTableRow>
+                  ))}
+                </DataTableBody>
+              </DataTable>
+            </Panel>
+          </PageContent>
+        </Page>
+      </div>
+    </Shell>
+  ),
+};
+
+/**
  * A record: the breadcrumb and the commands in the sticky header, the title (hidden there, still read aloud) at the
  * head of its `DetailView`, the fields grouped in sections.
  */

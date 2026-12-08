@@ -43,6 +43,11 @@ export type PageContentProps = ComponentProps<'div'> & {
   aside?: ReactNode;
   /** Hide the aside below the application's 768px mobile breakpoint. */
   hideAsideOnMobile?: boolean;
+  /**
+   * In a `fill` page, keep the aside in place beside the main column and scroll its card inside, rather than letting
+   * it grow past the bottom of the page. Stacked under the main column, the aside grows as usual.
+   */
+  scrollAside?: boolean;
 };
 
 const contentClassName = 'hx:flex hx:min-h-0 hx:w-full hx:min-w-0 hx:flex-1 hx:flex-col hx:gap-4';
@@ -52,6 +57,7 @@ export function PageContent({
   width = 'readable',
   aside,
   hideAsideOnMobile = false,
+  scrollAside = false,
   className,
   children,
   ...props
@@ -78,7 +84,13 @@ export function PageContent({
       >
         <div className={mainClassName}>{children}</div>
         <div
-          className={cn('hx:w-full hx:min-w-0 hx:max-w-80 hx:self-start', hideAsideOnMobile && 'hx:hidden hx:md:block')}
+          className={cn(
+            'hx:w-full hx:min-w-0 hx:max-w-80 hx:self-start',
+            hideAsideOnMobile && 'hx:hidden hx:md:block',
+            // The card scrolls rather than this column, so that the column does not clip the card's shadow.
+            scrollAside &&
+              'hx:@min-[69rem]:flex hx:@min-[69rem]:max-h-full hx:@min-[69rem]:flex-col hx:@min-[69rem]:*:min-h-0 hx:@min-[69rem]:*:overflow-y-auto',
+          )}
         >
           {aside}
         </div>
