@@ -278,7 +278,10 @@ export type DetailItemProps = Omit<ComponentProps<'div'>, 'children'> & {
   span?: 'full';
 };
 
-/** The label in the `Label` style (13 / 500); an empty value shows a dash. Data values take `hx:type-data`. */
+/**
+ * A small muted label (12 / 400) above the value (15 / 500): size, weight and color all set the value first, in light
+ * and dark. An empty value shows a dash. Data values take `hx:type-data`.
+ */
 export function DetailItem({ label, value, unit, span, className, ...props }: DetailItemProps) {
   const empty = value === null || value === undefined || value === '';
   return (
@@ -286,14 +289,14 @@ export function DetailItem({ label, value, unit, span, className, ...props }: De
       className={cn('hx:flex hx:min-w-0 hx:flex-col hx:gap-0.5', span === 'full' && 'hx:col-span-full', className)}
       {...props}
     >
-      <dt className="hx:text-13 hx:font-medium hx:text-fg-secondary">{label}</dt>
-      <dd className="hx:m-0 hx:text-14 hx:break-words hx:whitespace-pre-line hx:text-fg">
+      <dt className="hx:text-12 hx:text-fg-muted">{label}</dt>
+      <dd className="hx:m-0 hx:text-body hx:font-medium hx:break-words hx:whitespace-pre-line hx:text-fg">
         {empty ? (
           <span className="hx:text-fg-muted">—</span>
         ) : (
           <>
             {value}
-            {unit && <span className="hx:text-fg-muted"> {unit}</span>}
+            {unit && <> {unit}</>}
           </>
         )}
       </dd>
