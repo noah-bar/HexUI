@@ -11,6 +11,9 @@ All notable changes to this project are documented in this file. The format foll
   list takes a whole row. Off by default.
 - `DetailList` and `DetailItem` `inline`: the value follows its label on one line; a text wraps under the label, other
   content keeps its own column. Off by default.
+- `DetailList` `pack`: gives a long detail the columns it needs, moves a later short one up into the row it would
+  leave half empty, and takes the number of columns, up to `columns`, with the fewest rows. The details are reordered
+  in the page, so screen readers follow the order shown. Off by default.
 
 ### Changed
 
