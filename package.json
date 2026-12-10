@@ -1,6 +1,6 @@
 {
   "name": "@hxtc/hex-ui",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "hex-ui — the Hex-Tech design system for business applications. React, Base UI and Tailwind CSS, Swiss data formats built in.",
   "keywords": [
     "react",
