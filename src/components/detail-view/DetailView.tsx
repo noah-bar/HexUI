@@ -1,5 +1,14 @@
 import { useRender } from '@base-ui/react/use-render';
-import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
+import {
+  createContext,
+  use,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
 import { ExpandIcon } from '../../lib/icons';
 import { Tabs, TabsList, TabsPanel } from '../tabs/Tabs';
@@ -179,25 +188,32 @@ export type DetailListProps = ComponentProps<'dl'> & {
    * single line, up to `columns`. A detail wider than half the list takes a whole row. Details keep their order.
    */
   fit?: boolean;
+  /** Puts each label and its value on one line, the value after the label, for every item of the list. */
+  inline?: boolean;
 };
 
+const DetailInlineContext = createContext(false);
+
 /** Label / value pairs in columns that follow the width of the container, or of the details with `fit`. */
-export function DetailList({ columns = 4, fit = false, className, style, ...props }: DetailListProps) {
+export function DetailList({ columns = 4, fit = false, inline = false, className, style, ...props }: DetailListProps) {
   const ref = useRef<HTMLDListElement>(null);
   const fitColumns = useFitColumns(ref, fit, columns);
   return (
-    <div className="hx:@container">
-      <dl
-        ref={ref}
-        className={cn(
-          'hx:m-0 hx:grid hx:grid-cols-1 hx:gap-x-6 hx:gap-y-3 hx:[&>[data-fit=full]]:col-span-full',
-          columnClassNames[columns],
-          className,
-        )}
-        style={fitColumns ? { gridTemplateColumns: `repeat(${fitColumns}, minmax(0, 1fr))`, ...style } : style}
-        {...props}
-      />
-    </div>
+    <DetailInlineContext value={inline}>
+      <div className="hx:@container">
+        <dl
+          ref={ref}
+          className={cn(
+            'hx:m-0 hx:grid hx:grid-cols-1 hx:gap-x-6 hx:[&>[data-fit=full]]:col-span-full',
+            inline ? 'hx:gap-y-2' : 'hx:gap-y-3',
+            columnClassNames[columns],
+            className,
+          )}
+          style={fitColumns ? { gridTemplateColumns: `repeat(${fitColumns}, minmax(0, 1fr))`, ...style } : style}
+          {...props}
+        />
+      </div>
+    </DetailInlineContext>
   );
 }
 
@@ -276,21 +292,52 @@ export type DetailItemProps = Omit<ComponentProps<'div'>, 'children'> & {
   value?: ReactNode;
   unit?: ReactNode;
   span?: 'full';
+  /** The value after the label on the same line; follows the `DetailList`'s `inline` when not set. */
+  inline?: boolean;
 };
 
 /**
- * A small muted label (12 / 400) above the value (15 / 500): size, weight and color all set the value first, in light
- * and dark. An empty value shows a dash. Data values take `hx:type-data`.
+ * A small muted label (12 / 400) above the value (14 / 500): size, weight and color all set the value first, in light
+ * and dark. With `inline`, the value follows the label: a text wraps under the label, other content (a link, a
+ * badge) keeps its own column. An empty value shows a dash. Data values take `hx:type-data`.
  */
-export function DetailItem({ label, value, unit, span, className, ...props }: DetailItemProps) {
+export function DetailItem({ label, value, unit, span, inline, className, ...props }: DetailItemProps) {
+  const listInline = use(DetailInlineContext);
   const empty = value === null || value === undefined || value === '';
+  const layout = !(inline ?? listInline)
+    ? 'stacked'
+    : empty || typeof value === 'string' || typeof value === 'number'
+      ? 'flow'
+      : 'row';
   return (
     <div
-      className={cn('hx:flex hx:min-w-0 hx:flex-col hx:gap-0.5', span === 'full' && 'hx:col-span-full', className)}
+      className={cn(
+        'hx:min-w-0',
+        layout === 'stacked' && 'hx:flex hx:flex-col hx:gap-0.5',
+        layout === 'flow' && 'hx:break-words',
+        layout === 'row' && 'hx:flex hx:items-baseline hx:gap-2',
+        span === 'full' && 'hx:col-span-full',
+        className,
+      )}
+      data-inline={layout === 'stacked' ? undefined : layout}
       {...props}
     >
-      <dt className="hx:text-12 hx:text-fg-muted">{label}</dt>
-      <dd className="hx:m-0 hx:text-body hx:font-medium hx:break-words hx:whitespace-pre-line hx:text-fg">
+      <dt
+        className={cn(
+          'hx:text-12 hx:text-fg-muted',
+          layout === 'flow' && 'hx:inline hx:me-2',
+          layout === 'row' && 'hx:shrink-0',
+        )}
+      >
+        {label}
+      </dt>
+      <dd
+        className={cn(
+          'hx:m-0 hx:text-14 hx:font-medium hx:break-words hx:whitespace-pre-line hx:text-fg',
+          layout === 'flow' && 'hx:inline',
+          layout === 'row' && 'hx:min-w-0',
+        )}
+      >
         {empty ? (
           <span className="hx:text-fg-muted">—</span>
         ) : (

@@ -9,10 +9,12 @@ All notable changes to this project are documented in this file. The format foll
 
 - `DetailList` `fit`: the columns follow the width of the details, up to `columns`, and a detail wider than half the
   list takes a whole row. Off by default.
+- `DetailList` and `DetailItem` `inline`: the value follows its label on one line; a text wraps under the label, other
+  content keeps its own column. Off by default.
 
 ### Changed
 
-- `DetailItem`: the value stands out from its label: 15 / 500 under a 12 / 400 muted label, instead of 14 / 400
+- `DetailItem`: the value stands out from its label: 14 / 500 under a 12 / 400 muted label, instead of 14 / 400
   under a 13 / 500 label. The unit takes the value's color.
 
 ## [1.0.0] - 2026-12-10

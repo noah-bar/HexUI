@@ -175,3 +175,38 @@ export const Fit: Story = {
     await expect(canvas.getByText('Name').parentElement).not.toHaveAttribute('data-fit');
   },
 };
+
+/**
+ * `inline` puts the value after its label on one line, for a dense record. A text wraps under the label; other content,
+ * such as a badge, keeps its own column. Combined with `fit`, the columns follow the length of each line.
+ */
+export const Inline: Story = {
+  render: () => (
+    <DetailView className="hx:max-w-3xl">
+      <DetailViewContent>
+        <DetailSection title="Stock item" level={2}>
+          <DetailList inline fit>
+            <DetailItem label="Reference" value={<span className="hx:type-data">ST-1042</span>} />
+            <DetailItem label="Status" value={<Badge variant="success">Active</Badge>} />
+            <DetailItem label="Stock" value={48} unit="pce" />
+            <DetailItem label="Minimum" value={10} unit="pce" />
+            <DetailItem label="Supplier" value="Muller SA" />
+            <DetailItem label="Location" value="" />
+            <DetailItem
+              label="Description"
+              value="Stainless steel hexagon socket screw, M8 × 40, for the assembly of the frame and its covers."
+            />
+          </DetailList>
+        </DetailSection>
+      </DetailViewContent>
+    </DetailView>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const item = (label: string) => canvas.getByText(label).parentElement;
+    // A text flows after its label; a badge keeps its own column beside it.
+    await expect(item('Supplier')).toHaveAttribute('data-inline', 'flow');
+    await expect(item('Location')).toHaveAttribute('data-inline', 'flow');
+    await expect(item('Status')).toHaveAttribute('data-inline', 'row');
+  },
+};
