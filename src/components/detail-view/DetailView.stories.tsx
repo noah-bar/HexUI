@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Building2, Mail, MoreHorizontal, Pencil } from 'lucide-react';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import { formatAmount, formatIban } from '../../lib/swiss';
 import { Badge } from '../badge/Badge';
 import { Button } from '../button/Button';
@@ -208,5 +208,99 @@ export const Inline: Story = {
     await expect(item('Supplier')).toHaveAttribute('data-inline', 'flow');
     await expect(item('Location')).toHaveAttribute('data-inline', 'flow');
     await expect(item('Status')).toHaveAttribute('data-inline', 'row');
+  },
+};
+
+type Attributes = Record<string, string>;
+
+/** The same fields, with values of other lengths: the packing changes with them. */
+const shortValues: Attributes = {
+  Colour: 'Grey',
+  Material: 'Steel',
+  'Assembly notes':
+    'Tighten in a cross pattern to 25 Nm, then check the alignment of the frame and its covers once the glue has set, before any load test on the bench.',
+  Weight: '1.2 kg',
+  Finish: 'Brushed',
+  Supplier: 'Muller SA',
+  Thread: 'M8',
+  Packaging: 'Box of 50',
+  Certification: 'ISO 9001',
+  Storage: 'Dry',
+  Warranty: '2 years',
+};
+
+const longValues: Attributes = {
+  Colour: 'Anthracite grey, RAL 7016',
+  Material: 'Stainless steel A4-70, for marine and chemical environments',
+  'Assembly notes': 'None',
+  Weight: '1.2 kg',
+  Finish: 'Brushed, then passivated',
+  Supplier: 'Muller SA, Avenue de la Gare 12, 1003 Lausanne',
+  Thread: 'M8',
+  Packaging: 'Box of 50',
+  Certification: 'ISO 9001, ISO 14001 and the EN 1090-2 execution class EXC2 for load-bearing steel structures',
+  Storage: 'Dry',
+  Warranty: '2 years',
+};
+
+function Attributes({ values, testId, inline }: { values: Attributes; testId?: string; inline?: boolean }) {
+  return (
+    <DetailList pack inline={inline} columns={3} data-testid={testId}>
+      {Object.entries(values).map(([label, value]) => (
+        <DetailItem key={label} label={label} value={value} />
+      ))}
+    </DetailList>
+  );
+}
+
+/**
+ * `pack` fits the columns like `fit`, then fills the rows: a long detail spans the columns it needs, and a later short
+ * one moves up into the row it would leave half empty. The page order follows, for screen readers and the keyboard.
+ * Both lists hold the same fields in the same order; only the length of their values differs.
+ */
+export const Pack: Story = {
+  render: () => (
+    <DetailView className="hx:max-w-3xl">
+      <DetailViewContent>
+        <DetailSection title="Short values, one long note" level={2}>
+          <Attributes values={shortValues} testId="pack" />
+        </DetailSection>
+        <DetailSection title="Longer values" level={2}>
+          <Attributes values={longValues} />
+        </DetailSection>
+      </DetailViewContent>
+    </DetailView>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByTestId('pack');
+    const labels = () => [...list.querySelectorAll('dt')].map((label) => label.textContent);
+    // Weight moves up beside Colour and Material, into the row the long note would leave half empty.
+    await waitFor(() => expect(labels().slice(0, 4)).toEqual(['Colour', 'Material', 'Weight', 'Assembly notes']));
+    // Packing reorders, never drops or repeats a detail.
+    await expect([...labels()].sort()).toEqual(Object.keys(shortValues).sort());
+    await expect(within(list).getByText('Assembly notes').parentElement).toHaveAttribute('data-fit', 'full');
+  },
+};
+
+/** `pack` with `inline`: the same fields, each label and value on one line. */
+export const PackInline: Story = {
+  render: () => (
+    <DetailView className="hx:max-w-3xl">
+      <DetailViewContent>
+        <DetailSection title="Short values, one long note" level={2}>
+          <Attributes values={shortValues} inline testId="pack-inline" />
+        </DetailSection>
+        <DetailSection title="Longer values" level={2}>
+          <Attributes values={longValues} inline />
+        </DetailSection>
+      </DetailViewContent>
+    </DetailView>
+  ),
+  play: async ({ canvasElement }) => {
+    const list = within(canvasElement).getByTestId('pack-inline');
+    const labels = () => [...list.querySelectorAll('dt')].map((label) => label.textContent);
+    await waitFor(() => expect(labels().slice(0, 4)).toEqual(['Colour', 'Material', 'Weight', 'Assembly notes']));
+    await expect(within(list).getByText('Weight').parentElement).toHaveAttribute('data-inline', 'flow');
   },
 };

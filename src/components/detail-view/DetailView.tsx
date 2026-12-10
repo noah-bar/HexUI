@@ -1,5 +1,6 @@
 import { useRender } from '@base-ui/react/use-render';
 import {
+  Children,
   createContext,
   use,
   useLayoutEffect,
@@ -10,6 +11,7 @@ import {
   type RefObject,
 } from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
+import { packRows } from '../../lib/packRows';
 import { ExpandIcon } from '../../lib/icons';
 import { Tabs, TabsList, TabsPanel } from '../tabs/Tabs';
 
@@ -188,6 +190,13 @@ export type DetailListProps = ComponentProps<'dl'> & {
    * single line, up to `columns`. A detail wider than half the list takes a whole row. Details keep their order.
    */
   fit?: boolean;
+  /**
+   * Packs the details: a long one spans as many columns as it needs, a later detail that fits moves up into a row the
+   * long one would leave half empty, and the number of columns, up to `columns`, is the one that takes the fewest rows. The details are reordered in the page,
+   * not only on screen, so screen readers and the keyboard follow the order shown. Each child must render one element.
+   * Use it where the order matters little, such as custom attributes: related details may end up apart.
+   */
+  pack?: boolean;
   /** Puts each label and its value on one line, the value after the label, for every item of the list. */
   inline?: boolean;
 };
@@ -195,9 +204,19 @@ export type DetailListProps = ComponentProps<'dl'> & {
 const DetailInlineContext = createContext(false);
 
 /** Label / value pairs in columns that follow the width of the container, or of the details with `fit`. */
-export function DetailList({ columns = 4, fit = false, inline = false, className, style, ...props }: DetailListProps) {
+export function DetailList({
+  columns = 4,
+  fit = false,
+  pack = false,
+  inline = false,
+  className,
+  style,
+  children,
+  ...props
+}: DetailListProps) {
   const ref = useRef<HTMLDListElement>(null);
-  const fitColumns = useFitColumns(ref, fit, columns);
+  const items = Children.toArray(children);
+  const { columns: fitColumns, order } = useFitColumns(ref, fit || pack, columns, pack, items.length);
   return (
     <DetailInlineContext value={inline}>
       <div className="hx:@container">
@@ -205,29 +224,47 @@ export function DetailList({ columns = 4, fit = false, inline = false, className
           ref={ref}
           className={cn(
             'hx:m-0 hx:grid hx:grid-cols-1 hx:gap-x-6 hx:[&>[data-fit=full]]:col-span-full',
+            'hx:[&>[data-fit="2"]]:col-span-2 hx:[&>[data-fit="3"]]:col-span-3',
             inline ? 'hx:gap-y-2' : 'hx:gap-y-3',
             columnClassNames[columns],
             className,
           )}
           style={fitColumns ? { gridTemplateColumns: `repeat(${fitColumns}, minmax(0, 1fr))`, ...style } : style}
           {...props}
-        />
+        >
+          {order ? order.map((index) => items[index]) : items}
+        </dl>
       </div>
     </DetailInlineContext>
   );
 }
 
 /**
- * The number of columns of a `fit` list, measured from its details; `undefined` until measured, so the container's
- * columns apply meanwhile. Details that need a whole row get `data-fit="full"`.
+ * Measures the details of a `fit` or `pack` list. Returns the number of columns, `undefined` until measured so the
+ * container's columns apply meanwhile, and with `pack` the order to render the children in. Details that need more
+ * than one column get `data-fit`: `full` for a whole row, or the number of columns.
  */
-function useFitColumns(ref: RefObject<HTMLElement | null>, enabled: boolean, maxColumns: number) {
+function useFitColumns(
+  ref: RefObject<HTMLElement | null>,
+  enabled: boolean,
+  maxColumns: number,
+  pack: boolean,
+  count: number,
+) {
   const [columns, setColumns] = useState<number>();
+  const [packOrder, setPackOrder] = useState<number[]>();
+  const order = pack && packOrder?.length === count ? packOrder : undefined;
+  // The order the cells are in the page, to read a measured cell back to its child.
+  const renderedOrder = useRef(order);
+  useLayoutEffect(() => {
+    renderedOrder.current = order;
+  });
 
   useLayoutEffect(() => {
     const list = ref.current;
     if (!enabled || !list) {
       setColumns(undefined);
+      setPackOrder(undefined);
       return;
     }
 
@@ -240,22 +277,54 @@ function useFitColumns(ref: RefObject<HTMLElement | null>, enabled: boolean, max
 
       const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
       const measured = cells.map((cell) => ({ cell, span: authoredSpan(cell), width: naturalWidth(cell) }));
-      const columnWidth = Math.max(
-        0,
-        ...measured.filter(({ span, width }) => span === 1 && width <= available / 2).map(({ width }) => width),
-      );
-      const next = Math.max(1, Math.min(maxColumns, Math.floor((available + gap) / (columnWidth + gap))));
+      if (!pack) {
+        const columnWidth = Math.max(
+          0,
+          ...measured.filter(({ span, width }) => span === 1 && width <= available / 2).map(({ width }) => width),
+        );
+        const next = Math.max(1, Math.min(maxColumns, Math.floor((available + gap) / (columnWidth + gap))));
 
-      measured.forEach(({ cell, span, width }) => {
-        if (span > next || (span === 1 && width > available / 2)) cell.dataset.fit = 'full';
+        measured.forEach(({ cell, span, width }) => {
+          if (span > next || (span === 1 && width > available / 2)) cell.dataset.fit = 'full';
+        });
+        setColumns(next);
+        return;
+      }
+
+      const current = renderedOrder.current;
+      if (current ? current.length !== cells.length : cells.length !== count) return;
+      // A measured cell's child: the cells are in the order last rendered.
+      const byChild: typeof measured = [];
+      measured.forEach((item, position) => (byChild[current ? current[position] : position] = item));
+
+      // Every number of columns up to the most: the one that takes the fewest rows wins, the fewer columns on a tie.
+      let best: { columns: number; spans: number[]; order: number[]; rows: number } | undefined;
+      for (let candidate = 1; candidate <= maxColumns; candidate++) {
+        const track = (available - gap * (candidate - 1)) / candidate;
+        // The columns a detail needs: its own span, or as many as its width takes; 0 is a whole row.
+        const spans = byChild.map(({ span, width }) =>
+          Math.min(candidate, span === 1 ? Math.ceil((width + gap) / (track + gap)) : span || candidate),
+        );
+        const packed = packRows(spans, candidate);
+        if (!best || packed.rows < best.rows) best = { columns: candidate, spans, ...packed };
+      }
+      if (!best) return;
+
+      const { columns: chosen, spans, order: packed } = best;
+      byChild.forEach(({ cell }, index) => {
+        if (spans[index] >= chosen && chosen > 1) cell.dataset.fit = 'full';
+        else if (spans[index] > 1) cell.dataset.fit = String(spans[index]);
       });
-      setColumns(next);
+      setColumns(chosen);
+      setPackOrder((previous) =>
+        previous?.length === packed.length && previous.every((index, i) => index === packed[i]) ? previous : packed,
+      );
     };
 
     fit();
     const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(fit);
     resize?.observe(list);
-    // Values loaded later change the details, not the list's width.
+    // Values loaded later change the details, not the list's width; packing moves them, which measures them again.
     const mutation = new MutationObserver(fit);
     mutation.observe(list, { childList: true, subtree: true, characterData: true });
     let active = true;
@@ -265,9 +334,9 @@ function useFitColumns(ref: RefObject<HTMLElement | null>, enabled: boolean, max
       resize?.disconnect();
       mutation.disconnect();
     };
-  }, [ref, enabled, maxColumns]);
+  }, [ref, enabled, maxColumns, pack, count]);
 
-  return enabled ? columns : undefined;
+  return { columns: enabled ? columns : undefined, order };
 }
 
 /** The span a detail asks for itself (`span="full"`, `col-span-2`…): 1 when none, 0 for a whole row, which always fits. */
