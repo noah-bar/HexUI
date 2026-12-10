@@ -112,3 +112,4 @@
   mobile sidebar and toasts follow the insets. The `SafeArea` content is now a flex column.
 - Internal icons redrawn on Phosphor's regular weight (1.5 stroke on the 24 grid), to match `@phosphor-icons/react`;
   hexagons still replace circles.
+- Text fields are 16px on touch screens inside `.hx-app`, so iOS no longer zooms into a field when it gets focus.
