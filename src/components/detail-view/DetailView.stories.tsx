@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Building2, Mail, MoreHorizontal, Pencil } from 'lucide-react';
+import { expect, within } from 'storybook/test';
 import { formatAmount, formatIban } from '../../lib/swiss';
 import { Badge } from '../badge/Badge';
 import { Button } from '../button/Button';
@@ -130,4 +131,47 @@ export const WithTabs: Story = {
       </DetailViewTabs>
     </DetailView>
   ),
+};
+
+/**
+ * `fit` sets the columns from the details rather than the container alone: as many as the widest detail allows, up to
+ * `columns`. A detail wider than half the list takes a whole row, without `span="full"`.
+ */
+export const Fit: Story = {
+  render: () => (
+    <DetailView className="hx:max-w-3xl">
+      <DetailViewContent>
+        <DetailSection title="Stock item" level={2}>
+          <DetailList fit data-testid="short">
+            <DetailItem label="Reference" value={<span className="hx:type-data">ST-1042</span>} />
+            <DetailItem label="Unit" value="pce" />
+            <DetailItem label="Stock" value={<span className="hx:type-data">48</span>} />
+            <DetailItem label="Minimum" value={<span className="hx:type-data">10</span>} />
+          </DetailList>
+        </DetailSection>
+        <DetailSection title="Supplier" level={2}>
+          <DetailList fit data-testid="long">
+            <DetailItem label="Name" value="Muller SA" />
+            <DetailItem label="Phone" value={<span className="hx:type-data">+41 21 555 12 34</span>} />
+            <DetailItem
+              label="Delivery address"
+              value="Muller SA, Service des achats, Avenue de la Gare 12, Bâtiment B, 3e étage, Case postale 245, 1003 Lausanne, Switzerland"
+            />
+            <DetailItem label="Delivery" value="3" unit="days" />
+          </DetailList>
+        </DetailSection>
+      </DetailViewContent>
+    </DetailView>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const columns = (testId: string) =>
+      getComputedStyle(canvas.getByTestId(testId)).gridTemplateColumns.split(' ').length;
+    // Short details share a row even below the container's first breakpoint, where the list would have one column.
+    await expect(columns('short')).toBeGreaterThan(1);
+    await expect(columns('long')).toBeGreaterThan(1);
+    const address = canvas.getByText('Delivery address').parentElement;
+    await expect(address).toHaveAttribute('data-fit', 'full');
+    await expect(canvas.getByText('Name').parentElement).not.toHaveAttribute('data-fit');
+  },
 };
