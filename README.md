@@ -54,8 +54,9 @@ import { themeScript } from '@hxtc/hex-ui';
 
 ## Icons
 
-Components draw their own icons. For the app, use [lucide-react](https://lucide.dev): inside `.hx-app`, their stroke
-becomes 1.75px automatically.
+Components draw their own icons, on the geometry of [Phosphor](https://phosphoricons.com)'s regular weight. For the
+app, use [@phosphor-icons/react](https://github.com/phosphor-icons/react) at its default weight. Apps still on
+lucide-react keep working: inside `.hx-app`, their stroke becomes 1.75px automatically.
 
 ## Tokens
 

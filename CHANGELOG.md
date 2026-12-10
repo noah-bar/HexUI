@@ -110,3 +110,5 @@
 - Safe areas: the `SidebarProvider` is a `SafeArea`, whose sticky top band in the page color hides what scrolls under
   the status bar. The `SidebarInsetHeader`, the sidebar, sticky page headers (`--hx-header-offset`), side sheets, the
   mobile sidebar and toasts follow the insets. The `SafeArea` content is now a flex column.
+- Internal icons redrawn on Phosphor's regular weight (1.5 stroke on the 24 grid), to match `@phosphor-icons/react`;
+  hexagons still replace circles.
