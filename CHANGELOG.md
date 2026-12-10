@@ -113,3 +113,4 @@
 - Internal icons redrawn on Phosphor's regular weight (1.5 stroke on the 24 grid), to match `@phosphor-icons/react`;
   hexagons still replace circles.
 - Text fields are 16px on touch screens inside `.hx-app`, so iOS no longer zooms into a field when it gets focus.
+- Date and time fields on iOS lose their native look inside `.hx-app`, so they keep the field's size and left-aligned value.
