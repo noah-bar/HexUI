@@ -1,5 +1,5 @@
 import { useRender } from '@base-ui/react/use-render';
-import type { ComponentProps, ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
 import { ExpandIcon } from '../../lib/icons';
 import { Tabs, TabsList, TabsPanel } from '../tabs/Tabs';
@@ -172,19 +172,103 @@ const columnClassNames = {
 };
 
 export type DetailListProps = ComponentProps<'dl'> & {
+  /** The number of columns; with `fit`, the most it may take. */
   columns?: 1 | 2 | 3 | 4;
+  /**
+   * Fits the columns to the details instead of the container's width alone: as many as the widest detail allows on a
+   * single line, up to `columns`. A detail wider than half the list takes a whole row. Details keep their order.
+   */
+  fit?: boolean;
 };
 
-/** Label / value pairs in columns that follow the width of the container. */
-export function DetailList({ columns = 4, className, ...props }: DetailListProps) {
+/** Label / value pairs in columns that follow the width of the container, or of the details with `fit`. */
+export function DetailList({ columns = 4, fit = false, className, style, ...props }: DetailListProps) {
+  const ref = useRef<HTMLDListElement>(null);
+  const fitColumns = useFitColumns(ref, fit, columns);
   return (
     <div className="hx:@container">
       <dl
-        className={cn('hx:m-0 hx:grid hx:grid-cols-1 hx:gap-x-6 hx:gap-y-3', columnClassNames[columns], className)}
+        ref={ref}
+        className={cn(
+          'hx:m-0 hx:grid hx:grid-cols-1 hx:gap-x-6 hx:gap-y-3 hx:[&>[data-fit=full]]:col-span-full',
+          columnClassNames[columns],
+          className,
+        )}
+        style={fitColumns ? { gridTemplateColumns: `repeat(${fitColumns}, minmax(0, 1fr))`, ...style } : style}
         {...props}
       />
     </div>
   );
+}
+
+/**
+ * The number of columns of a `fit` list, measured from its details; `undefined` until measured, so the container's
+ * columns apply meanwhile. Details that need a whole row get `data-fit="full"`.
+ */
+function useFitColumns(ref: RefObject<HTMLElement | null>, enabled: boolean, maxColumns: number) {
+  const [columns, setColumns] = useState<number>();
+
+  useLayoutEffect(() => {
+    const list = ref.current;
+    if (!enabled || !list) {
+      setColumns(undefined);
+      return;
+    }
+
+    const fit = () => {
+      const available = list.clientWidth;
+      if (!available) return;
+
+      const cells = [...list.children].filter((cell): cell is HTMLElement => cell instanceof HTMLElement);
+      cells.forEach((cell) => delete cell.dataset.fit);
+
+      const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+      const measured = cells.map((cell) => ({ cell, span: authoredSpan(cell), width: naturalWidth(cell) }));
+      const columnWidth = Math.max(
+        0,
+        ...measured.filter(({ span, width }) => span === 1 && width <= available / 2).map(({ width }) => width),
+      );
+      const next = Math.max(1, Math.min(maxColumns, Math.floor((available + gap) / (columnWidth + gap))));
+
+      measured.forEach(({ cell, span, width }) => {
+        if (span > next || (span === 1 && width > available / 2)) cell.dataset.fit = 'full';
+      });
+      setColumns(next);
+    };
+
+    fit();
+    const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(fit);
+    resize?.observe(list);
+    // Values loaded later change the details, not the list's width.
+    const mutation = new MutationObserver(fit);
+    mutation.observe(list, { childList: true, subtree: true, characterData: true });
+    let active = true;
+    void document.fonts?.ready.then(() => active && fit());
+    return () => {
+      active = false;
+      resize?.disconnect();
+      mutation.disconnect();
+    };
+  }, [ref, enabled, maxColumns]);
+
+  return enabled ? columns : undefined;
+}
+
+/** The span a detail asks for itself (`span="full"`, `col-span-2`…): 1 when none, 0 for a whole row, which always fits. */
+function authoredSpan(cell: HTMLElement) {
+  const { gridColumnStart, gridColumnEnd } = getComputedStyle(cell);
+  if (gridColumnStart === 'auto' && gridColumnEnd === 'auto') return 1;
+  const span = /span (\d+)/.exec(`${gridColumnStart} ${gridColumnEnd}`);
+  return span ? Number(span[1]) : 0;
+}
+
+/** The width a detail takes without wrapping, whatever the width of its cell; line breaks in a value are kept. */
+function naturalWidth(cell: HTMLElement) {
+  const { width } = cell.style;
+  cell.style.width = 'max-content';
+  const natural = cell.getBoundingClientRect().width;
+  cell.style.width = width;
+  return Math.ceil(natural);
 }
 
 export type DetailItemProps = Omit<ComponentProps<'div'>, 'children'> & {

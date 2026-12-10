@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- `DetailList` `fit`: the columns follow the width of the details, up to `columns`, and a detail wider than half the
+  list takes a whole row. Off by default.
+
 ## [1.0.0] - 2026-12-10
 
 hex-ui replaces HexUI_v1, archived under the `archive/v1` tag; versions 0.x belong to that library.
