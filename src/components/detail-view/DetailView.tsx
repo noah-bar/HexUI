@@ -1,6 +1,17 @@
 import { useRender } from '@base-ui/react/use-render';
-import type { ComponentProps, ReactNode } from 'react';
+import {
+  Children,
+  createContext,
+  use,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { cn, mergeClassName } from '../../lib/cn';
+import { packRows } from '../../lib/packRows';
 import { ExpandIcon } from '../../lib/icons';
 import { Tabs, TabsList, TabsPanel } from '../tabs/Tabs';
 
@@ -172,19 +183,177 @@ const columnClassNames = {
 };
 
 export type DetailListProps = ComponentProps<'dl'> & {
+  /** The number of columns; with `fit`, the most it may take. */
   columns?: 1 | 2 | 3 | 4;
+  /**
+   * Fits the columns to the details instead of the container's width alone: as many as the widest detail allows on a
+   * single line, up to `columns`. A detail wider than half the list takes a whole row. Details keep their order.
+   */
+  fit?: boolean;
+  /**
+   * Packs the details: a long one spans as many columns as it needs, a later detail that fits moves up into a row the
+   * long one would leave half empty, and the number of columns, up to `columns`, is the one that takes the fewest rows. The details are reordered in the page,
+   * not only on screen, so screen readers and the keyboard follow the order shown. Each child must render one element.
+   * Use it where the order matters little, such as custom attributes: related details may end up apart.
+   */
+  pack?: boolean;
+  /** Puts each label and its value on one line, the value after the label, for every item of the list. */
+  inline?: boolean;
 };
 
-/** Label / value pairs in columns that follow the width of the container. */
-export function DetailList({ columns = 4, className, ...props }: DetailListProps) {
+const DetailInlineContext = createContext(false);
+
+/** Label / value pairs in columns that follow the width of the container, or of the details with `fit`. */
+export function DetailList({
+  columns = 4,
+  fit = false,
+  pack = false,
+  inline = false,
+  className,
+  style,
+  children,
+  ...props
+}: DetailListProps) {
+  const ref = useRef<HTMLDListElement>(null);
+  const items = Children.toArray(children);
+  const { columns: fitColumns, order } = useFitColumns(ref, fit || pack, columns, pack, items.length);
   return (
-    <div className="hx:@container">
-      <dl
-        className={cn('hx:m-0 hx:grid hx:grid-cols-1 hx:gap-x-6 hx:gap-y-3', columnClassNames[columns], className)}
-        {...props}
-      />
-    </div>
+    <DetailInlineContext value={inline}>
+      <div className="hx:@container">
+        <dl
+          ref={ref}
+          className={cn(
+            'hx:m-0 hx:grid hx:grid-cols-1 hx:gap-x-6 hx:[&>[data-fit=full]]:col-span-full',
+            'hx:[&>[data-fit="2"]]:col-span-2 hx:[&>[data-fit="3"]]:col-span-3',
+            inline ? 'hx:gap-y-2' : 'hx:gap-y-3',
+            columnClassNames[columns],
+            className,
+          )}
+          style={fitColumns ? { gridTemplateColumns: `repeat(${fitColumns}, minmax(0, 1fr))`, ...style } : style}
+          {...props}
+        >
+          {order ? order.map((index) => items[index]) : items}
+        </dl>
+      </div>
+    </DetailInlineContext>
   );
+}
+
+/**
+ * Measures the details of a `fit` or `pack` list. Returns the number of columns, `undefined` until measured so the
+ * container's columns apply meanwhile, and with `pack` the order to render the children in. Details that need more
+ * than one column get `data-fit`: `full` for a whole row, or the number of columns.
+ */
+function useFitColumns(
+  ref: RefObject<HTMLElement | null>,
+  enabled: boolean,
+  maxColumns: number,
+  pack: boolean,
+  count: number,
+) {
+  const [columns, setColumns] = useState<number>();
+  const [packOrder, setPackOrder] = useState<number[]>();
+  const order = pack && packOrder?.length === count ? packOrder : undefined;
+  // The order the cells are in the page, to read a measured cell back to its child.
+  const renderedOrder = useRef(order);
+  useLayoutEffect(() => {
+    renderedOrder.current = order;
+  });
+
+  useLayoutEffect(() => {
+    const list = ref.current;
+    if (!enabled || !list) {
+      setColumns(undefined);
+      setPackOrder(undefined);
+      return;
+    }
+
+    const fit = () => {
+      const available = list.clientWidth;
+      if (!available) return;
+
+      const cells = [...list.children].filter((cell): cell is HTMLElement => cell instanceof HTMLElement);
+      cells.forEach((cell) => delete cell.dataset.fit);
+
+      const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+      const measured = cells.map((cell) => ({ cell, span: authoredSpan(cell), width: naturalWidth(cell) }));
+      if (!pack) {
+        const columnWidth = Math.max(
+          0,
+          ...measured.filter(({ span, width }) => span === 1 && width <= available / 2).map(({ width }) => width),
+        );
+        const next = Math.max(1, Math.min(maxColumns, Math.floor((available + gap) / (columnWidth + gap))));
+
+        measured.forEach(({ cell, span, width }) => {
+          if (span > next || (span === 1 && width > available / 2)) cell.dataset.fit = 'full';
+        });
+        setColumns(next);
+        return;
+      }
+
+      const current = renderedOrder.current;
+      if (current ? current.length !== cells.length : cells.length !== count) return;
+      // A measured cell's child: the cells are in the order last rendered.
+      const byChild: typeof measured = [];
+      measured.forEach((item, position) => (byChild[current ? current[position] : position] = item));
+
+      // Every number of columns up to the most: the one that takes the fewest rows wins, the fewer columns on a tie.
+      let best: { columns: number; spans: number[]; order: number[]; rows: number } | undefined;
+      for (let candidate = 1; candidate <= maxColumns; candidate++) {
+        const track = (available - gap * (candidate - 1)) / candidate;
+        // The columns a detail needs: its own span, or as many as its width takes; 0 is a whole row.
+        const spans = byChild.map(({ span, width }) =>
+          Math.min(candidate, span === 1 ? Math.ceil((width + gap) / (track + gap)) : span || candidate),
+        );
+        const packed = packRows(spans, candidate);
+        if (!best || packed.rows < best.rows) best = { columns: candidate, spans, ...packed };
+      }
+      if (!best) return;
+
+      const { columns: chosen, spans, order: packed } = best;
+      byChild.forEach(({ cell }, index) => {
+        if (spans[index] >= chosen && chosen > 1) cell.dataset.fit = 'full';
+        else if (spans[index] > 1) cell.dataset.fit = String(spans[index]);
+      });
+      setColumns(chosen);
+      setPackOrder((previous) =>
+        previous?.length === packed.length && previous.every((index, i) => index === packed[i]) ? previous : packed,
+      );
+    };
+
+    fit();
+    const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(fit);
+    resize?.observe(list);
+    // Values loaded later change the details, not the list's width; packing moves them, which measures them again.
+    const mutation = new MutationObserver(fit);
+    mutation.observe(list, { childList: true, subtree: true, characterData: true });
+    let active = true;
+    void document.fonts?.ready.then(() => active && fit());
+    return () => {
+      active = false;
+      resize?.disconnect();
+      mutation.disconnect();
+    };
+  }, [ref, enabled, maxColumns, pack, count]);
+
+  return { columns: enabled ? columns : undefined, order };
+}
+
+/** The span a detail asks for itself (`span="full"`, `col-span-2`…): 1 when none, 0 for a whole row, which always fits. */
+function authoredSpan(cell: HTMLElement) {
+  const { gridColumnStart, gridColumnEnd } = getComputedStyle(cell);
+  if (gridColumnStart === 'auto' && gridColumnEnd === 'auto') return 1;
+  const span = /span (\d+)/.exec(`${gridColumnStart} ${gridColumnEnd}`);
+  return span ? Number(span[1]) : 0;
+}
+
+/** The width a detail takes without wrapping, whatever the width of its cell; line breaks in a value are kept. */
+function naturalWidth(cell: HTMLElement) {
+  const { width } = cell.style;
+  cell.style.width = 'max-content';
+  const natural = cell.getBoundingClientRect().width;
+  cell.style.width = width;
+  return Math.ceil(natural);
 }
 
 export type DetailItemProps = Omit<ComponentProps<'div'>, 'children'> & {
@@ -192,24 +361,58 @@ export type DetailItemProps = Omit<ComponentProps<'div'>, 'children'> & {
   value?: ReactNode;
   unit?: ReactNode;
   span?: 'full';
+  /** The value after the label on the same line; follows the `DetailList`'s `inline` when not set. */
+  inline?: boolean;
 };
 
-/** The label in the `Label` style (13 / 500); an empty value shows a dash. Data values take `hx:type-data`. */
-export function DetailItem({ label, value, unit, span, className, ...props }: DetailItemProps) {
+/**
+ * A small muted label (12 / 400) above the value (14 / 500): size, weight and color all set the value first, in light
+ * and dark. With `inline`, the value follows the label: a text wraps under the label, other content (a link, a
+ * badge) keeps its own column. An empty value shows a dash. Data values take `hx:type-data`.
+ */
+export function DetailItem({ label, value, unit, span, inline, className, ...props }: DetailItemProps) {
+  const listInline = use(DetailInlineContext);
   const empty = value === null || value === undefined || value === '';
+  const layout = !(inline ?? listInline)
+    ? 'stacked'
+    : empty || typeof value === 'string' || typeof value === 'number'
+      ? 'flow'
+      : 'row';
   return (
     <div
-      className={cn('hx:flex hx:min-w-0 hx:flex-col hx:gap-0.5', span === 'full' && 'hx:col-span-full', className)}
+      className={cn(
+        'hx:min-w-0',
+        layout === 'stacked' && 'hx:flex hx:flex-col hx:gap-0.5',
+        layout === 'flow' && 'hx:break-words',
+        layout === 'row' && 'hx:flex hx:items-baseline hx:gap-2',
+        span === 'full' && 'hx:col-span-full',
+        className,
+      )}
+      data-inline={layout === 'stacked' ? undefined : layout}
       {...props}
     >
-      <dt className="hx:text-13 hx:font-medium hx:text-fg-secondary">{label}</dt>
-      <dd className="hx:m-0 hx:text-14 hx:break-words hx:whitespace-pre-line hx:text-fg">
+      <dt
+        className={cn(
+          'hx:text-12 hx:text-fg-muted',
+          layout === 'flow' && 'hx:inline hx:me-2',
+          layout === 'row' && 'hx:shrink-0',
+        )}
+      >
+        {label}
+      </dt>
+      <dd
+        className={cn(
+          'hx:m-0 hx:text-14 hx:font-medium hx:break-words hx:whitespace-pre-line hx:text-fg',
+          layout === 'flow' && 'hx:inline',
+          layout === 'row' && 'hx:min-w-0',
+        )}
+      >
         {empty ? (
           <span className="hx:text-fg-muted">—</span>
         ) : (
           <>
             {value}
-            {unit && <span className="hx:text-fg-muted"> {unit}</span>}
+            {unit && <> {unit}</>}
           </>
         )}
       </dd>
