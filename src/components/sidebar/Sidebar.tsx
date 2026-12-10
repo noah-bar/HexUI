@@ -5,6 +5,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useId,
   useMemo,
   useState,
@@ -81,6 +82,8 @@ export function SidebarProvider({
     },
     [ref],
   );
+  const [viewportProbe, setViewportProbe] = useState<HTMLDivElement | null>(null);
+  useViewportHeight(portalContainer, viewportProbe);
   const [openMobile, setOpenMobile] = useState(false);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(() => readStoredOpen(storageKey, defaultOpen));
   const open = openProp ?? uncontrolledOpen;
@@ -124,11 +127,12 @@ export function SidebarProvider({
         <TooltipProvider delay={0}>
           <SafeArea
             ref={providerRef}
-            className={cn('hx:min-h-svh hx:w-full hx:overflow-x-clip hx:text-fg', className)}
+            className={cn('hx:min-h-(--hx-viewport-height) hx:w-full hx:overflow-x-clip hx:text-fg', className)}
             // Sticky, it hides the page scrolling under the translucent status bar of an installed app.
             topClassName="hx:sticky hx:top-0 hx:z-30 hx:bg-[var(--hx-page-bg,var(--hx-bg))]"
             style={
               {
+                '--hx-viewport-height': '100svh',
                 '--hx-sidebar-width': '14rem',
                 '--hx-sidebar-width-icon': '3rem',
                 '--hx-sidebar-width-mobile': 'min(calc(100vw - 3rem), 24rem)',
@@ -137,12 +141,32 @@ export function SidebarProvider({
             }
             {...props}
           >
+            <div
+              ref={setViewportProbe}
+              aria-hidden="true"
+              className="hx:pointer-events-none hx:invisible hx:fixed hx:inset-0"
+            />
             <div className="hx:flex hx:flex-1">{children}</div>
           </SafeArea>
         </TooltipProvider>
       </SidebarPortalContext>
     </SidebarContext>
   );
+}
+
+/**
+ * Sets `--hx-viewport-height` on the provider to the height of a `fixed inset-0` element: the real window. Viewport
+ * units are wrong in an iOS app installed on the home screen, where `100svh` leaves out the status bar.
+ */
+function useViewportHeight(provider: HTMLDivElement | null, probe: HTMLDivElement | null) {
+  useEffect(() => {
+    if (!provider || !probe || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(([entry]) => {
+      provider.style.setProperty('--hx-viewport-height', `${entry.contentRect.height}px`);
+    });
+    observer.observe(probe);
+    return () => observer.disconnect();
+  }, [provider, probe]);
 }
 
 export type SidebarProps = ComponentProps<'div'> & {
@@ -220,7 +244,7 @@ export function Sidebar({
       className={cn(
         // Sticky, not fixed: stays in the page flow, so it also works inside a container.
         'hx:group/sidebar hx:sticky hx:top-[env(safe-area-inset-top)] hx:hidden hx:shrink-0 hx:self-start hx:md:block',
-        'hx:h-[calc(100svh-env(safe-area-inset-top)-env(safe-area-inset-bottom))]',
+        'hx:h-[calc(var(--hx-viewport-height)-env(safe-area-inset-top)-env(safe-area-inset-bottom))]',
         'hx:transition-[width] hx:duration-200 hx:ease-linear hx:motion-reduce:transition-none',
         // The card and 8px on each side; hidden, nothing, so the page keeps its own 8px from the edge.
         hidden
@@ -310,7 +334,7 @@ export function SidebarInset({ className, ...props }: ComponentProps<'main'>) {
     <main
       className={cn(
         'hx:relative hx:flex hx:min-h-(--hx-inset-height) hx:min-w-0 hx:flex-1 hx:flex-col',
-        'hx:[--hx-inset-height:calc(100svh-var(--hx-header-offset,0px)-env(safe-area-inset-bottom))]',
+        'hx:[--hx-inset-height:calc(var(--hx-viewport-height)-var(--hx-header-offset,0px)-env(safe-area-inset-bottom))]',
         className,
       )}
       {...props}

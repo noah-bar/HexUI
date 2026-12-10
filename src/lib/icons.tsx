@@ -1,9 +1,9 @@
 import type { ComponentProps } from 'react';
 import { cn } from './cn';
 
-// Internal icons for the components, drawn inline so apps need no icon library. Same grid as Lucide (24 units) with
-// hex-ui's stroke (1.75, round caps and joins), so they sit well next to lucide-react icons set to strokeWidth 1.75.
-// No circles: where an icon would use one, it uses the hexagon.
+// Internal icons for the components, drawn inline so apps need no icon library. Phosphor's regular weight scaled to a
+// 24-unit grid (its 256 grid × 0.09375, stroke 16 → 1.5, round caps and joins), so they sit well next to
+// @phosphor-icons/react icons. No circles: where an icon would use one, it uses the hexagon.
 
 export type IconProps = ComponentProps<'svg'>;
 
@@ -13,7 +13,7 @@ function Icon({ className, ...props }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.75"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -27,8 +27,8 @@ function Icon({ className, ...props }: IconProps) {
 export function LockIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect x="4" y="11" width="16" height="10" rx="2" />
-      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      <rect x="3.75" y="8.25" width="16.5" height="12" rx="0.75" />
+      <path d="M8.25 8.25v-3a3.75 3.75 0 0 1 7.5 0v3M12 14.25h.01" />
     </Icon>
   );
 }
@@ -36,7 +36,7 @@ export function LockIcon(props: IconProps) {
 export function MinusIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M5 12h14" />
+      <path d="M3.75 12h16.5" />
     </Icon>
   );
 }
@@ -44,7 +44,7 @@ export function MinusIcon(props: IconProps) {
 export function PlusIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M12 5v14M5 12h14" />
+      <path d="M12 3.75v16.5M3.75 12h16.5" />
     </Icon>
   );
 }
@@ -53,8 +53,8 @@ export function PlusIcon(props: IconProps) {
 export function SortIcon({ direction, ...props }: IconProps & { direction: 'ascending' | 'descending' | 'none' }) {
   return (
     <Icon {...props}>
-      <path d="m7 9 5-5 5 5" className={direction === 'descending' ? 'hx:opacity-30' : undefined} />
-      <path d="m7 15 5 5 5-5" className={direction === 'ascending' ? 'hx:opacity-30' : undefined} />
+      <path d="M7.5 7.5 12 3l4.5 4.5" className={direction === 'descending' ? 'hx:opacity-30' : undefined} />
+      <path d="M7.5 16.5 12 21l4.5-4.5" className={direction === 'ascending' ? 'hx:opacity-30' : undefined} />
     </Icon>
   );
 }
@@ -62,7 +62,7 @@ export function SortIcon({ direction, ...props }: IconProps & { direction: 'asce
 export function ChevronLeftIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="m15 18-6-6 6-6" />
+      <path d="M15 19.5 7.5 12 15 4.5" />
     </Icon>
   );
 }
@@ -70,7 +70,7 @@ export function ChevronLeftIcon(props: IconProps) {
 export function ChevronRightIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="m9 18 6-6-6-6" />
+      <path d="M9 4.5 16.5 12 9 19.5" />
     </Icon>
   );
 }
@@ -78,7 +78,7 @@ export function ChevronRightIcon(props: IconProps) {
 export function XIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M18 6 6 18M6 6l12 12" />
+      <path d="M18.75 5.25 5.25 18.75M18.75 18.75 5.25 5.25" />
     </Icon>
   );
 }
@@ -86,7 +86,7 @@ export function XIcon(props: IconProps) {
 export function CheckIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M20 6 9 17l-5-5" />
+      <path d="M3.75 13.5 9 18.75 21 6.75" />
     </Icon>
   );
 }
@@ -94,7 +94,7 @@ export function CheckIcon(props: IconProps) {
 export function ChevronDownIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="m6 9 6 6 6-6" />
+      <path d="M19.5 9 12 16.5 4.5 9" />
     </Icon>
   );
 }
@@ -102,8 +102,8 @@ export function ChevronDownIcon(props: IconProps) {
 export function CalendarIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect x="3" y="4" width="18" height="18" rx="2" />
-      <path d="M16 2v4M8 2v4M3 10h18" />
+      <rect x="3.75" y="3.75" width="16.5" height="16.5" rx="0.75" />
+      <path d="M16.5 2.25v3M7.5 2.25v3M3.75 8.25h16.5" />
     </Icon>
   );
 }
@@ -112,8 +112,8 @@ export function CalendarIcon(props: IconProps) {
 export function SearchIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M18 11l-3.5 6.06h-7L4 11l3.5-6.06h7Z" />
-      <path d="m16 16 5 5" />
+      <path d="M18 10.5 14.25 17h-7.5L3 10.5 6.75 4h7.5Z" />
+      <path d="M15.25 15.25 21 21" />
     </Icon>
   );
 }
@@ -121,7 +121,7 @@ export function SearchIcon(props: IconProps) {
 export function UploadIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M12 15V3M7 8l5-5 5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <path d="M12 13.5V3.75M8.25 7.5 12 3.75l3.75 3.75M20.25 13.5v6a.75.75 0 0 1-.75.75h-15a.75.75 0 0 1-.75-.75v-6" />
     </Icon>
   );
 }
@@ -129,20 +129,20 @@ export function UploadIcon(props: IconProps) {
 export function FileIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-      <path d="M14 2v5h6" />
+      <path d="M18.75 21H5.25a.75.75 0 0 1-.75-.75V3.75A.75.75 0 0 1 5.25 3h9l5.25 5.25v12a.75.75 0 0 1-.75.75Z" />
+      <path d="M14.25 3v5.25h5.25" />
     </Icon>
   );
 }
 
-// Status icons: a hexagon (flat top, like the logo) where Lucide draws a circle.
+// Status icons: a hexagon (flat top, like the logo) where Phosphor draws a circle.
 const STATUS_HEXAGON = 'M21 12l-4.5 7.79h-9L3 12l4.5-7.79h9Z';
 
 export function SuccessIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d={STATUS_HEXAGON} />
-      <path d="m8.5 12 2.5 2.5 4.5-5" />
+      <path d="m8.25 12.75 2.25 2.25 5.25-5.25" />
     </Icon>
   );
 }
@@ -151,7 +151,7 @@ export function ErrorIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d={STATUS_HEXAGON} />
-      <path d="m14.5 9.5-5 5M9.5 9.5l5 5" />
+      <path d="m15 9-6 6M9 9l6 6" />
     </Icon>
   );
 }
@@ -159,8 +159,8 @@ export function ErrorIcon(props: IconProps) {
 export function WarningIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M10.27 3.98a2 2 0 0 1 3.46 0l8 13.85A2 2 0 0 1 20 20.83H4a2 2 0 0 1-1.73-3l8-13.85Z" />
-      <path d="M12 9v4M12 17h.01" />
+      <path d="M13.35 3.77 21.55 18c.58 1 .17 2.25-1.35 2.25H3.8c-1.52 0-1.93-1.25-1.35-2.25l8.2-14.23c.59-1.03 2.11-1.03 2.7 0Z" />
+      <path d="M12 9.75v3.75M12 16.88h.01" />
     </Icon>
   );
 }
@@ -169,7 +169,7 @@ export function InfoIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d={STATUS_HEXAGON} />
-      <path d="M12 16v-4M12 8h.01" />
+      <path d="M11.25 11.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 0 .75.75M11.63 7.88h.01" />
     </Icon>
   );
 }
@@ -177,7 +177,7 @@ export function InfoIcon(props: IconProps) {
 export function ExpandIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+      <path d="M15 4.5h4.5V9M14.25 9.75l5.25-5.25M9 19.5H4.5V15M9.75 14.25 4.5 19.5" />
     </Icon>
   );
 }

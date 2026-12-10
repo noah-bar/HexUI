@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+All notable changes to this project are documented in this file. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-10
+
+hex-ui replaces HexUI_v1, archived under the `archive/v1` tag; versions 0.x belong to that library.
+
+### Added
 
 - Design tokens: warm neutrals, Flame, statuses, Geist / Geist Mono type scale, radii, elevation, light and dark themes.
 - Swiss formatters: `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`,
@@ -110,3 +119,10 @@
 - Safe areas: the `SidebarProvider` is a `SafeArea`, whose sticky top band in the page color hides what scrolls under
   the status bar. The `SidebarInsetHeader`, the sidebar, sticky page headers (`--hx-header-offset`), side sheets, the
   mobile sidebar and toasts follow the insets. The `SafeArea` content is now a flex column.
+- Internal icons redrawn on Phosphor's regular weight (1.5 stroke on the 24 grid), to match `@phosphor-icons/react`;
+  hexagons still replace circles.
+- Text fields are 16px on touch screens inside `.hx-app`, so iOS no longer zooms into a field when it gets focus.
+- Date and time fields on iOS lose their native look inside `.hx-app`, so they keep the field's size and left-aligned value.
+
+[Unreleased]: https://github.com/noah-bar/HexUI/compare/v1.0.0...develop
+[1.0.0]: https://github.com/noah-bar/HexUI/releases/tag/v1.0.0
