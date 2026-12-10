@@ -668,16 +668,16 @@
   .hx-toast-viewport {
     position: fixed;
     z-index: 60;
-    right: 1rem;
-    bottom: 1rem;
-    left: 1rem;
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    left: calc(1rem + env(safe-area-inset-left, 0px));
     margin-inline: auto;
   }
 
   @media (width >= 40rem) {
     .hx-toast-viewport {
-      right: 2rem;
-      bottom: 2rem;
+      right: calc(2rem + env(safe-area-inset-right, 0px));
+      bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
       left: auto;
       width: 22.5rem;
     }
@@ -772,9 +772,14 @@
   }
 }
 
+/* In a SafeArea, sticky headers start below the status bar (0 unless the page sets viewport-fit=cover). */
+:root:has([data-hx-safe-area]) {
+  --hx-header-offset: env(safe-area-inset-top, 0px);
+}
+
 /* Below 768px, the SidebarInsetHeader (48px) sits above the page: sticky page headers start below it. */
 @media (width < 48rem) {
   :root:has([data-hx-mobile-header]) {
-    --hx-header-offset: 3rem;
+    --hx-header-offset: calc(3rem + env(safe-area-inset-top, 0px));
   }
 }

@@ -107,3 +107,6 @@
   search. `PageHeaderActions` lines a first ghost input up with the breadcrumb, like a ghost button.
 - `Button` variants (breaking): `primary-outline` and the outlined `danger` are removed, `danger-solid` is renamed
   `danger`, and `ghost-danger` (red text, no fill) joins `ghost-primary` for destructive commands.
+- Safe areas: the `SidebarProvider` is a `SafeArea`, whose sticky top band in the page color hides what scrolls under
+  the status bar. The `SidebarInsetHeader`, the sidebar, sticky page headers (`--hx-header-offset`), side sheets, the
+  mobile sidebar and toasts follow the insets. The `SafeArea` content is now a flex column.

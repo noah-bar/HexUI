@@ -31,19 +31,21 @@ export const sheetContentVariants = cva(
     variants: {
       side: {
         top: [
-          'hx:inset-x-0 hx:top-0 hx:h-full hx:w-full hx:border-b',
+          'hx:inset-x-0 hx:top-0 hx:h-full hx:w-full hx:border-b hx:pt-[env(safe-area-inset-top)]',
           'hx:data-starting-style:-translate-y-full hx:data-ending-style:-translate-y-full',
         ],
         right: [
           'hx:inset-y-0 hx:right-0 hx:h-full hx:w-full hx:border-l',
+          'hx:pt-[env(safe-area-inset-top)] hx:pr-[env(safe-area-inset-right)] hx:pb-[env(safe-area-inset-bottom)]',
           'hx:data-starting-style:translate-x-full hx:data-ending-style:translate-x-full',
         ],
         bottom: [
-          'hx:inset-x-0 hx:bottom-0 hx:h-full hx:w-full hx:border-t',
+          'hx:inset-x-0 hx:bottom-0 hx:h-full hx:w-full hx:border-t hx:pb-[env(safe-area-inset-bottom)]',
           'hx:data-starting-style:translate-y-full hx:data-ending-style:translate-y-full',
         ],
         left: [
           'hx:inset-y-0 hx:left-0 hx:h-full hx:w-full hx:border-r',
+          'hx:pt-[env(safe-area-inset-top)] hx:pb-[env(safe-area-inset-bottom)] hx:pl-[env(safe-area-inset-left)]',
           'hx:data-starting-style:-translate-x-full hx:data-ending-style:-translate-x-full',
         ],
       },

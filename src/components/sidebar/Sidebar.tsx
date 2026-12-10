@@ -17,6 +17,7 @@ import { MOBILE_QUERY } from '../../lib/sheetPopup';
 import { cn, mergeClassName } from '../../lib/cn';
 import { ChevronRightIcon } from '../../lib/icons';
 import { Button } from '../button/Button';
+import { SafeArea } from '../safe-area/SafeArea';
 import { Sheet, SheetContent, SheetTitle } from '../sheet/Sheet';
 import { Skeleton } from '../skeleton/Skeleton';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../tooltip/Tooltip';
@@ -121,9 +122,11 @@ export function SidebarProvider({
     <SidebarContext value={value}>
       <SidebarPortalContext value={portalContainer}>
         <TooltipProvider delay={0}>
-          <div
+          <SafeArea
             ref={providerRef}
-            className={cn('hx:flex hx:min-h-svh hx:w-full hx:overflow-x-clip hx:text-fg', className)}
+            className={cn('hx:min-h-svh hx:w-full hx:overflow-x-clip hx:text-fg', className)}
+            // Sticky, it hides the page scrolling under the translucent status bar of an installed app.
+            topClassName="hx:sticky hx:top-0 hx:z-30 hx:bg-[var(--hx-page-bg,var(--hx-bg))]"
             style={
               {
                 '--hx-sidebar-width': '14rem',
@@ -134,8 +137,8 @@ export function SidebarProvider({
             }
             {...props}
           >
-            {children}
-          </div>
+            <div className="hx:flex hx:flex-1">{children}</div>
+          </SafeArea>
         </TooltipProvider>
       </SidebarPortalContext>
     </SidebarContext>
@@ -216,7 +219,8 @@ export function Sidebar({
       data-side={side}
       className={cn(
         // Sticky, not fixed: stays in the page flow, so it also works inside a container.
-        'hx:group/sidebar hx:sticky hx:top-0 hx:hidden hx:h-svh hx:shrink-0 hx:self-start hx:md:block',
+        'hx:group/sidebar hx:sticky hx:top-[env(safe-area-inset-top)] hx:hidden hx:shrink-0 hx:self-start hx:md:block',
+        'hx:h-[calc(100svh-env(safe-area-inset-top)-env(safe-area-inset-bottom))]',
         'hx:transition-[width] hx:duration-200 hx:ease-linear hx:motion-reduce:transition-none',
         // The card and 8px on each side; hidden, nothing, so the page keeps its own 8px from the edge.
         hidden
@@ -306,7 +310,7 @@ export function SidebarInset({ className, ...props }: ComponentProps<'main'>) {
     <main
       className={cn(
         'hx:relative hx:flex hx:min-h-(--hx-inset-height) hx:min-w-0 hx:flex-1 hx:flex-col',
-        'hx:[--hx-inset-height:calc(100svh-var(--hx-header-offset,0px))]',
+        'hx:[--hx-inset-height:calc(100svh-var(--hx-header-offset,0px)-env(safe-area-inset-bottom))]',
         className,
       )}
       {...props}
@@ -320,7 +324,11 @@ export function SidebarInset({ className, ...props }: ComponentProps<'main'>) {
  */
 export function SidebarInsetHeader({ className, children, ...props }: ComponentProps<'header'>) {
   return (
-    <header data-hx-mobile-header="" className="hx:sticky hx:top-0 hx:z-20 hx:shrink-0 hx:md:hidden" {...props}>
+    <header
+      data-hx-mobile-header=""
+      className="hx:sticky hx:top-[env(safe-area-inset-top)] hx:z-20 hx:shrink-0 hx:md:hidden"
+      {...props}
+    >
       <div
         className={cn(
           'hx:flex hx:h-12 hx:items-center hx:gap-2 hx:px-2 hx:bg-[var(--hx-page-bg,var(--hx-bg))]',
