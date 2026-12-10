@@ -5,6 +5,23 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
+### Added
+
+- `DetailList` `fit`: the columns follow the width of the details, up to `columns`, and a detail wider than half the
+  list takes a whole row. Off by default.
+- `DetailList` and `DetailItem` `inline`: the value follows its label on one line; a text wraps under the label, other
+  content keeps its own column. Off by default.
+- `DetailList` `pack`: gives a long detail the columns it needs, moves a later short one up into the row it would
+  leave half empty, and takes the number of columns, up to `columns`, with the fewest rows. The details are reordered
+  in the page, so screen readers follow the order shown. Off by default.
+
+### Changed
+
+- `DetailItem`: the value stands out from its label: 14 / 500 under a 12 / 400 muted label, instead of 14 / 400
+  under a 13 / 500 label. The unit takes the value's color.
+
 ## [1.0.0] - 2026-12-10
 
 hex-ui replaces HexUI_v1, archived under the `archive/v1` tag; versions 0.x belong to that library.
@@ -124,5 +141,6 @@ hex-ui replaces HexUI_v1, archived under the `archive/v1` tag; versions 0.x belo
 - Text fields are 16px on touch screens inside `.hx-app`, so iOS no longer zooms into a field when it gets focus.
 - Date and time fields on iOS lose their native look inside `.hx-app`, so they keep the field's size and left-aligned value.
 
-[Unreleased]: https://github.com/noah-bar/HexUI/compare/v1.0.0...develop
+[Unreleased]: https://github.com/noah-bar/HexUI/compare/v1.1.0...develop
+[1.1.0]: https://github.com/noah-bar/HexUI/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/noah-bar/HexUI/releases/tag/v1.0.0
