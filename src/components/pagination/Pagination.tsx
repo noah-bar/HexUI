@@ -47,7 +47,10 @@ export function getVisiblePages(current: number, totalPages: number, maxVisible 
 // A disabled arrow stays transparent: a grey square at the end of the row would read as a button to press.
 const arrowClassName = 'hx:data-disabled:not-aria-busy:bg-transparent';
 
-/** 32px buttons: the current page in Flame, the others ghost; numbers in IBM Plex Mono. Renders nothing without pages. */
+/**
+ * 32px buttons: the current page in Flame, the others ghost; numbers in IBM Plex Mono. On mobile the numbers give way to
+ * `page / totalPages` between the arrows, so the row fits a phone. Renders nothing without pages.
+ */
 export function Pagination({
   page,
   totalPages,
@@ -78,7 +81,7 @@ export function Pagination({
           <span
             key={`ellipsis-${i}`}
             aria-hidden="true"
-            className="hx:w-6 hx:text-center hx:type-data hx:text-13 hx:text-fg-muted"
+            className="hx:w-6 hx:text-center hx:type-data hx:text-13 hx:text-fg-muted hx:max-sm:hidden"
           >
             …
           </span>
@@ -87,7 +90,7 @@ export function Pagination({
             key={p}
             variant={p === page ? 'primary' : 'ghost'}
             size="sm"
-            className="hx:min-w-8 hx:px-2 hx:type-data hx:font-normal hx:aria-[current=page]:font-semibold"
+            className="hx:min-w-8 hx:px-2 hx:type-data hx:font-normal hx:aria-[current=page]:font-semibold hx:max-sm:hidden"
             aria-label={pageLabel(p)}
             aria-current={p === page ? 'page' : undefined}
             onClick={() => onPageChange(p)}
@@ -96,6 +99,9 @@ export function Pagination({
           </Button>
         ),
       )}
+      <span className="hx:px-2 hx:type-data hx:text-13 hx:whitespace-nowrap hx:text-fg-secondary hx:sm:hidden">
+        <span className="hx:font-semibold hx:text-fg">{page}</span> / {totalPages}
+      </span>
       <Button
         variant="ghost"
         size="sm"
