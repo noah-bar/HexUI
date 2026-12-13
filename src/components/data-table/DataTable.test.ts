@@ -1,15 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { nextOrdering } from './DataTable';
+import { nextSorting } from './DataTable';
 
-describe('nextOrdering', () => {
-  it('cycles ascending → descending → none on the same field', () => {
-    expect(nextOrdering('', 'date')).toBe('date');
-    expect(nextOrdering('date', 'date')).toBe('-date');
-    expect(nextOrdering('-date', 'date')).toBe('');
+describe('nextSorting', () => {
+  it('cycles ascending → descending → unsorted on the same field', () => {
+    expect(nextSorting({ sort: null, direction: null }, 'date')).toEqual({ sort: 'date', direction: 'asc' });
+    expect(nextSorting({ sort: 'date', direction: 'asc' }, 'date')).toEqual({ sort: 'date', direction: 'desc' });
+    expect(nextSorting({ sort: 'date', direction: 'desc' }, 'date')).toEqual({ sort: null, direction: null });
+  });
+
+  it('treats a missing direction as ascending', () => {
+    expect(nextSorting({ sort: 'date', direction: null }, 'date')).toEqual({ sort: 'date', direction: 'desc' });
   });
 
   it('starts ascending when switching to another field', () => {
-    expect(nextOrdering('-date', 'client')).toBe('client');
-    expect(nextOrdering('total', 'client')).toBe('client');
+    expect(nextSorting({ sort: 'date', direction: 'desc' }, 'client')).toEqual({ sort: 'client', direction: 'asc' });
+    expect(nextSorting({ sort: 'total', direction: 'asc' }, 'client')).toEqual({ sort: 'client', direction: 'asc' });
   });
 });

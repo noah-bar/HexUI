@@ -26,16 +26,26 @@ export {
 
 export type DataTablePage = { total: number; skip: number; limit: number };
 
+export type DataTableDirection = 'asc' | 'desc';
+
+/** The column a table is sorted by and its direction, both `null` when it isn't sorted. */
+export type DataTableSorting<Field extends string = string> = {
+  sort: Field | null;
+  direction: DataTableDirection | null;
+};
+
+const unsorted: DataTableSorting = { sort: null, direction: null };
+
 type RowValue = string | number;
 
 type DataTableContextValue = {
-  ordering: string;
-  onOrderingChange?: (ordering: string) => void;
+  sorting: DataTableSorting;
+  onSortingChange?: (sorting: DataTableSorting) => void;
   /** Set with `showCurrent`: the row opened last, and how to change it. */
   current?: { value: RowValue | undefined; open: (value: RowValue) => void };
 };
 
-const DataTableContext = createContext<DataTableContextValue>({ ordering: '' });
+const DataTableContext = createContext<DataTableContextValue>({ sorting: unsorted });
 
 // The row opened last, per table. In memory: it outlives the table while the row's details are shown (the table is
 // unmounted, then mounted again on the way back), and is forgotten on reload.
@@ -55,11 +65,12 @@ function useCurrentRow(showCurrent: boolean | string | undefined) {
   };
 }
 
-export type DataTableProps = {
+export type DataTableProps<Field extends string = string> = {
   children: ReactNode;
-  /** Current sort, Django style: `"field"` ascending, `"-field"` descending, `""` none. */
-  ordering?: string;
-  onOrderingChange?: (ordering: string) => void;
+  /** Current sort: the `field` of a `DataTableSortableHead` and its direction, both `null` when unsorted. */
+  sorting?: DataTableSorting<Field>;
+  /** Called with the next sort when a sortable head is clicked: ascending, then descending, then unsorted. */
+  onSortingChange?: (sorting: DataTableSorting<Field>) => void;
   pagination?: DataTablePage;
   onSkipChange?: (skip: number) => void;
   /** The range left of the pagination. Default: `1–10 of 87`. */
@@ -75,23 +86,25 @@ export type DataTableProps = {
 };
 
 /**
- * A Table for server data: sticky header, sort as a Django `ordering`, skip/limit pagination, loading and empty
+ * A Table for server data: sticky header, sort by column and direction, skip/limit pagination, loading and empty
  * states. Fills its parent's height and scrolls inside: give the parent (a `Panel` with `hx:p-0`) a height.
  */
-export function DataTable({
+export function DataTable<Field extends string = string>({
   children,
-  ordering = '',
-  onOrderingChange,
+  sorting = { sort: null, direction: null },
+  onSortingChange,
   pagination,
   onSkipChange,
   rangeLabel,
   density = 'comfortable',
   showCurrent,
   className,
-}: DataTableProps) {
+}: DataTableProps<Field>) {
   const current = useCurrentRow(showCurrent);
+  // The heads only know their `field` as a string: the app gives each one a field of its own `Field` type.
+  const onChange = onSortingChange as ((sorting: DataTableSorting) => void) | undefined;
   return (
-    <DataTableContext value={{ ordering, onOrderingChange, current }}>
+    <DataTableContext value={{ sorting, onSortingChange: onChange, current }}>
       {/* Clips the sticky header inside the rounded corners. */}
       <div
         className={cn('hx:flex hx:size-full hx:min-h-0 hx:flex-col hx:overflow-hidden hx:rounded-[inherit]', className)}
@@ -151,11 +164,14 @@ export function DataTableRow({ value, current, onClickCapture, ...props }: DataT
   );
 }
 
-/** Cycles a Django-style ordering for `field`: ascending → descending → none. */
-export function nextOrdering(ordering: string, field: string): string {
-  if (ordering === field) return `-${field}`;
-  if (ordering === `-${field}`) return '';
-  return field;
+/** Cycles the sort on `field`: ascending → descending → unsorted; another field starts ascending. */
+export function nextSorting<Field extends string>(
+  { sort, direction }: DataTableSorting<Field>,
+  field: Field,
+): DataTableSorting<Field> {
+  if (sort !== field) return { sort: field, direction: 'asc' };
+  if (direction !== 'desc') return { sort: field, direction: 'desc' };
+  return { sort: null, direction: null };
 }
 
 export type DataTableSortableHeadProps = Omit<TableHeadProps, 'sortDirection' | 'onSort'> & {
@@ -163,10 +179,11 @@ export type DataTableSortableHeadProps = Omit<TableHeadProps, 'sortDirection' | 
 };
 
 export function DataTableSortableHead({ field, ...props }: DataTableSortableHeadProps) {
-  const { ordering, onOrderingChange } = use(DataTableContext);
-  const direction: SortDirection = ordering === field ? 'ascending' : ordering === `-${field}` ? 'descending' : 'none';
+  const { sorting, onSortingChange } = use(DataTableContext);
+  const direction: SortDirection =
+    sorting.sort !== field ? 'none' : sorting.direction === 'desc' ? 'descending' : 'ascending';
   return (
-    <TableHead {...props} sortDirection={direction} onSort={() => onOrderingChange?.(nextOrdering(ordering, field))} />
+    <TableHead {...props} sortDirection={direction} onSort={() => onSortingChange?.(nextSorting(sorting, field))} />
   );
 }
 
