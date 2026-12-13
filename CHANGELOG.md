@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking.** `DataTable` sorts by column and direction: `sorting={{ sort, direction }}` and `onSortingChange`
+  (`DataTableSorting`, generic over the field names) replace the Django-style `ordering` string and
+  `onOrderingChange`, and `nextSorting` replaces `nextOrdering`.
+- `Pagination`, and so `DataTable`: on mobile, `page / totalPages` between the arrows replaces the page numbers, so the
+  row and the range label fit a phone.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
