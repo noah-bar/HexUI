@@ -12,17 +12,18 @@ import {
   type TableHeadProps,
   type TableRowProps,
 } from '../table/Table';
+import { ColumnResizer, ResizableTable } from './ColumnResizer';
 
 export {
   TableCaption as DataTableCaption,
   TableCell as DataTableCell,
   TableEmpty as DataTableEmpty,
   TableFooter as DataTableFooter,
-  TableHead as DataTableHead,
   type TableCellProps as DataTableCellProps,
   type TableEmptyProps as DataTableEmptyProps,
-  type TableHeadProps as DataTableHeadProps,
 } from '../table/Table';
+
+export type DataTableHeadProps = Omit<TableHeadProps, 'resizer'>;
 
 export type DataTablePage = { total: number; skip: number; limit: number };
 
@@ -82,6 +83,15 @@ export type DataTableProps<Field extends string = string> = {
    * is followed, including one in its menu. Remembered per page (URL path), or per key when a string is given.
    */
   showCurrent?: boolean | string;
+  /**
+   * Let the user resize the columns from the right edge of their titles: drag, or double-click to fit. Widths are kept while the table is mounted.
+   * Needs a single row of titles, without `colSpan`.
+   */
+  resizable?: boolean;
+  /** Accessible name of the resize handles. */
+  resizeLabel?: string;
+  /** Show a vertical line between the columns. */
+  columnBorders?: boolean;
   className?: string;
 };
 
@@ -98,11 +108,23 @@ export function DataTable<Field extends string = string>({
   rangeLabel,
   density = 'comfortable',
   showCurrent,
+  resizable = false,
+  resizeLabel = 'Resize column',
+  columnBorders = false,
   className,
 }: DataTableProps<Field>) {
   const current = useCurrentRow(showCurrent);
   // The heads only know their `field` as a string: the app gives each one a field of its own `Field` type.
   const onChange = onSortingChange as ((sorting: DataTableSorting) => void) | undefined;
+  const tableClassNames = cn(
+    tableClassName,
+    'hx:rounded-t-[inherit] hx:whitespace-nowrap',
+    // Shadows, because collapsed borders don't stick with the header.
+    columnBorders && [
+      'hx:[&_th+th]:shadow-[inset_1px_0_0_var(--hx-table-head-rule)]',
+      'hx:[&_td+td]:shadow-[inset_1px_0_0_var(--hx-border)]',
+    ],
+  );
   return (
     <DataTableContext value={{ sorting, onSortingChange: onChange, current }}>
       {/* Clips the sticky header inside the rounded corners. */}
@@ -111,9 +133,15 @@ export function DataTable<Field extends string = string>({
       >
         {/* Relative: the rows' sr-only labels are absolute, and would otherwise make the page scroll past the table. */}
         <div className="hx:relative hx:min-h-0 hx:flex-1 hx:overflow-auto hx:overscroll-contain hx:rounded-t-[inherit]">
-          <table data-density={density} className={cn(tableClassName, 'hx:rounded-t-[inherit] hx:whitespace-nowrap')}>
-            {children}
-          </table>
+          {resizable ? (
+            <ResizableTable label={resizeLabel} density={density} className={tableClassNames}>
+              {children}
+            </ResizableTable>
+          ) : (
+            <table data-density={density} className={tableClassNames}>
+              {children}
+            </table>
+          )}
         </div>
         {pagination && onSkipChange && (
           <DataTablePagination {...pagination} onSkipChange={onSkipChange} rangeLabel={rangeLabel} />
@@ -136,6 +164,10 @@ export function DataTableHeader({ className, ...props }: ComponentProps<'thead'>
       {...props}
     />
   );
+}
+
+export function DataTableHead(props: DataTableHeadProps) {
+  return <TableHead {...props} resizer={<ColumnResizer />} />;
 }
 
 export type DataTableRowProps = TableRowProps & {
@@ -174,7 +206,7 @@ export function nextSorting<Field extends string>(
   return { sort: null, direction: null };
 }
 
-export type DataTableSortableHeadProps = Omit<TableHeadProps, 'sortDirection' | 'onSort'> & {
+export type DataTableSortableHeadProps = Omit<DataTableHeadProps, 'sortDirection' | 'onSort'> & {
   field: string;
 };
 
@@ -183,7 +215,7 @@ export function DataTableSortableHead({ field, ...props }: DataTableSortableHead
   const direction: SortDirection =
     sorting.sort !== field ? 'none' : sorting.direction === 'desc' ? 'descending' : 'ascending';
   return (
-    <TableHead {...props} sortDirection={direction} onSort={() => onSortingChange?.(nextSorting(sorting, field))} />
+    <DataTableHead {...props} sortDirection={direction} onSort={() => onSortingChange?.(nextSorting(sorting, field))} />
   );
 }
 

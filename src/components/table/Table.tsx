@@ -84,10 +84,20 @@ export type TableHeadProps = ComponentProps<'th'> & {
   /** Makes the column sortable. */
   sortDirection?: SortDirection;
   onSort?: () => void;
+  /** @internal DataTable's resize handle, outside the sort button. */
+  resizer?: ReactNode;
 };
 
 /** Column title: 12px uppercase, semibold, in the header's color. */
-export function TableHead({ align = 'left', sortDirection, onSort, className, children, ...props }: TableHeadProps) {
+export function TableHead({
+  align = 'left',
+  sortDirection,
+  onSort,
+  resizer,
+  className,
+  children,
+  ...props
+}: TableHeadProps) {
   const sortable = sortDirection !== undefined;
   return (
     <th
@@ -97,6 +107,7 @@ export function TableHead({ align = 'left', sortDirection, onSort, className, ch
         cellPadding,
         'hx:h-10 hx:py-2.5 hx:type-label hx:font-semibold hx:whitespace-nowrap hx:group-data-[density=compact]/table:h-8',
         alignClassNames[align],
+        resizer && 'hx:relative',
         className,
       )}
       {...props}
@@ -120,6 +131,7 @@ export function TableHead({ align = 'left', sortDirection, onSort, className, ch
       ) : (
         children
       )}
+      {resizer}
     </th>
   );
 }

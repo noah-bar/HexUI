@@ -241,3 +241,57 @@ export const Empty: Story = {
     </Panel>
   ),
 };
+
+/**
+ * Drag the right edge of a title, or double-click it to fit the content. With the keyboard, focus it and press the left
+ * and right arrows, or Enter to fit. Long values are truncated.
+ * `columnBorders` shows where the columns meet.
+ */
+export const Resizable: Story = {
+  args: { children: null },
+  render: () => (
+    <Panel className="hx:h-80 hx:max-w-3xl hx:p-0">
+      <DataTable resizable columnBorders>
+        <DataTableHeader>
+          <DataTableRow>
+            <DataTableSortableHead field="title">Title</DataTableSortableHead>
+            <DataTableHead>Client</DataTableHead>
+            <DataTableHead align="right">Total incl. VAT (CHF)</DataTableHead>
+          </DataTableRow>
+        </DataTableHeader>
+        <DataTableBody colSpan={3}>
+          {allQuotes.slice(0, 10).map((q) => (
+            <DataTableRow key={q.id}>
+              <DataTableCell className="hx:max-w-80 hx:truncate">{q.title}</DataTableCell>
+              <DataTableCell>{q.client}</DataTableCell>
+              <DataTableCell align="right" className="hx:type-data">
+                {formatAmount(q.total, { currency: null })}
+              </DataTableCell>
+            </DataTableRow>
+          ))}
+        </DataTableBody>
+      </DataTable>
+    </Panel>
+  ),
+  play: async ({ canvasElement }) => {
+    const [title, client] = within(canvasElement).getAllByRole('columnheader');
+    const handle = within(title).getByRole('button', { name: 'Resize column' });
+
+    const titleWidth = title.offsetWidth;
+    const clientWidth = client.offsetWidth;
+    const { right, top } = handle.getBoundingClientRect();
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: handle, coords: { clientX: right, clientY: top } },
+      { target: handle, coords: { clientX: right + 200, clientY: top } },
+      { keys: '[/MouseLeft]', target: handle },
+    ]);
+    await expect(title.offsetWidth).toBeGreaterThan(titleWidth + 180);
+    await expect(Math.abs(client.offsetWidth - clientWidth)).toBeLessThan(5);
+    await expect(title).toHaveAttribute('aria-sort', 'none');
+
+    const draggedWidth = title.offsetWidth;
+    handle.focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(title.offsetWidth).toBeLessThan(draggedWidth);
+  },
+};

@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- `DataTable` `resizable`: the user resizes a column from the right edge of its title, by dragging or with the arrow
+  keys, and fits it to its content with a double-click or Enter. `resizeLabel` names the handles. Off by default.
+- `DataTable` `columnBorders`: vertical lines between the columns. Off by default.
+
 ### Changed
 
 - **Breaking.** `DataTable` sorts by column and direction: `sorting={{ sort, direction }}` and `onSortingChange`
