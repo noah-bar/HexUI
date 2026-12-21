@@ -235,6 +235,50 @@ export const Offcanvas: Story = {
   render: () => <App collapsible="offcanvas" />,
 };
 
+/** `resizable`: drag the edge of the sidebar, or double-click it for the default width. */
+export const Resizable: Story = {
+  render: () => (
+    <SidebarProvider>
+      <Sidebar resizable>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Billing</SidebarGroupLabel>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <FileText />
+                  <span>Recurring invoices and payment reminders</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset />
+    </SidebarProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const handle = within(canvasElement).getByRole('button', { name: 'Resize sidebar' });
+    const width = () => getComputedStyle(handle).getPropertyValue('--hx-sidebar-width');
+    const pixels = () => Number(/min\((\d+)px/.exec(width())?.[1]);
+    await expect(width()).toBe('14rem');
+
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: handle, coords: { clientX: 240, clientY: 100 } },
+      { target: handle, coords: { clientX: -2000, clientY: 100 } },
+      { keys: '[/MouseLeft]', target: handle },
+    ]);
+    await expect(pixels()).toBe(160);
+
+    handle.focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowLeft}');
+    await expect(pixels()).toBe(176);
+
+    await userEvent.dblClick(handle);
+    await expect(width()).toBe('14rem');
+  },
+};
+
 /** Placeholders while the navigation loads. */
 export const Loading: Story = {
   render: () => (

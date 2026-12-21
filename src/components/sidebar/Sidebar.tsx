@@ -22,6 +22,7 @@ import { SafeArea } from '../safe-area/SafeArea';
 import { Sheet, SheetContent, SheetTitle } from '../sheet/Sheet';
 import { Skeleton } from '../skeleton/Skeleton';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../tooltip/Tooltip';
+import { SidebarResizer, SidebarWidthContext } from './SidebarResizer';
 
 type SidebarContextValue = {
   state: 'expanded' | 'collapsed';
@@ -47,18 +48,35 @@ export type SidebarProviderProps = ComponentProps<'div'> & {
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Key under which the expanded or collapsed state is saved in localStorage, so it survives a reload. */
+  /** Key under which the expanded or collapsed state is saved in localStorage, and the width under `<key>-width`. */
   storageKey?: string;
 };
 
-function readStoredOpen(storageKey: string | undefined, fallback: boolean) {
-  if (!storageKey || typeof window === 'undefined') return fallback;
+function readStored(key: string | undefined) {
+  if (!key || typeof window === 'undefined') return null;
   try {
-    const value = window.localStorage.getItem(storageKey);
-    return value === null ? fallback : value === 'true';
+    return window.localStorage.getItem(key);
   } catch {
-    return fallback;
+    return null;
   }
+}
+
+function writeStored(key: string, value: string | null) {
+  try {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
+  } catch {
+    // Storage blocked (private mode, quota): the state just won't survive a reload.
+  }
+}
+
+function readStoredOpen(storageKey: string | undefined, fallback: boolean) {
+  const value = readStored(storageKey);
+  return value === null ? fallback : value === 'true';
+}
+
+function readStoredWidth(storageKey: string | undefined) {
+  return Number(readStored(storageKey && `${storageKey}-width`)) || null;
 }
 
 export function SidebarProvider({
@@ -91,17 +109,21 @@ export function SidebarProvider({
   const setOpen = useCallback(
     (value: boolean) => {
       if (openProp === undefined) setUncontrolledOpen(value);
-      if (storageKey) {
-        try {
-          window.localStorage.setItem(storageKey, String(value));
-        } catch {
-          // Storage blocked (private mode, quota): the state just won't survive a reload.
-        }
-      }
+      if (storageKey) writeStored(storageKey, String(value));
       onOpenChange?.(value);
     },
     [openProp, onOpenChange, storageKey],
   );
+
+  const [width, setWidthState] = useState(() => readStoredWidth(storageKey));
+  const setWidth = useCallback(
+    (value: number | null) => {
+      setWidthState(value);
+      if (storageKey) writeStored(`${storageKey}-width`, value === null ? null : String(value));
+    },
+    [storageKey],
+  );
+  const widthValue = useMemo(() => ({ width, setWidth }), [width, setWidth]);
 
   const toggleSidebar = useCallback(() => {
     if (isMobile) setOpenMobile((value) => !value);
@@ -137,6 +159,8 @@ export function SidebarProvider({
                 '--hx-sidebar-width-icon': '3rem',
                 '--hx-sidebar-width-mobile': 'min(calc(100vw - 3rem), 24rem)',
                 ...style,
+                // Never more than half the window, also when it shrinks after the resize.
+                ...(width !== null && { '--hx-sidebar-width': `min(${width}px, 50vw)` }),
               } as CSSProperties
             }
             {...props}
@@ -146,7 +170,9 @@ export function SidebarProvider({
               aria-hidden="true"
               className="hx:pointer-events-none hx:invisible hx:fixed hx:inset-0"
             />
-            <div className="hx:flex hx:flex-1">{children}</div>
+            <SidebarWidthContext value={widthValue}>
+              <div className="hx:flex hx:flex-1">{children}</div>
+            </SidebarWidthContext>
           </SafeArea>
         </TooltipProvider>
       </SidebarPortalContext>
@@ -173,6 +199,12 @@ export type SidebarProps = ComponentProps<'div'> & {
   side?: 'left' | 'right';
   collapsible?: 'offcanvas' | 'icon' | 'none';
   mobileTitle?: string;
+  /**
+   * The user changes its width from its edge: by dragging, with the arrow keys, and back to the default width with a
+   * double-click or Enter. Replaces the `SidebarRail`, on the same edge.
+   */
+  resizable?: boolean;
+  resizeLabel?: string;
 };
 
 /**
@@ -183,12 +215,16 @@ export function Sidebar({
   side = 'left',
   collapsible = 'offcanvas',
   mobileTitle = 'Navigation',
+  resizable = false,
+  resizeLabel = 'Resize sidebar',
   className,
   children,
   ...props
 }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
   const portalContainer = useContext(SidebarPortalContext);
+  const [isResizing, setIsResizing] = useState(false);
+  const resizer = resizable && <SidebarResizer side={side} label={resizeLabel} onResizingChange={setIsResizing} />;
   const panelClassName = cn(
     'hx:flex hx:size-full hx:flex-col hx:rounded-md hx:border hx:border-border hx:bg-surface hx:shadow-e1',
     className,
@@ -199,10 +235,11 @@ export function Sidebar({
       <div
         data-sidebar="sidebar"
         data-side={side}
-        className="hx:group/sidebar hx:w-[calc(var(--hx-sidebar-width)+1rem)] hx:shrink-0 hx:p-2"
+        className="hx:group/sidebar hx:relative hx:w-[calc(var(--hx-sidebar-width)+1rem)] hx:shrink-0 hx:p-2"
         {...props}
       >
         <div className={panelClassName}>{children}</div>
+        {resizer}
       </div>
     );
   }
@@ -252,6 +289,8 @@ export function Sidebar({
           : iconOnly
             ? 'hx:w-[calc(var(--hx-sidebar-width-icon)+1rem)]'
             : 'hx:w-[calc(var(--hx-sidebar-width)+1rem)]',
+        // The edge must follow the pointer without delay.
+        isResizing && 'hx:transition-none',
       )}
     >
       <div
@@ -263,11 +302,13 @@ export function Sidebar({
           iconOnly ? 'hx:w-full' : 'hx:w-[calc(var(--hx-sidebar-width)+1rem)]',
           hidden && (side === 'left' ? 'hx:-translate-x-full' : 'hx:translate-x-full'),
           'hx:p-2',
+          isResizing && 'hx:transition-none',
         )}
       >
         <div data-sidebar="sidebar" className={panelClassName} {...props}>
           {children}
         </div>
+        {!collapsed && resizer}
       </div>
     </div>
   );

@@ -10,6 +10,9 @@ All notable changes to this project are documented in this file. The format foll
 - `DataTable` `resizable`: the user resizes a column from the right edge of its title, by dragging or with the arrow
   keys, and fits it to its content with a double-click or Enter. `resizeLabel` names the handles. Off by default.
 - `DataTable` `columnBorders`: vertical lines between the columns. Off by default.
+- `Sidebar` `resizable`: the user resizes the sidebar from its edge, by dragging or with the arrow keys, and returns to
+  the default width with a double-click or Enter. `SidebarProvider` `storageKey` also saves the width. `resizeLabel`
+  names the handle. Off by default.
 
 ### Changed
 
