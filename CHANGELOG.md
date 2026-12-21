@@ -13,11 +13,17 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Changed
 
+- `DataTable`: a line under the last row.
+- `DataTable`: `emptyText` is centered in the whole visible area below the header.
 - **Breaking.** `DataTable` sorts by column and direction: `sorting={{ sort, direction }}` and `onSortingChange`
   (`DataTableSorting`, generic over the field names) replace the Django-style `ordering` string and
   `onOrderingChange`, and `nextSorting` replaces `nextOrdering`.
 - `Pagination`, and so `DataTable`: on mobile, `page / totalPages` between the arrows replaces the page numbers, so the
   row and the range label fit a phone.
+
+### Fixed
+
+- `DataTable`: the line under the header shows in Safari and other WebKit browsers.
 
 ## [1.1.0] - 2026-12-11
 
