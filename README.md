@@ -220,6 +220,9 @@ and wrap `Page` in the form so the toolbar's submit button can reach it.
   as a long name or a select with long options, rather than leave an empty column. For two fields that share a row
   equally (one and a half columns each), use `columns={4}` on the `FormRow` and `span={2}` on both fields.
 - **Numbers.** Use `InputNumber` with its unit as `suffix`. Leave `showSteppers` off in forms: values are typed.
+- **Tables of fields.** A `Table` in a form (values entered per row and column) has `striped={false}`: the fields
+  already mark each row, and alternating colors behind them add noise. Below 640px, where its fields get too narrow,
+  show each row as a group instead: its label as a `legend`, then its fields side by side in `FormField`s.
 - **Control groups.** Use `FormRowItem` with the same `span` and `start` props to place a radio group, a
   labeled checkbox or any block that has its own structure. Keep related options together in one cell.
 - **Narrow containers.** Below 32rem of available row width, all blocks stack at full width in JSX order.
@@ -270,12 +273,12 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Skeleton`                                 | `div` props; a 16px bar with a slow shimmer (still under reduced motion), sized with `className`                                                                                                                        |
 | `InputNumber`                              | v1 props (`decimalPlaces`, `required`, `showSteppers`, `align`, `min`, `max`, `step`, `locale`, `format`…), plus `size` and a `suffix` block (`CHF`, `%`)                                                               |
 | `Input`                                    | `size`, `variant` (`ghost` in a command bar), `startIcon`, `endIcon`; a lock when read-only                                                                                                                             |
-| `Table` and parts                          | `density`; rows `selected`, `current`; heads `align`, `sortDirection`, `onSort`; `TableEmpty`, `TableCaption`                                                                                                           |
+| `Table` and parts                          | `density`, `striped`; rows `selected`, `current`; heads `align`, `sortDirection`, `onSort`; `TableEmpty`, `TableCaption`                                                                                                |
 | `Textarea`                                 | native `textarea` props; same frame and states as `Input`, 3 lines, resizable                                                                                                                                           |
 | `Label`                                    | `required` (red asterisk); `htmlFor` or wrapping a control                                                                                                                                                              |
 | `Panel`                                    | `render` (change the element); a white card, 6px corners, elevation e1, 8px padding by default                                                                                                                          |
 | `Pagination`                               | `page`, `totalPages`, `onPageChange`, `maxVisible` (default 7), localizable labels; `getVisiblePages`; `page / total` on mobile                                                                                         |
-| `DataTable` and parts                      | `sorting` (`{ sort, direction }`) / `onSortingChange`, `nextSorting`, `pagination` / `onSkipChange`, `rangeLabel`, `showCurrent`, `resizable`, `columnBorders`; sticky header, loading and empty rows                   |
+| `DataTable` and parts                      | `sorting` (`{ sort, direction }`) / `onSortingChange`, `nextSorting`, `pagination` / `onSkipChange`, `rangeLabel`, `showCurrent`, `resizable`, `columnBorders`, `striped`; sticky header, loading and empty rows        |
 | `Dialog` and parts                         | Base UI props (`open`, `onOpenChange`, `defaultOpen`…); 6px corners, elevation e3, footer with Cancel left and the action right                                                                                         |
 | `Sheet` and parts                          | `side` (`right` default, `left`, `top`, `bottom`), `size` (`sm`, `md`, `lg`, `full`); fixed header and footer around a scrolling `SheetBody`, `SheetCloseButton`                                                        |
 | `Select` and parts                         | Base UI props (`items`, `value`, `onValueChange`…); trigger `size` (sm / md / lg, like `Input`); `mobile="sheet"`, `sheetTitle`                                                                                         |
