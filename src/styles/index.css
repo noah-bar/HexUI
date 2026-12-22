@@ -139,25 +139,25 @@
   /* Text */
   --hx-fg: #18181b;
   --hx-fg-secondary: #3b4250; /* field labels, secondary dark text */
-  --hx-fg-muted: #515a68; /* help text, captions — 6.4:1 on Paper */
+  --hx-fg-muted: #515a68; /* help text, captions — 5.9:1 on Paper */
   --hx-fg-disabled: #8a95a3;
   --hx-fg-placeholder: #515a68;
   --hx-link: #b23c10;
   --hx-link-hover: #923212;
 
   /* Surfaces */
-  --hx-bg: #f3f5f8; /* application background (Paper) */
+  --hx-bg: #eaeef3; /* application background (Paper) */
   --hx-surface: #ffffff; /* cards, fields, popups */
-  --hx-surface-muted: #f3f5f8; /* field add-ons, table headers, read-only fields */
-  --hx-surface-hover: #e5e9ef;
+  --hx-surface-muted: #eaeef3; /* field add-ons, table headers, read-only fields */
+  --hx-surface-hover: #dce2e9;
   --hx-skeleton: #e5e9ef; /* loading placeholders, and their moving light */
   --hx-skeleton-shine: #f3f5f8;
-  --hx-surface-pressed: #d3d9e1;
+  --hx-surface-pressed: #c7cfda;
   --hx-surface-disabled: #e5e9ef;
-  --hx-surface-selected: #fdf1ec; /* selected table row */
+  --hx-surface-selected: #fbe7df; /* selected table row */
   /* Table: white header with muted titles, rows in alternating colors. */
-  --hx-table-stripe: #f7f8fa;
-  --hx-table-row-hover: #eff2f5; /* a step past the stripe, quiet enough to read through */
+  --hx-table-stripe: #eff2f6;
+  --hx-table-row-hover: #e5e9ef; /* a step past the stripe, quiet enough to read through */
   --hx-table-head: var(--hx-surface);
   --hx-table-head-fg: var(--hx-fg-secondary);
   --hx-table-head-rule: var(--hx-border);
@@ -166,8 +166,8 @@
   --hx-fg-inverse: #fafafa;
 
   /* Borders */
-  --hx-border: #d3d9e1; /* separators, card frames */
-  --hx-border-strong: #c3cad4; /* outline buttons, read-only dashes */
+  --hx-border: #bec6d1; /* separators, card frames */
+  --hx-border-strong: #a8b2c0; /* outline buttons, read-only dashes */
   --hx-border-strong-hover: #8a95a3;
   --hx-border-disabled: #d3d9e1;
 
@@ -183,8 +183,8 @@
   --hx-primary-hover: #b23c10;
   --hx-primary-fg: #fafafa;
   /* Soft primary: repeated actions, recommended alternatives. */
-  --hx-primary-soft: #fdf1ec;
-  --hx-primary-soft-hover: #fbe0d4;
+  --hx-primary-soft: #fbe7df;
+  --hx-primary-soft-hover: #f9ddd1;
   --hx-primary-soft-pressed: #f8c2a8;
   --hx-primary-soft-fg: #b23c10;
   --hx-primary-soft-fg-pressed: #923212;
@@ -235,7 +235,7 @@
   --hx-focus-color: #18181b;
 
   /* Elevation — cool shadows (ink-blue, not black). */
-  --hx-e1: 0 1px 2px rgba(27, 43, 66, 0.08), 0 0 0 1px rgba(27, 43, 66, 0.06);
+  --hx-e1: 0 1px 2px rgba(27, 43, 66, 0.08), 0 0 0 1px rgba(27, 43, 66, 0.16);
   --hx-e2: 0 6px 16px rgba(27, 43, 66, 0.1), 0 0 0 1px rgba(27, 43, 66, 0.04);
   --hx-e3: 0 20px 44px rgba(27, 43, 66, 0.18);
   --hx-overlay: rgba(16, 22, 31, 0.48);
@@ -257,17 +257,17 @@
   --hx-link: #ff8a5c;
   --hx-link-hover: #ffab88;
 
-  --hx-bg: #10161f;
+  --hx-bg: #0b1017;
   --hx-surface: #1a2431;
   --hx-surface-muted: #161f2b;
-  --hx-surface-hover: #253041;
+  --hx-surface-hover: #2c3a4c;
   --hx-skeleton: #253041;
   --hx-skeleton-shine: #2a3645;
   --hx-surface-pressed: #3a4859;
   --hx-surface-disabled: #1a2431;
   --hx-surface-selected: rgba(212, 68, 11, 0.16);
-  --hx-table-stripe: #1e2937;
-  --hx-table-row-hover: #222e3d;
+  --hx-table-stripe: #202b39;
+  --hx-table-row-hover: #263243;
   --hx-table-head: var(--hx-surface);
   --hx-table-head-fg: var(--hx-fg-secondary);
   --hx-table-head-rule: var(--hx-border);
@@ -275,13 +275,13 @@
   --hx-surface-inverse: #e6e9ec;
   --hx-fg-inverse: #10161f;
 
-  --hx-border: #253041;
-  --hx-border-strong: #3a4859;
+  --hx-border: #344254;
+  --hx-border-strong: #475669;
   --hx-border-strong-hover: #5c6979;
   --hx-border-disabled: #253041;
 
   --hx-field: #1a2431;
-  --hx-field-border: #5c6979;
+  --hx-field-border: #67768b;
   --hx-field-border-hover: #e6e9ec;
   --hx-field-border-focus: #e6e9ec;
   --hx-field-halo: rgba(212, 68, 11, 0.7); /* Flame at 70%: at 40% it vanished on the dark surface */
@@ -327,14 +327,14 @@
   --hx-neutral-bg: #253041;
   --hx-neutral-text: #d3d9e1;
 
-  --hx-focus-ring: 0 0 0 2px #10161f, 0 0 0 4px #e6e9ec;
-  --hx-focus-gap: #10161f;
+  --hx-focus-ring: 0 0 0 2px #0b1017, 0 0 0 4px #e6e9ec;
+  --hx-focus-gap: #0b1017;
   --hx-focus-color: #e6e9ec;
 
   /* Shadows vanish on a dark background: depth comes from the #2A3645 frame instead. */
-  --hx-e1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px #2a3645;
-  --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #2a3645;
-  --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #2a3645;
+  --hx-e1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px #344254;
+  --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #344254;
+  --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #344254;
   --hx-overlay: rgba(0, 0, 0, 0.6);
   --hx-overlay-fg: #fafafa;
 
