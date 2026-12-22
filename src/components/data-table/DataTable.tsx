@@ -248,7 +248,7 @@ export function DataTableBody({
   } else if (isEmpty) {
     content = (
       <tr data-empty className="hx:h-full">
-        <td colSpan={colSpan} className="hx:h-24 hx:p-0 hx:text-center hx:text-14 hx:text-fg-muted">
+        <td colSpan={colSpan} className="hx:h-24 hx:p-0 hx:text-center hx:text-14 hx:text-fg-secondary">
           {/* As wide as the visible area and stuck to it: centered even when the table scrolls sideways. */}
           <div className="hx:sticky hx:left-0 hx:w-[100cqw] hx:px-4 hx:whitespace-normal hx:in-data-measuring:w-0">
             {emptyText}
@@ -290,7 +290,7 @@ function DataTablePagination({
   const last = Math.min(skip + limit, total);
   return (
     <div className="hx:flex hx:shrink-0 hx:items-center hx:justify-between hx:gap-4 hx:border-t hx:border-border hx:px-4 hx:py-2">
-      <span className="hx:text-13 hx:text-fg-muted">{rangeLabel(first, last, total)}</span>
+      <span className="hx:text-13 hx:text-fg-secondary">{rangeLabel(first, last, total)}</span>
       <Pagination
         page={Math.floor(skip / limit) + 1}
         totalPages={Math.ceil(total / limit)}

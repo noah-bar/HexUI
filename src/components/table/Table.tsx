@@ -8,7 +8,7 @@ export type TableProps = ComponentProps<'table'> & {
 };
 
 /**
- * Rows in alternating colors, with rounded ends, under muted titles (see `.hx-table` in index.css). No surface of its
+ * Rows in alternating colors, with rounded ends, under secondary titles (see `.hx-table` in index.css). No surface of its
  * own: put it in a `Panel` with `hx:p-0`; it keeps 8px from the panel's sides and bottom. Wide tables scroll horizontally. Set amounts, dates and
  * references in `hx:type-data` (IBM Plex Mono) and right-align amounts.
  */
@@ -24,7 +24,7 @@ export function Table({ density = 'comfortable', className, ...props }: TablePro
 export const tableClassName =
   'hx-table hx:group/table hx:w-full hx:caption-bottom hx:text-start hx:text-14 hx:text-fg hx:tabular-nums';
 
-/** Muted titles on the surface, over a quiet rule. */
+/** Titles in the secondary text color on the surface, over a quiet rule. */
 export function TableHeader({ className, ...props }: ComponentProps<'thead'>) {
   return <thead className={cn('hx:text-table-head-fg', className)} {...props} />;
 }
@@ -161,7 +161,9 @@ export function TableCell({ align = 'left', className, ...props }: TableCellProp
 }
 
 export function TableCaption({ className, ...props }: ComponentProps<'caption'>) {
-  return <caption className={cn('hx:px-4 hx:py-3 hx:text-start hx:text-12 hx:text-fg-muted', className)} {...props} />;
+  return (
+    <caption className={cn('hx:px-4 hx:py-3 hx:text-start hx:text-12 hx:text-fg-secondary', className)} {...props} />
+  );
 }
 
 export type TableEmptyProps = {
@@ -172,7 +174,7 @@ export type TableEmptyProps = {
 export function TableEmpty({ colSpan, children }: TableEmptyProps) {
   return (
     <tr data-empty>
-      <td colSpan={colSpan} className="hx:px-4 hx:py-12 hx:text-center hx:text-14 hx:text-fg-muted">
+      <td colSpan={colSpan} className="hx:px-4 hx:py-12 hx:text-center hx:text-14 hx:text-fg-secondary">
         {children}
       </td>
     </tr>

@@ -81,7 +81,7 @@ export function Pagination({
           <span
             key={`ellipsis-${i}`}
             aria-hidden="true"
-            className="hx:w-6 hx:text-center hx:type-data hx:text-13 hx:text-fg-muted hx:max-sm:hidden"
+            className="hx:w-6 hx:text-center hx:type-data hx:text-13 hx:text-fg-secondary hx:max-sm:hidden"
           >
             …
           </span>
