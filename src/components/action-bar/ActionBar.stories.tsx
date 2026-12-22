@@ -3,7 +3,15 @@ import { Archive, CalendarPlus, Download, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Checkbox } from '../checkbox/Checkbox';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../table/Table';
+import {
+  DataTable,
+  DataTableBody,
+  DataTableCell,
+  DataTableHead,
+  DataTableHeader,
+  DataTableRow,
+} from '../data-table/DataTable';
+import { Panel } from '../panel/Panel';
 import { ActionBar, ActionBarAction } from './ActionBar';
 
 const meta = {
@@ -33,35 +41,37 @@ export const Default: Story = {
     const toggle = (id: string) =>
       setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
     return (
-      <div className="hx:flex hx:flex-col hx:p-4">
-        <Table aria-label="Devices">
-          <TableHeader>
-            <TableRow>
-              <TableHead className="hx:w-10">
-                <span className="hx:sr-only">Selection</span>
-              </TableHead>
-              <TableHead>No.</TableHead>
-              <TableHead>Name</TableHead>
-              <TableHead>Building</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {devices.map((device) => (
-              <TableRow key={device.id} selected={selected.includes(device.id)}>
-                <TableCell>
-                  <Checkbox
-                    aria-label={`Select ${device.id}`}
-                    checked={selected.includes(device.id)}
-                    onCheckedChange={() => toggle(device.id)}
-                  />
-                </TableCell>
-                <TableCell className="hx:type-data">{device.id}</TableCell>
-                <TableCell>{device.name}</TableCell>
-                <TableCell>{device.building}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+      <div className="hx:flex hx:flex-col hx:gap-3 hx:p-4">
+        <Panel className="hx:p-0">
+          <DataTable>
+            <DataTableHeader>
+              <DataTableRow>
+                <DataTableHead className="hx:w-10">
+                  <span className="hx:sr-only">Selection</span>
+                </DataTableHead>
+                <DataTableHead>No.</DataTableHead>
+                <DataTableHead>Name</DataTableHead>
+                <DataTableHead>Building</DataTableHead>
+              </DataTableRow>
+            </DataTableHeader>
+            <DataTableBody colSpan={4}>
+              {devices.map((device) => (
+                <DataTableRow key={device.id} value={device.id} selected={selected.includes(device.id)}>
+                  <DataTableCell>
+                    <Checkbox
+                      aria-label={`Select ${device.id}`}
+                      checked={selected.includes(device.id)}
+                      onCheckedChange={() => toggle(device.id)}
+                    />
+                  </DataTableCell>
+                  <DataTableCell className="hx:type-data">{device.id}</DataTableCell>
+                  <DataTableCell>{device.name}</DataTableCell>
+                  <DataTableCell>{device.building}</DataTableCell>
+                </DataTableRow>
+              ))}
+            </DataTableBody>
+          </DataTable>
+        </Panel>
         {selected.length > 0 && (
           <ActionBar
             aria-label="Selected devices"
@@ -78,6 +88,12 @@ export const Default: Story = {
       </div>
     );
   },
+};
+
+/** The × unchecks every row, and the bar goes away. Kept out of the docs, which show the bar. */
+export const ClearSelection: Story = {
+  ...Default,
+  tags: ['!autodocs'],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const bar = canvas.getByRole('toolbar', { name: 'Selected devices' });
