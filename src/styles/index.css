@@ -157,7 +157,8 @@
   --hx-surface-selected: #fbe7df; /* selected table row */
   /* Table: white header with muted titles, rows in alternating colors. */
   --hx-table-stripe: #eff2f6;
-  --hx-table-row-hover: #e5e9ef; /* a step past the stripe, quiet enough to read through */
+  /* A veil over the row's own color: the same quiet step on a white row and on a stripe. */
+  --hx-table-row-hover: rgba(27, 43, 66, 0.05);
   --hx-table-head: var(--hx-surface);
   --hx-table-head-fg: var(--hx-fg-secondary);
   --hx-table-head-rule: var(--hx-border);
@@ -267,7 +268,7 @@
   --hx-surface-disabled: #1a2431;
   --hx-surface-selected: rgba(212, 68, 11, 0.16);
   --hx-table-stripe: #202b39;
-  --hx-table-row-hover: #263243;
+  --hx-table-row-hover: rgba(230, 233, 236, 0.04);
   --hx-table-head: var(--hx-surface);
   --hx-table-head-fg: var(--hx-fg-secondary);
   --hx-table-head-rule: var(--hx-border);
@@ -504,7 +505,7 @@
 
     /* A row that opens on click: a very light gray under the pointer, a step past the stripe. */
     & > tbody > tr[data-clickable]:hover > td {
-      background-color: var(--hx-table-row-hover);
+      background-image: linear-gradient(var(--hx-table-row-hover), var(--hx-table-row-hover));
     }
 
     /* Only the row opened last gets the Flame bar on its left. */
