@@ -184,6 +184,12 @@ single child.
   two commands used the most (`showLabel`); the others have it in a tooltip. Its × unchecks everything. A command
   for one row stays in that row; a command for the whole list stays in the `PageHeader`. Without checkboxes, there
   is no `ActionBar`.
+- **Commands on a phone.** Wrap the commands of a `PageHeaderActions` that can wait in `OverflowActions`, as an
+  `OverflowAction` each (`icon`, `label`, `showLabel` for the main one, `variant` `primary` or `danger`, a link in
+  `render`), with an `OverflowSeparator` between groups: buttons on a wide screen, a `…` menu below 768px. Keep
+  outside it the search and the filters; a command used on a phone all the time, such as a scan, is `pinned`: it
+  stays a button, before the `…`. On a phone, the menu opens as a sheet from the bottom
+  (`sheetTitle` heads it).
 - **Record.** Use `PageHeader sticky` when commands should remain available during scrolling. If `DetailView`
   carries the visible title and description, keep the page heading visually hidden in the header. Use
   `DetailSection` and `DetailList` for related fields, and sibling panels or an `aside` when related information
@@ -335,6 +341,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `DetailView` and parts                     | header (`DetailViewImage`, title, description, meta, actions), content or tabs; `DetailSection` (`level`), `DetailList` (`columns`, `fit`, `pack`, `inline`), `DetailItem` (`label`, `value`, `unit`, `span`, `inline`)                                                        |
 | `Stat`                                     | `label`, `value` (IBM Plex Mono, h2 size), `description`, `icon`; on a `Panel`                                                                                                                                                                                                 |
 | `FilterMenu`                               | `label`, `value` (`null`: no filter), `onValueChange`, `options`, `clearLabel`, `labelSeparator`, `searchable` (from 9 options), `searchPlaceholder`, `emptyLabel`; a fixed width                                                                                              |
+| `OverflowActions` and parts                | `label` (of the `…` button), `query` (default: below 768px), `sheetTitle`, `triggerText` (a word beside the dots: “More”), `side` (a popup wider than a phone); actions as `ActionBarAction`, plus `variant="primary"`, a link in `render` and `pinned`; `OverflowSeparator`   |
 | `ActionBar`, `ActionBarAction`             | `label`, `detail`, `onClear`, `clearLabel`; actions `icon`, `label`, `showLabel`, `variant` (`danger`)                                                                                                                                                                         |
 | `Avatar` and parts                         | `size` (xs 24 → lg 56), `shape` (`hexagon`, `square`); `AvatarImage`, `AvatarFallback`, `AvatarGroup`                                                                                                                                                                          |
 | Formats                                    | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                                                                                                                                      |

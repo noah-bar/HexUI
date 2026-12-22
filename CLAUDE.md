@@ -40,7 +40,9 @@ Individual control stories cover their states and interactions.
 - Beyond HexUI_v1 (the user's choice, taken from the Bismuth app): `Page` and `PageContent` (page layouts),
   `SidebarBrand`, `SidebarInsetHeader` (the mobile bar), `DetailSection` `level`. Taken from hex-desk, which hex-ui
   is to replace: `FilterMenu`, with a fixed width (the user's choice: a filter that grows pushes its neighbors), and
-  `ActionBar`, only for lists whose rows can be checked.
+  `ActionBar`, only for lists whose rows can be checked. `OverflowActions` folds toolbar commands into a `…` menu on
+  phones, the user's request: each `OverflowAction` draws itself as a button or a menu item from a context, so the
+  commands are written once.
 - Taken from hex-desk too: hovers and presses on what has no background of its own use the translucent
   `--hx-fill-hover` / `--hx-fill-pressed` (ghost buttons, menu items, the sidebar, calendar days…), never the opaque
   `--hx-surface-hover`, kept for backgrounds that stay (a neutral badge, a thumbnail). Menus (e2) and dialogs (e3)
