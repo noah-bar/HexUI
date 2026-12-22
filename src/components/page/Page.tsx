@@ -17,7 +17,7 @@ export type PageProps = ComponentProps<'div'> & {
 };
 
 /** Between the header and the content, and between cards: 8px on mobile, like the page's margin; 16px from 768px. */
-const gapClassName = 'hx:gap-2 hx:md:gap-4';
+const gapClassName = 'hx:gap-3 hx:md:gap-4';
 
 /**
  * A page of the application inside a `SidebarInset`: a `PageHeader` first, then its content. From 768px, 8px from the

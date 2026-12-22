@@ -98,7 +98,7 @@ for the mobile drawer below 768px.
 
 Inside the inset, use the same `Page` composition for listings, records and forms. Put `PageHeader` first and
 `PageContent` below it. From 768px, `Page` keeps 8px from the window's edges and 16px between its cards.
-Below 768px, a small margin still sets the cards apart from the page: 8px from the edges and 8px between them, below
+Below 768px, a small margin still sets the cards apart from the page: 8px from the edges and 12px between them, below
 the white bar on top. Use sibling `Panel` components for independent blocks and `FormSection` or `DetailSection`
 to group related information within a panel.
 
@@ -342,7 +342,7 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Table` and parts                          | `density`, `striped`; rows `selected`, `current`; heads `align`, `sortDirection`, `onSort`; `TableEmpty`, `TableCaption`                                                                                                                                                       |
 | `Textarea`                                 | native `textarea` props; same frame and states as `Input`, 3 lines, resizable                                                                                                                                                                                                  |
 | `Label`                                    | `required` (red asterisk); `htmlFor` or wrapping a control                                                                                                                                                                                                                     |
-| `Panel`                                    | `render` (change the element); a white card, 6px corners, elevation e1, 8px padding by default                                                                                                                                                                                 |
+| `Panel`                                    | `render` (change the element); a white card with a hairline border, 6px corners, 8px padding by default                                                                                                                                                                        |
 | `Pagination`                               | `page`, `totalPages`, `onPageChange`, `maxVisible` (default 7), localizable labels; `getVisiblePages`; `page / total` on mobile                                                                                                                                                |
 | `DataTable` and parts                      | `sorting` (`{ sort, direction }`) / `onSortingChange`, `nextSorting`, `pagination` / `onSkipChange`, `rangeLabel`, `showCurrent`, `resizable` (`storageKey` keeps the widths; `resetDataTableColumnWidths`), `columnBorders`, `striped`; sticky header, loading and empty rows |
 | `Dialog` and parts                         | Base UI props (`open`, `onOpenChange`, `defaultOpen`…); 6px corners, elevation e3, footer with Cancel left and the action right                                                                                                                                                |
