@@ -21,6 +21,10 @@ Individual control stories cover their states and interactions.
   come from `src/lib/swiss.ts`.
 - Components only use semantic tokens (`hx:bg-surface`, `hx:text-fg-muted`…), never raw palette values, so dark
   mode follows. New tokens go in `src/styles/index.css`, in both the light and the dark block.
+- Contrast for office screens (the user's choice): the apps run on cheap, washed-out monitors where faint tints
+  vanish. Keep tints against their background at least: stripes 1.1:1, hover 1.2:1, the page against a panel
+  1.15:1, borders and rules 1.5:1 (1.7:1 on white), field borders 3:1 (WCAG non-text), text 4.5:1. Check a new or
+  changed token with a contrast calculation, not by eye on a Retina screen.
 - Native elements only (`button`, `a`, `input`, `label`, `fieldset/legend`). Hexagonal controls draw their focus ring
   around the shape: `outline` and `box-shadow` follow the box, not the hexagon.
 - **Components mirror HexUI_v1**: same component list, same names and props (`startIcon`, `endIcon`, `loading`,
