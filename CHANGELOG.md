@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-12-22
+## [1.2.0] - 2026-12-22
 
 ### Added
 
@@ -192,7 +192,7 @@ hex-ui replaces HexUI_v1, archived under the `archive/v1` tag; versions 0.x belo
 - Text fields are 16px on touch screens inside `.hx-app`, so iOS no longer zooms into a field when it gets focus.
 - Date and time fields on iOS lose their native look inside `.hx-app`, so they keep the field's size and left-aligned value.
 
-[Unreleased]: https://github.com/noah-bar/HexUI/compare/v2.0.0...develop
-[2.0.0]: https://github.com/noah-bar/HexUI/compare/v1.1.0...v2.0.0
+[Unreleased]: https://github.com/noah-bar/HexUI/compare/v1.2.0...develop
+[1.2.0]: https://github.com/noah-bar/HexUI/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/noah-bar/HexUI/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/noah-bar/HexUI/releases/tag/v1.0.0
