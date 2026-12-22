@@ -80,7 +80,8 @@ export type DataTableProps<Field extends string = string> = {
   rangeLabel?: (first: number, last: number, total: number) => ReactNode;
   density?: 'comfortable' | 'compact';
   /**
-   * Mark the row opened last (a Flame bar on its left), so it stands out when the user comes back from its details.
+   * Mark the row opened last, so the user finds it on the way back from its details: pale Flame, and the table
+   * scrolls to it.
    * Rows need a `value`. A row counts as opened when it is clicked (if it has an `onClick`) or when a link inside it
    * is followed, including one in its menu. Remembered per page (URL path), or per key when a string is given.
    */

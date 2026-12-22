@@ -527,9 +527,15 @@
       background-image: linear-gradient(var(--hx-table-row-hover), var(--hx-table-row-hover));
     }
 
-    /* The row opened last: only a Flame bar on its left, no background. */
-    & > tbody > tr[data-current] > td:first-child {
-      box-shadow: inset 3px 0 0 var(--hx-accent);
+    /* The row opened last: pale Flame, so the user finds it on the way back from its details, the same under the
+     * pointer. An inset shadow, under the text, over the card's surface rather than the stripe: the same Flame on every
+     * row, in dark too, where it is translucent. A checked row is Flame already. */
+    & > tbody > tr[data-current]:not([data-selected]) > td {
+      box-shadow:
+        inset 0 0 0 100vmax var(--hx-primary-soft),
+        inset 0 0 0 100vmax var(--hx-surface);
+      /* No hover veil: the gray would show through the pale Flame in dark. */
+      background-image: none;
     }
 
     /* A row that opens on click takes the focus: a ring around it, inside, following its rounded ends. */

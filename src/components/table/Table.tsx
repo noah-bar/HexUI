@@ -1,4 +1,4 @@
-import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import { useEffect, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { SortIcon } from '../../lib/icons';
 
@@ -47,7 +47,10 @@ export function TableFooter({ className, ...props }: ComponentProps<'tfoot'>) {
 export type TableRowProps = ComponentProps<'tr'> & {
   /** All Flame, its text white, as in hex-desk. */
   selected?: boolean;
-  /** The row the user opened last, such as the one whose details were just shown: a Flame bar on its left. */
+  /**
+   * The row the user opened last, such as the one whose details were just shown: pale Flame, and the page scrolls to
+   * it when it appears out of sight.
+   */
   current?: boolean;
 };
 
@@ -55,8 +58,21 @@ export type TableRowProps = ComponentProps<'tr'> & {
  * A row with an `onClick` opens as a whole: the pointer shows it, and the keyboard reaches it with Tab and opens it
  * with Enter.
  */
-export function TableRow({ selected, current, className, onKeyDown, ...props }: TableRowProps) {
+export function TableRow({ selected, current, className, onKeyDown, ref, ...props }: TableRowProps) {
   const clickable = props.onClick !== undefined;
+  const rowRef = useRef<HTMLTableRowElement | null>(null);
+
+  // Only when it appears with `current`: the way back to a list, not a click on a row in sight.
+  useEffect(() => {
+    if (current) rowRef.current?.scrollIntoView?.({ block: 'nearest' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function setRef(node: HTMLTableRowElement | null) {
+    rowRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTableRowElement>) {
     onKeyDown?.(event);
@@ -69,6 +85,7 @@ export function TableRow({ selected, current, className, onKeyDown, ...props }: 
 
   return (
     <tr
+      ref={setRef}
       tabIndex={clickable ? 0 : undefined}
       onKeyDown={handleKeyDown}
       aria-selected={selected || undefined}
@@ -76,7 +93,7 @@ export function TableRow({ selected, current, className, onKeyDown, ...props }: 
       aria-current={current || undefined}
       data-current={current || undefined}
       data-clickable={clickable || undefined}
-      // Stripes, hover, focus, selection and the current row's bar: see `.hx-table` in index.css.
+      // Stripes, hover, focus, selection and the current row: see `.hx-table` in index.css.
       className={className}
       {...props}
     />
