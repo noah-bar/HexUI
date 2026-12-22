@@ -10,6 +10,10 @@ All notable changes to this project are documented in this file. The format foll
 - Panels, the detail view, the sidebar and the menubar lose their shadow and keep only their hairline border.
 - `Page` on mobile: 12px between cards instead of 8px, the edges still 8px.
 
+### Fixed
+
+- A sticky `PageHeader` no longer hides the top border of the card below it.
+
 ## [1.2.0] - 2026-12-22
 
 ### Added
