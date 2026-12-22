@@ -36,7 +36,8 @@ Individual control stories cover their states and interactions.
   `SidebarBrand`, `SidebarInsetHeader` (the mobile bar), `DetailSection` `level`.
 - One application layout only (the user's choice): no `AppHeader`, no attached or inset sidebar. The sidebar is a
   floating card 8px from the window's edges, holding the brand and the app-wide commands; the `Page` keeps 8px from the
-  edges too (16px on mobile), 16px between its cards and from the sidebar. The `PageHeader` is a `Panel`: breadcrumb,
+  edges too, 16px between its cards and from the sidebar. Below 768px its cards go edge to edge, square and flat, 12px
+  apart on the grey page, below the white bar (the user's choice: the margin took room a phone doesn't have). The `PageHeader` is a `Panel`: breadcrumb,
   title (hidden on a record, whose `DetailView` shows it), command bar. Don't bring the other variants back.
 - The command bar is all ghost (the user's choice): `ghost` buttons, the main action in `ghost-primary` (never a filled
   `primary` there), a search in `Input variant="ghost"`, groups split by separators, all on the left. These ghost

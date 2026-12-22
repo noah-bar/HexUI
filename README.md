@@ -82,8 +82,9 @@ live in the sidebar. Render `SidebarInsetHeader` first inside `SidebarInset`, wi
 for the mobile drawer below 768px.
 
 Inside the inset, use the same `Page` composition for listings, records and forms. Put `PageHeader` first and
-`PageContent` below it. `Page` provides 8px of outer padding on desktop, 16px on mobile and 16px between the
-header and content. Use sibling `Panel` components for independent blocks and `FormSection` or `DetailSection`
+`PageContent` below it. From 768px, `Page` keeps 8px from the window's edges and 16px between its cards.
+Below 768px, the screen is too narrow to spare a margin: as in a phone's settings, the cards span the whole width,
+square and without shadow, a line above and below, 12px apart on the grey page, below the white bar on top; their own padding keeps the content off the edges. `Page` does this for every `Panel` inside it. Use sibling `Panel` components for independent blocks and `FormSection` or `DetailSection`
 to group related information within a panel.
 
 ### Size and scroll behavior
@@ -169,7 +170,7 @@ single child.
 - **Form aside.** Use the `aside` of `PageContent` for short, supplementary sections, such as a photo, a cycle or
   settings, with `asideAfter={1}` so they follow the first section once stacked. Keep required fields and fields
   meant for writing, such as a remark or a description, in the main column, where they have room. Put several
-  aside panels in a column with 16px between them (`hx:flex hx:flex-col hx:gap-4`), the gap of the main column.
+  aside panels in a column with the gap of the main column (`hx:flex hx:flex-col hx:gap-3 hx:md:gap-4`).
 
 ### Form composition
 
