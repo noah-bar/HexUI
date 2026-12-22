@@ -38,7 +38,13 @@ Individual control stories cover their states and interactions.
   `Sidebar`, `PageHeader`, `Breadcrumb`, `Tabs`, `Stepper`, `Accordion`, `Collapsible`, `Separator`, `SafeArea`, `Card`,
   `DetailView`, `Stat` and `Avatar`.
 - Beyond HexUI_v1 (the user's choice, taken from the Bismuth app): `Page` and `PageContent` (page layouts),
-  `SidebarBrand`, `SidebarInsetHeader` (the mobile bar), `DetailSection` `level`.
+  `SidebarBrand`, `SidebarInsetHeader` (the mobile bar), `DetailSection` `level`. Taken from hex-desk, which hex-ui
+  is to replace: `FilterMenu`, with a fixed width (the user's choice: a filter that grows pushes its neighbors), and
+  `ActionBar`, only for lists whose rows can be checked.
+- Taken from hex-desk too: hovers and presses on what has no background of its own use the translucent
+  `--hx-fill-hover` / `--hx-fill-pressed` (ghost buttons, menu items, the sidebar, calendar days…), never the opaque
+  `--hx-surface-hover`, kept for backgrounds that stay (a neutral badge, a thumbnail). Menus (e2) and dialogs (e3)
+  have a 1px hairline in light as in dark, so their edge holds on a white page.
 - One application layout only (the user's choice): no `AppHeader`, no attached or inset sidebar. The sidebar is a
   floating card 8px from the window's edges, holding the brand and the app-wide commands; the `Page` keeps 8px from the
   edges too, 16px between its cards and from the sidebar. Below 768px its cards go edge to edge, square and flat, 12px

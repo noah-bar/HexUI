@@ -75,7 +75,9 @@ lucide-react keep working: inside `.hx-app`, their stroke becomes 1.75px automat
 
 Every variable is available in CSS: the raw palette (`--hx-color-flame-500`, `--hx-color-neutral-200`…) and the
 semantic tokens that follow the theme (`--hx-fg`, `--hx-surface`, `--hx-primary`, `--hx-border`…). In app code,
-prefer the semantic tokens.
+prefer the semantic tokens. For the hover and press of something with no background of its own (a ghost button, a
+menu item, a custom list row), use the translucent `--hx-fill-hover` and `--hx-fill-pressed`: they show the same on
+white, on a table stripe or on the gray page. `--hx-surface-hover` is opaque, for backgrounds that stay.
 
 ## Surfaces
 
@@ -155,23 +157,31 @@ single child.
   data-heavy screens, right-align amounts, show status labels with their colors. The whole row opens the record: give
   `DataTableRow` an `onClick` that navigates to it (Tab and Enter open it too), with `value` and the table's
   `showCurrent` so the row stays marked on the way back. Don't make the name a link.
-- **Listing filters.** Make each filter a `Select` with `SelectTrigger variant="ghost" size="sm"`, sized to its
-  content. Its first item has a `null` value, names the unfiltered state (“All companies”) and removes the filter,
-  so the trigger always says what is shown. While a filter is active, tint its trigger with the `--hx-primary-soft`
-  background and `--hx-primary-soft-fg` text. When several filters can be active, add a `ghost` Reset button after
+- **Listing filters.** Make each filter with one choice a `FilterMenu`: `label` names what it filters on
+  (“Company”), `value` is `null` while it does not filter. Unfiltered, it looks like a ghost `Select`; filtering, it
+  turns pale Flame with “Company: Bachem AG” and a × that removes it. Its width is fixed (176px, or a `className`
+  such as `hx:w-56` for longer values) so the filters never move as they change; a longer value is cut and shown
+  whole on hover. When several filters can be active, add a `ghost` Reset button after
   them, shown only while something is filtered. A filter with many grouped choices (statuses of several kinds)
   opens a `Popover` with the groups in columns, rather than a long `Select`. Keep the filters in the URL so a link
   or the back button restores them.
-- **Listing filters on narrow screens.** Below 1024px (`useMediaQuery('(min-width: 1024px)')`), replace the
-  inline filters and their Reset button with a `ghost` `size="sm"` Filters button with a funnel icon and its text.
-  It is tinted like an active filter while any filter applies, and shows how many. Put it on the first row, right
-  after the search and a `PageHeaderActionSeparator`; break the row after it with a full-width element
-  (`hx:basis-full`) so creation and export go on a second row, with their text, since there is room. The button
-  opens a `Sheet side="right" size="sm"`: a header with the title and `SheetCloseButton`, a `SheetBody` with each
-  filter as a framed `Select` in a `FormField` with its label (`SelectContent mobile="sheet"`, the field name as
-  `sheetTitle`), and a footer with Reset on the left and a primary button that closes the sheet on the result
-  (“Show 324 devices”). Filters apply as soon as they change, as inline. In the sheet, grouped choices become one
-  `Select` with `SelectGroup`s instead of the `Popover` columns.
+- **Listing filters on narrow screens.** Below 1440px (`useMediaQuery('(min-width: 1440px)')`), where the fixed-width
+  filters and the commands no longer fit on one row, replace the inline filters and their Reset button with a `ghost`
+  `size="sm"` Filters button with a funnel icon and its text. It is tinted like an active filter while any filter
+  applies, and shows how many. Put it on the first row, right after the search and a `PageHeaderActionSeparator`;
+  break the row after it with a full-width element (`hx:basis-full`) so creation and export go on a second row, with
+  their text, since there is room. The button opens a `Sheet side="right" size="sm"`: a header with the title and
+  `SheetCloseButton`, a `SheetBody` with each filter as a framed `Select` in a `FormField` with its label
+  (`SelectContent mobile="sheet"`, the field name as `sheetTitle`), and a footer with Reset on the left and a primary
+  button that closes the sheet on the result (“Show 324 devices”). Filters apply as soon as they change, as inline. In
+  the sheet, grouped choices become one `Select` with `SelectGroup`s instead of the `Popover` columns.
+- **Bulk actions.** When rows can be checked (a `Checkbox` per row, the row `selected`), render an `ActionBar` right
+  after the table, only while something is checked: “3 selected”, a `detail` such as the sum of their amounts, then
+  an `ActionBarAction` per command on them all (Plan the inspection, Export, Archive, Delete last with
+  `variant="danger"`). It floats at the bottom of the screen while the list scrolls. Show the label of the one or
+  two commands used the most (`showLabel`); the others have it in a tooltip. Its × unchecks everything. A command
+  for one row stays in that row; a command for the whole list stays in the `PageHeader`. Without checkboxes, there
+  is no `ActionBar`.
 - **Record.** Use `PageHeader sticky` when commands should remain available during scrolling. If `DetailView`
   carries the visible title and description, keep the page heading visually hidden in the header. Use
   `DetailSection` and `DetailList` for related fields, and sibling panels or an `aside` when related information
@@ -322,6 +332,8 @@ Same API as HexUI_v1, with the hex-ui look. So far:
 | `Card` and parts                           | a `Panel` with `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`                                                                                                                  |
 | `DetailView` and parts                     | header (`DetailViewImage`, title, description, meta, actions), content or tabs; `DetailSection` (`level`), `DetailList` (`columns`, `fit`, `pack`, `inline`), `DetailItem` (`label`, `value`, `unit`, `span`, `inline`) |
 | `Stat`                                     | `label`, `value` (IBM Plex Mono, h2 size), `description`, `icon`; on a `Panel`                                                                                                                                          |
+| `FilterMenu`                               | `label`, `value` (`null`: no filter), `onValueChange`, `options`, `clearLabel`, `labelSeparator`; a fixed width                                                                                                         |
+| `ActionBar`, `ActionBarAction`             | `label`, `detail`, `onClear`, `clearLabel`; actions `icon`, `label`, `showLabel`, `variant` (`danger`)                                                                                                                  |
 | `Avatar` and parts                         | `size` (xs 24 → lg 56), `shape` (`hexagon`, `square`); `AvatarImage`, `AvatarFallback`, `AvatarGroup`                                                                                                                   |
 | Formats                                    | `formatAmount`, `parseAmount`, `formatDate`, `parseDate`, `formatIban`, `isValidIban`, `formatPhone`, `isValidPostalCode`                                                                                               |
 | Hooks                                      | `useTheme`, `themeScript`, `useMediaQuery`, `useDebouncedValue`, `cn`                                                                                                                                                   |
