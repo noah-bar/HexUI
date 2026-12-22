@@ -777,10 +777,24 @@
   --hx-header-offset: env(safe-area-inset-top, 0px);
 }
 
-/* Below 768px, the SidebarInsetHeader (48px) sits above the page: sticky page headers start below it. */
+/* Below 768px, the SidebarInsetHeader (48px) sits above the page: sticky page headers start below it. The screen is
+ * too narrow to spare a margin around cards. As in a phone's settings, each card of a Page spans the width, square and
+ * flat, a line above and below it, on the grey page, 12px apart. The bar turns white, a line below it. A card inside a card (a Stat in a panel) keeps its frame. Unlayered, so it wins over the
+ * card's own corners and shadow and the bar's background. */
 @media (width < 48rem) {
   :root:has([data-hx-mobile-header]) {
     --hx-header-offset: calc(3rem + env(safe-area-inset-top, 0px));
+  }
+
+  [data-hx-mobile-header] > div {
+    background-color: var(--hx-surface);
+    box-shadow: inset 0 -1px var(--hx-border);
+  }
+
+  [data-hx-page] [data-hx-panel]:not([data-hx-panel] [data-hx-panel]) {
+    border-radius: 0;
+    box-shadow: none;
+    border-color: var(--hx-border) transparent;
   }
 }
 

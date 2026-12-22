@@ -14,12 +14,13 @@ export type PanelProps = useRender.ComponentProps<'div'>;
 
 /**
  * A white card with no imposed layout. Padding utilities override the default 8px (`hx:p-0` for a table edge to
- * edge, `hx:p-6` for a form). `render` changes the element and keeps the styles: `render={<aside />}`.
+ * edge, `hx:p-6` for a form). `render` changes the element and keeps the styles: `render={<aside />}`. In a `Page` on
+ * mobile, it spans the screen, square and flat, a line above and below it (`data-hx-panel` marks it, see index.css).
  */
 export function Panel({ className, render, ...props }: PanelProps) {
   return useRender({
     defaultTagName: 'div',
     render,
-    props: { ...props, className: mergeClassName(panelClassName, className) },
+    props: { 'data-hx-panel': '', ...props, className: mergeClassName(panelClassName, className) },
   });
 }
