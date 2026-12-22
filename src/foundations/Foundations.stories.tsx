@@ -262,11 +262,11 @@ export const ShapesAndElevation: Story = {
           </div>
         </div>
       </Section>
-      <Section title="Elevation" note="Warm shadows (Ink, never black). In dark, depth comes from a #3A3733 frame.">
+      <Section title="Elevation" note="Panels sit flat with a hairline; menus and dialogs float on cool shadows (ink-blue, never black).">
         <div className="hx:flex hx:flex-wrap hx:gap-8">
           {(
             [
-              ['e1', 'Cards', 'hx:shadow-e1 hx:rounded-md'],
+              ['e1', 'Panels: a hairline, no shadow', 'hx:shadow-e1 hx:rounded-md'],
               ['e2', 'Menus', 'hx:shadow-e2 hx:rounded-md'],
               ['e3', 'Dialogs, sheets', 'hx:shadow-e3 hx:rounded-md'],
             ] as const

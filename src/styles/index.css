@@ -241,7 +241,8 @@
   --hx-focus-color: #18181b;
 
   /* Elevation — cool shadows (ink-blue, not black). */
-  --hx-e1: 0 1px 2px rgba(27, 43, 66, 0.08), 0 0 0 1px rgba(27, 43, 66, 0.16);
+  /* Panels, the sidebar and the menubar: a hairline only, no shadow; they sit flat on the page. */
+  --hx-e1: 0 0 0 1px rgba(27, 43, 66, 0.16);
   /* Menus and dialogs: a soft shadow and a hairline, as in hex-desk, so their edge holds on a white page. */
   --hx-e2: 0 6px 16px rgba(27, 43, 66, 0.1), 0 0 0 1px rgba(27, 43, 66, 0.12);
   --hx-e3: 0 20px 44px rgba(27, 43, 66, 0.18), 0 0 0 1px rgba(27, 43, 66, 0.12);
@@ -342,7 +343,7 @@
   --hx-focus-color: #e6e9ec;
 
   /* Shadows vanish on a dark background: depth comes from the #2A3645 frame instead. */
-  --hx-e1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px #344254;
+  --hx-e1: 0 0 0 1px #344254;
   --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #344254;
   --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #344254;
   --hx-overlay: rgba(0, 0, 0, 0.6);
