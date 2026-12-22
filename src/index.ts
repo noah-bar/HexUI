@@ -2,6 +2,7 @@ import './styles/index.css';
 
 // Helpers
 export { cn, mergeClassName } from './lib/cn';
+export { preventInputZoom } from './lib/preventInputZoom';
 export {
   formatAmount,
   formatDate,
@@ -65,6 +66,7 @@ export {
   MenuGroup,
   MenuGroupLabel,
   MenuItem,
+  MenuLinkItem,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
@@ -134,13 +136,16 @@ export {
   DataTableHeader,
   DataTableRow,
   DataTableSortableHead,
-  nextOrdering,
+  nextSorting,
+  resetDataTableColumnWidths,
   type DataTableBodyProps,
   type DataTableCellProps,
   type DataTableEmptyProps,
   type DataTableHeadProps,
+  type DataTableDirection,
   type DataTablePage,
   type DataTableProps,
+  type DataTableSorting,
   type DataTableRowProps,
   type DataTableSortableHeadProps,
 } from './components/data-table/DataTable';
@@ -449,6 +454,20 @@ export {
   type DetailItemProps,
 } from './components/detail-view/DetailView';
 export { Stat, type StatProps } from './components/stat/Stat';
+export { FilterMenu, type FilterMenuProps } from './components/filter-menu/FilterMenu';
+export {
+  OverflowActions,
+  OverflowAction,
+  OverflowSeparator,
+  type OverflowActionsProps,
+  type OverflowActionProps,
+} from './components/overflow-actions/OverflowActions';
+export {
+  ActionBar,
+  ActionBarAction,
+  type ActionBarProps,
+  type ActionBarActionProps,
+} from './components/action-bar/ActionBar';
 export {
   avatarVariants,
   Avatar,

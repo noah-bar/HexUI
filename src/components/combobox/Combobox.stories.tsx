@@ -233,5 +233,7 @@ export const Chooses: Story = {
     await expect(options.map((option) => option.textContent)).toEqual(['Garage du Jura', 'Pharmacie de la Gare']);
     await userEvent.click(options[0]);
     await waitFor(() => expect(input).toHaveValue('Garage du Jura'));
+    // Picking closes the list: wait for it to go, or axe would check it halfway.
+    await waitFor(() => expect(body.queryByRole('listbox')).not.toBeInTheDocument());
   },
 };

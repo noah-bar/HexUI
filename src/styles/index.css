@@ -139,33 +139,41 @@
   /* Text */
   --hx-fg: #18181b;
   --hx-fg-secondary: #3b4250; /* field labels, secondary dark text */
-  --hx-fg-muted: #515a68; /* help text, captions — 6.4:1 on Paper */
+  --hx-fg-muted: #515a68; /* help text, captions — 5.9:1 on Paper */
   --hx-fg-disabled: #8a95a3;
   --hx-fg-placeholder: #515a68;
   --hx-link: #b23c10;
   --hx-link-hover: #923212;
 
   /* Surfaces */
-  --hx-bg: #f3f5f8; /* application background (Paper) */
+  --hx-bg: #eaeef3; /* application background (Paper) */
   --hx-surface: #ffffff; /* cards, fields, popups */
-  --hx-surface-muted: #f3f5f8; /* field add-ons, table headers, read-only fields */
-  --hx-surface-hover: #e5e9ef;
+  --hx-surface-muted: #eaeef3; /* field add-ons, table headers, read-only fields */
+  --hx-surface-hover: #dce2e9;
   --hx-skeleton: #e5e9ef; /* loading placeholders, and their moving light */
   --hx-skeleton-shine: #f3f5f8;
-  --hx-surface-pressed: #d3d9e1;
+  --hx-surface-pressed: #c7cfda;
+  /* Hover and press of what has no background of its own (ghost buttons, menu items, the sidebar): a veil, as in
+   * hex-desk, so it shows the same on white, on a stripe or on the gray page. As dark as surface-hover on white. */
+  --hx-fill-hover: rgba(27, 43, 66, 0.14);
+  --hx-fill-pressed: rgba(27, 43, 66, 0.23);
   --hx-surface-disabled: #e5e9ef;
-  --hx-surface-selected: #fdf1ec; /* selected table row */
-  /* Table header: white with muted titles in light (a band would melt into the page); a band in dark. */
+  --hx-surface-selected: #fbe7df; /* selected table row */
+  /* Table: white header with muted titles, rows in alternating colors. */
+  --hx-table-stripe: #f4f6f9;
+  --hx-table-row-selected: #cc410b; /* Flame, a touch darker: white text at 4.6:1 */
+  /* A veil over the row's own color: the same quiet step on a white row and on a stripe. */
+  --hx-table-row-hover: rgba(27, 43, 66, 0.05);
   --hx-table-head: var(--hx-surface);
-  --hx-table-head-fg: var(--hx-fg-muted);
+  --hx-table-head-fg: var(--hx-fg-secondary);
   --hx-table-head-rule: var(--hx-border);
   --hx-table-head-hover: var(--hx-bg);
   --hx-surface-inverse: #1b2b42;
   --hx-fg-inverse: #fafafa;
 
   /* Borders */
-  --hx-border: #d3d9e1; /* separators, card frames */
-  --hx-border-strong: #c3cad4; /* outline buttons, read-only dashes */
+  --hx-border: #bec6d1; /* separators, card frames */
+  --hx-border-strong: #a8b2c0; /* outline buttons, read-only dashes */
   --hx-border-strong-hover: #8a95a3;
   --hx-border-disabled: #d3d9e1;
 
@@ -181,8 +189,8 @@
   --hx-primary-hover: #b23c10;
   --hx-primary-fg: #fafafa;
   /* Soft primary: repeated actions, recommended alternatives. */
-  --hx-primary-soft: #fdf1ec;
-  --hx-primary-soft-hover: #fbe0d4;
+  --hx-primary-soft: #fbe7df;
+  --hx-primary-soft-hover: #f9ddd1;
   --hx-primary-soft-pressed: #f8c2a8;
   --hx-primary-soft-fg: #b23c10;
   --hx-primary-soft-fg-pressed: #923212;
@@ -233,9 +241,10 @@
   --hx-focus-color: #18181b;
 
   /* Elevation — cool shadows (ink-blue, not black). */
-  --hx-e1: 0 1px 2px rgba(27, 43, 66, 0.08), 0 0 0 1px rgba(27, 43, 66, 0.06);
-  --hx-e2: 0 6px 16px rgba(27, 43, 66, 0.1), 0 0 0 1px rgba(27, 43, 66, 0.04);
-  --hx-e3: 0 20px 44px rgba(27, 43, 66, 0.18);
+  --hx-e1: 0 1px 2px rgba(27, 43, 66, 0.08), 0 0 0 1px rgba(27, 43, 66, 0.16);
+  /* Menus and dialogs: a soft shadow and a hairline, as in hex-desk, so their edge holds on a white page. */
+  --hx-e2: 0 6px 16px rgba(27, 43, 66, 0.1), 0 0 0 1px rgba(27, 43, 66, 0.12);
+  --hx-e3: 0 20px 44px rgba(27, 43, 66, 0.18), 0 0 0 1px rgba(27, 43, 66, 0.12);
   --hx-overlay: rgba(16, 22, 31, 0.48);
   --hx-overlay-fg: #fafafa; /* text and icons on the overlay */
 
@@ -249,35 +258,40 @@
 [data-theme='dark'] {
   --hx-fg: #e6e9ec;
   --hx-fg-secondary: #b4bdc8;
-  --hx-fg-muted: #9ba5b2;
+  --hx-fg-muted: #aab3bf;
   --hx-fg-disabled: #5c6979;
-  --hx-fg-placeholder: #9ba5b2;
+  --hx-fg-placeholder: #aab3bf;
   --hx-link: #ff8a5c;
   --hx-link-hover: #ffab88;
 
-  --hx-bg: #10161f;
+  --hx-bg: #0b1017;
   --hx-surface: #1a2431;
   --hx-surface-muted: #161f2b;
-  --hx-surface-hover: #253041;
+  --hx-surface-hover: #2c3a4c;
   --hx-skeleton: #253041;
   --hx-skeleton-shine: #2a3645;
   --hx-surface-pressed: #3a4859;
+  --hx-fill-hover: rgba(230, 233, 236, 0.11);
+  --hx-fill-pressed: rgba(230, 233, 236, 0.18);
   --hx-surface-disabled: #1a2431;
   --hx-surface-selected: rgba(212, 68, 11, 0.16);
-  --hx-table-head: #212c3a; /* a band one step above the surface */
-  --hx-table-head-fg: #e6e9ec;
+  --hx-table-stripe: #202b39;
+  --hx-table-row-selected: #cc410b;
+  --hx-table-row-hover: rgba(230, 233, 236, 0.04);
+  --hx-table-head: var(--hx-surface);
+  --hx-table-head-fg: var(--hx-fg-secondary);
   --hx-table-head-rule: var(--hx-border);
   --hx-table-head-hover: #2a3647;
   --hx-surface-inverse: #e6e9ec;
   --hx-fg-inverse: #10161f;
 
-  --hx-border: #253041;
-  --hx-border-strong: #3a4859;
+  --hx-border: #344254;
+  --hx-border-strong: #475669;
   --hx-border-strong-hover: #5c6979;
   --hx-border-disabled: #253041;
 
   --hx-field: #1a2431;
-  --hx-field-border: #5c6979;
+  --hx-field-border: #67768b;
   --hx-field-border-hover: #e6e9ec;
   --hx-field-border-focus: #e6e9ec;
   --hx-field-halo: rgba(212, 68, 11, 0.7); /* Flame at 70%: at 40% it vanished on the dark surface */
@@ -323,14 +337,14 @@
   --hx-neutral-bg: #253041;
   --hx-neutral-text: #d3d9e1;
 
-  --hx-focus-ring: 0 0 0 2px #10161f, 0 0 0 4px #e6e9ec;
-  --hx-focus-gap: #10161f;
+  --hx-focus-ring: 0 0 0 2px #0b1017, 0 0 0 4px #e6e9ec;
+  --hx-focus-gap: #0b1017;
   --hx-focus-color: #e6e9ec;
 
   /* Shadows vanish on a dark background: depth comes from the #2A3645 frame instead. */
-  --hx-e1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px #2a3645;
-  --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #2a3645;
-  --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #2a3645;
+  --hx-e1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px #344254;
+  --hx-e2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px #344254;
+  --hx-e3: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 0 1px #344254;
   --hx-overlay: rgba(0, 0, 0, 0.6);
   --hx-overlay-fg: #fafafa;
 
@@ -355,8 +369,12 @@
   --color-surface-muted: var(--hx-surface-muted);
   --color-surface-hover: var(--hx-surface-hover);
   --color-surface-pressed: var(--hx-surface-pressed);
+  --color-fill-hover: var(--hx-fill-hover);
+  --color-fill-pressed: var(--hx-fill-pressed);
   --color-surface-disabled: var(--hx-surface-disabled);
   --color-surface-selected: var(--hx-surface-selected);
+  --color-table-stripe: var(--hx-table-stripe);
+  --color-table-row-hover: var(--hx-table-row-hover);
   --color-table-head: var(--hx-table-head);
   --color-table-head-fg: var(--hx-table-head-fg);
   --color-table-head-rule: var(--hx-table-head-rule);
@@ -431,6 +449,13 @@
  * Scoped reset: only hex-ui elements, never the host page.
  * ------------------------------------------------------------------------- */
 @layer base {
+  /* The arrow everywhere, as on the desktop: what can be clicked says so by its hover. Only links that look like
+   * links keep the hand; those dressed as a button, a menu item or a sidebar entry take the arrow (hx:cursor-default
+   * in those components, which wins over this layer). */
+  a[href] {
+    cursor: pointer;
+  }
+
   :where([class*='hx:']),
   :where([class*='hx:'])::before,
   :where([class*='hx:'])::after {
@@ -452,6 +477,90 @@
  * Application shell: opt in with class="hx-app" on <body> (or any root).
  * ------------------------------------------------------------------------- */
 @layer components {
+  /* Tables, as in a Mac list: no lines between rows but alternating colors, rows with rounded ends, inset in their
+   * panel (the scroll area's 8px padding); titles over a rule, a short line between them. Backgrounds on the cells:
+   * in a separated table, the row's background would ignore their corners. */
+  .hx-table {
+    border-collapse: separate;
+    border-spacing: 0;
+
+    & > thead > tr > th {
+      position: relative;
+      background-color: var(--hx-table-head);
+      box-shadow: inset 0 -1px 0 var(--hx-table-head-rule);
+    }
+
+    & > thead > tr > th + th::before {
+      content: '';
+      position: absolute;
+      inset-block: 10px;
+      inset-inline-start: 0;
+      width: 1px;
+      background-color: var(--hx-table-head-rule);
+    }
+
+    & > tfoot > tr:first-child > td {
+      border-top: 1px solid var(--hx-border-strong);
+    }
+
+    & > tbody > tr > td {
+      transition: background-color 100ms;
+    }
+
+    & > tbody > tr > td:first-child {
+      border-start-start-radius: 6px;
+      border-end-start-radius: 6px;
+    }
+
+    & > tbody > tr > td:last-child {
+      border-start-end-radius: 6px;
+      border-end-end-radius: 6px;
+    }
+
+    /* Unless the table opts out (`striped={false}`, as in a form, where fields already mark each row). */
+    &:not(.hx-table-plain) > tbody > tr:nth-child(even):not([data-empty]) > td {
+      background-color: var(--hx-table-stripe);
+    }
+
+    /* A row that opens on click: a very light gray under the pointer, a step past the stripe. */
+    & > tbody > tr[data-clickable]:hover > td {
+      background-image: linear-gradient(var(--hx-table-row-hover), var(--hx-table-row-hover));
+    }
+
+    /* The row opened last: pale Flame, so the user finds it on the way back from its details, the same under the
+     * pointer. An inset shadow, under the text, over the card's surface rather than the stripe: the same Flame on every
+     * row, in dark too, where it is translucent. A checked row is Flame already. */
+    & > tbody > tr[data-current]:not([data-selected]) > td {
+      box-shadow:
+        inset 0 0 0 100vmax var(--hx-primary-soft),
+        inset 0 0 0 100vmax var(--hx-surface);
+      /* No hover veil: the gray would show through the pale Flame in dark. */
+      background-image: none;
+    }
+
+    /* A row that opens on click takes the focus: a ring around it, inside, following its rounded ends. */
+    & > tbody > tr[data-clickable] {
+      border-radius: 6px;
+      outline: none;
+    }
+
+    & > tbody > tr[data-clickable]:focus-visible {
+      outline: 2px solid var(--hx-fg);
+      outline-offset: -2px;
+    }
+
+    /* Selected rows that follow each other make a single block. */
+    & > tbody > tr[data-selected] + tr[data-selected] > td {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+
+    & > tbody > tr[data-selected]:has(+ tr[data-selected]) > td {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+
   .hx-app {
     background-color: var(--hx-bg);
     color: var(--hx-fg);
@@ -614,7 +723,7 @@
     }
 
     &:hover {
-      background-color: var(--hx-surface-hover);
+      background-color: var(--hx-fill-hover);
     }
   }
 }
@@ -777,18 +886,52 @@
   --hx-header-offset: env(safe-area-inset-top, 0px);
 }
 
-/* Below 768px, the SidebarInsetHeader (48px) sits above the page: sticky page headers start below it. */
+/* A row that opens a record: the arrow, not the text cursor over its words. */
+.hx-table > tbody > tr[data-clickable] {
+  cursor: default;
+}
+
+/* Selected (checked) table rows, as in hex-desk: all Flame, the text, icons and status dots white; badges keep their colors, a
+ * checked box turns white with a Flame check. Unlayered, so it wins over the color utilities of the cells' content. */
+.hx-table > tbody > tr[data-selected] > td {
+  background-color: var(--hx-table-row-selected);
+  background-image: none;
+  color: var(--hx-primary-fg);
+}
+
+.hx-table > tbody > tr[data-selected]:hover > td {
+  background-color: var(--hx-primary-hover);
+}
+
+.hx-table > tbody > tr[data-selected] > td :not([data-hx-badge], [data-hx-badge] *) {
+  color: inherit;
+}
+
+/* Hexagonal status dots turn white, as in hex-desk: the status word beside them still says it. */
+.hx-table > tbody > tr[data-selected] > td [class*='shape-hex']:not([data-hx-badge] *) {
+  background-color: currentColor;
+}
+
+.hx-table > tbody > tr[data-selected] button:not([role='checkbox']):hover {
+  background-color: rgb(255 255 255 / 0.18);
+}
+
+.hx-table > tbody > tr[data-selected] [role='checkbox']:is([data-checked], [data-indeterminate]) {
+  border-color: var(--hx-primary-fg);
+  background-color: var(--hx-primary-fg);
+  color: var(--hx-primary);
+}
+
+/* Below 768px, the SidebarInsetHeader (48px) sits above the page: sticky page headers start below it. The bar turns
+ * white, a line below it. Unlayered, so it wins over the bar's background. */
 @media (width < 48rem) {
   :root:has([data-hx-mobile-header]) {
     --hx-header-offset: calc(3rem + env(safe-area-inset-top, 0px));
   }
-}
 
-/* iOS zooms into a focused field whose text is under 16px, and the body text is 15px: on touch screens, fields get
- * 16px. Unlayered, so it wins over the size utilities of the components and the app. */
-@media (pointer: coarse) {
-  :where(.hx-app) :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), textarea, select) {
-    font-size: 16px;
+  [data-hx-mobile-header] > div {
+    background-color: var(--hx-surface);
+    box-shadow: inset 0 -1px var(--hx-border);
   }
 }
 

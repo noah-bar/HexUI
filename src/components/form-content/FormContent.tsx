@@ -13,7 +13,7 @@ export type FormContentProps = Omit<ComponentProps<'div'>, 'className' | 'style'
 
 /** The panel containing a form's rows and sections. Place it inside the application's form. */
 export function FormContent(props: FormContentProps) {
-  return <Panel {...props} className="hx:flex hx:flex-col hx:gap-6 hx:p-6" />;
+  return <Panel {...props} className="hx:flex hx:flex-col hx:gap-6 hx:p-4 hx:md:p-6" />;
 }
 
 export type FormRowProps = ComponentProps<'div'> & {

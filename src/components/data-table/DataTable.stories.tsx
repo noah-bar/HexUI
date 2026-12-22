@@ -17,6 +17,8 @@ import {
   DataTableRow,
   DataTableSortableHead,
   type DataTablePage,
+  type DataTableSorting,
+  resetDataTableColumnWidths,
 } from './DataTable';
 
 const meta = {
@@ -29,7 +31,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 // ---------------------------------------------------------------------------
-// Fake paginated API (Django style: search, ordering "field" / "-field", skip, limit).
+// Fake paginated API (search, sort and direction, skip, limit).
 // ---------------------------------------------------------------------------
 type Status = 'Draft' | 'Sent' | 'Accepted' | 'Declined';
 type Quote = { id: number; title: string; client: string; date: string; total: number; status: Status };
@@ -62,13 +64,13 @@ const allQuotes: Quote[] = Array.from({ length: 87 }, (_, i) => ({
   status: statuses[(i * 3) % statuses.length],
 }));
 
-type Query = { search: string; ordering: string; skip: number; limit: number };
+type Query = { search: string; sorting: DataTableSorting<keyof Quote>; skip: number; limit: number };
 
-function fetchQuotes({ search, ordering, skip, limit }: Query): Promise<DataTablePage & { results: Quote[] }> {
+function fetchQuotes({ search, sorting, skip, limit }: Query): Promise<DataTablePage & { results: Quote[] }> {
   let rows = allQuotes.filter((q) => `${q.title} ${q.client}`.toLowerCase().includes(search.toLowerCase()));
-  if (ordering) {
-    const desc = ordering.startsWith('-');
-    const key = ordering.replace('-', '') as keyof Quote;
+  if (sorting.sort) {
+    const desc = sorting.direction === 'desc';
+    const key = sorting.sort;
     rows = [...rows].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0) * (desc ? -1 : 1));
   }
   return new Promise((resolve) =>
@@ -77,19 +79,19 @@ function fetchQuotes({ search, ordering, skip, limit }: Query): Promise<DataTabl
 }
 
 /** Minimal stand-in for a query hook (TanStack Query, SWR…). */
-function useQuotes({ search, ordering, skip, limit }: Query) {
-  const key = JSON.stringify([search, ordering, skip, limit]);
+function useQuotes({ search, sorting, skip, limit }: Query) {
+  const key = JSON.stringify([search, sorting, skip, limit]);
   // The previous page stays displayed while the next one loads; pending until the result matches the query.
   const [result, setResult] = useState<{ key: string; data: Awaited<ReturnType<typeof fetchQuotes>> }>();
   useEffect(() => {
     let active = true;
-    fetchQuotes({ search, ordering, skip, limit }).then((data) => {
+    fetchQuotes({ search, sorting, skip, limit }).then((data) => {
       if (active) setResult({ key, data });
     });
     return () => {
       active = false;
     };
-  }, [key, search, ordering, skip, limit]);
+  }, [key, search, sorting, skip, limit]);
   return { data: result?.data, isPending: result?.key !== key };
 }
 
@@ -101,17 +103,17 @@ const statusVariant: Record<Status, BadgeProps['variant']> = {
 };
 
 /**
- * Server-side search, sorting and pagination, with loading rows and an empty state. Click a row: it keeps a Flame
- * bar (`showCurrent`). In an app, `search`, `ordering` and `skip` usually live in the URL.
+ * Server-side search, sorting and pagination, with loading rows and an empty state. Click a row: it turns pale Flame
+ * (`showCurrent`) and stays so on the way back from its details. In an app, `search`, `sort`, `direction` and `skip` usually live in the URL.
  */
 export const ServerSide: Story = {
   args: { children: null },
   render: function ServerSideStory() {
     const [search, setSearch] = useState('');
-    const [ordering, setOrdering] = useState('-date');
+    const [sorting, setSorting] = useState<DataTableSorting<keyof Quote>>({ sort: 'date', direction: 'desc' });
     const [skip, setSkip] = useState(0);
     const debouncedSearch = useDebouncedValue(search, 300);
-    const { data, isPending } = useQuotes({ search: debouncedSearch, ordering, skip, limit: 10 });
+    const { data, isPending } = useQuotes({ search: debouncedSearch, sorting, skip, limit: 10 });
     const quotes = data?.results ?? [];
 
     return (
@@ -132,9 +134,9 @@ export const ServerSide: Story = {
         </Panel>
         <Panel className="hx:min-h-0 hx:flex-1 hx:p-0">
           <DataTable
-            ordering={ordering}
-            onOrderingChange={(o) => {
-              setOrdering(o);
+            sorting={sorting}
+            onSortingChange={(next) => {
+              setSorting(next);
               setSkip(0);
             }}
             pagination={data}
@@ -239,4 +241,112 @@ export const Empty: Story = {
       </DataTable>
     </Panel>
   ),
+};
+
+/**
+ * `storageKey`: the widths come back on the next visit (resize a column, then reload the story). They are dropped when
+ * the columns change. `resetDataTableColumnWidths(key)` puts the default widths back, for a “Reset the columns”
+ * command.
+ */
+export const RememberedWidths: Story = {
+  args: { children: null },
+  render: () => (
+    <div className="hx:flex hx:max-w-3xl hx:flex-col hx:items-start hx:gap-3">
+      <Button variant="ghost" size="sm" onClick={() => resetDataTableColumnWidths('story-quotes')}>
+        Reset the columns
+      </Button>
+      <Panel className="hx:h-80 hx:w-full hx:p-0">
+        <DataTable resizable storageKey="story-quotes" columnBorders>
+          <DataTableHeader>
+            <DataTableRow>
+              <DataTableHead>Title</DataTableHead>
+              <DataTableHead>Client</DataTableHead>
+              <DataTableHead align="right">Total incl. VAT (CHF)</DataTableHead>
+            </DataTableRow>
+          </DataTableHeader>
+          <DataTableBody colSpan={3}>
+            {allQuotes.slice(0, 10).map((q) => (
+              <DataTableRow key={q.id}>
+                <DataTableCell className="hx:max-w-80 hx:truncate">{q.title}</DataTableCell>
+                <DataTableCell>{q.client}</DataTableCell>
+                <DataTableCell align="right" className="hx:type-data">
+                  {formatAmount(q.total, { currency: null })}
+                </DataTableCell>
+              </DataTableRow>
+            ))}
+          </DataTableBody>
+        </DataTable>
+      </Panel>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset the columns' }));
+    await expect(window.localStorage.getItem('story-quotes-columns')).toBeNull();
+    const [title] = canvas.getAllByRole('columnheader');
+    const handle = within(title).getByRole('button', { name: 'Resize column' });
+    handle.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() => expect(window.localStorage.getItem('story-quotes-columns')).not.toBeNull());
+    const stored = JSON.parse(window.localStorage.getItem('story-quotes-columns')!);
+    await expect(stored.columns).toBe('Title|Client|Total incl. VAT (CHF)');
+    await expect(stored.widths).toHaveLength(3);
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset the columns' }));
+    await expect(window.localStorage.getItem('story-quotes-columns')).toBeNull();
+    await waitFor(() => expect(canvasElement.querySelector('colgroup')).toBeNull());
+  },
+};
+
+/**
+ * Drag the right edge of a title, or double-click it to fit the content. With the keyboard, focus it and press the left
+ * and right arrows, or Enter to fit. Long values are truncated.
+ * `columnBorders` shows where the columns meet.
+ */
+export const Resizable: Story = {
+  args: { children: null },
+  render: () => (
+    <Panel className="hx:h-80 hx:max-w-3xl hx:p-0">
+      <DataTable resizable columnBorders>
+        <DataTableHeader>
+          <DataTableRow>
+            <DataTableSortableHead field="title">Title</DataTableSortableHead>
+            <DataTableHead>Client</DataTableHead>
+            <DataTableHead align="right">Total incl. VAT (CHF)</DataTableHead>
+          </DataTableRow>
+        </DataTableHeader>
+        <DataTableBody colSpan={3}>
+          {allQuotes.slice(0, 10).map((q) => (
+            <DataTableRow key={q.id}>
+              <DataTableCell className="hx:max-w-80 hx:truncate">{q.title}</DataTableCell>
+              <DataTableCell>{q.client}</DataTableCell>
+              <DataTableCell align="right" className="hx:type-data">
+                {formatAmount(q.total, { currency: null })}
+              </DataTableCell>
+            </DataTableRow>
+          ))}
+        </DataTableBody>
+      </DataTable>
+    </Panel>
+  ),
+  play: async ({ canvasElement }) => {
+    const [title, client] = within(canvasElement).getAllByRole('columnheader');
+    const handle = within(title).getByRole('button', { name: 'Resize column' });
+
+    const titleWidth = title.offsetWidth;
+    const clientWidth = client.offsetWidth;
+    const { right, top } = handle.getBoundingClientRect();
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: handle, coords: { clientX: right, clientY: top } },
+      { target: handle, coords: { clientX: right + 200, clientY: top } },
+      { keys: '[/MouseLeft]', target: handle },
+    ]);
+    await expect(title.offsetWidth).toBeGreaterThan(titleWidth + 180);
+    await expect(Math.abs(client.offsetWidth - clientWidth)).toBeLessThan(5);
+    await expect(title).toHaveAttribute('aria-sort', 'none');
+
+    const draggedWidth = title.offsetWidth;
+    handle.focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(title.offsetWidth).toBeLessThan(draggedWidth);
+  },
 };

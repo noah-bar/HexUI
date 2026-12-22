@@ -39,8 +39,8 @@ export const sheetPopupClassName = [
   'hx:transition-transform hx:duration-300 hx:ease-[cubic-bezier(0.1,0.9,0.2,1)] hx:motion-reduce:transition-none',
   'hx:data-starting-style:translate-y-full hx:data-ending-style:translate-y-full',
   'hx:data-ending-style:duration-200 hx:data-ending-style:ease-[cubic-bezier(0.9,0.1,1,0.2)]',
-  // Rows tall enough for a finger; 16px text in a search field, so iOS does not zoom on focus.
-  'hx:[&_[role=option]]:min-h-11 hx:[&_[role^=menuitem]]:min-h-11 hx:[&_input]:text-[16px]',
+  // Rows tall enough for a finger.
+  'hx:[&_[role=option]]:min-h-11 hx:[&_[role^=menuitem]]:min-h-11',
 ].join(' ');
 
 export function SheetPopupTitle({ children }: { children: ReactNode }) {

@@ -22,6 +22,7 @@ import { SafeArea } from '../safe-area/SafeArea';
 import { Sheet, SheetContent, SheetTitle } from '../sheet/Sheet';
 import { Skeleton } from '../skeleton/Skeleton';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../tooltip/Tooltip';
+import { SidebarResizer, SidebarWidthContext } from './SidebarResizer';
 
 type SidebarContextValue = {
   state: 'expanded' | 'collapsed';
@@ -47,18 +48,35 @@ export type SidebarProviderProps = ComponentProps<'div'> & {
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Key under which the expanded or collapsed state is saved in localStorage, so it survives a reload. */
+  /** Key under which the expanded or collapsed state is saved in localStorage, and the width under `<key>-width`. */
   storageKey?: string;
 };
 
-function readStoredOpen(storageKey: string | undefined, fallback: boolean) {
-  if (!storageKey || typeof window === 'undefined') return fallback;
+function readStored(key: string | undefined) {
+  if (!key || typeof window === 'undefined') return null;
   try {
-    const value = window.localStorage.getItem(storageKey);
-    return value === null ? fallback : value === 'true';
+    return window.localStorage.getItem(key);
   } catch {
-    return fallback;
+    return null;
   }
+}
+
+function writeStored(key: string, value: string | null) {
+  try {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
+  } catch {
+    // Storage blocked (private mode, quota): the state just won't survive a reload.
+  }
+}
+
+function readStoredOpen(storageKey: string | undefined, fallback: boolean) {
+  const value = readStored(storageKey);
+  return value === null ? fallback : value === 'true';
+}
+
+function readStoredWidth(storageKey: string | undefined) {
+  return Number(readStored(storageKey && `${storageKey}-width`)) || null;
 }
 
 export function SidebarProvider({
@@ -91,17 +109,21 @@ export function SidebarProvider({
   const setOpen = useCallback(
     (value: boolean) => {
       if (openProp === undefined) setUncontrolledOpen(value);
-      if (storageKey) {
-        try {
-          window.localStorage.setItem(storageKey, String(value));
-        } catch {
-          // Storage blocked (private mode, quota): the state just won't survive a reload.
-        }
-      }
+      if (storageKey) writeStored(storageKey, String(value));
       onOpenChange?.(value);
     },
     [openProp, onOpenChange, storageKey],
   );
+
+  const [width, setWidthState] = useState(() => readStoredWidth(storageKey));
+  const setWidth = useCallback(
+    (value: number | null) => {
+      setWidthState(value);
+      if (storageKey) writeStored(`${storageKey}-width`, value === null ? null : String(value));
+    },
+    [storageKey],
+  );
+  const widthValue = useMemo(() => ({ width, setWidth }), [width, setWidth]);
 
   const toggleSidebar = useCallback(() => {
     if (isMobile) setOpenMobile((value) => !value);
@@ -137,6 +159,8 @@ export function SidebarProvider({
                 '--hx-sidebar-width-icon': '3rem',
                 '--hx-sidebar-width-mobile': 'min(calc(100vw - 3rem), 24rem)',
                 ...style,
+                // Never more than half the window, also when it shrinks after the resize.
+                ...(width !== null && { '--hx-sidebar-width': `min(${width}px, 50vw)` }),
               } as CSSProperties
             }
             {...props}
@@ -146,7 +170,9 @@ export function SidebarProvider({
               aria-hidden="true"
               className="hx:pointer-events-none hx:invisible hx:fixed hx:inset-0"
             />
-            <div className="hx:flex hx:flex-1">{children}</div>
+            <SidebarWidthContext value={widthValue}>
+              <div className="hx:flex hx:flex-1">{children}</div>
+            </SidebarWidthContext>
           </SafeArea>
         </TooltipProvider>
       </SidebarPortalContext>
@@ -173,6 +199,12 @@ export type SidebarProps = ComponentProps<'div'> & {
   side?: 'left' | 'right';
   collapsible?: 'offcanvas' | 'icon' | 'none';
   mobileTitle?: string;
+  /**
+   * The user changes its width from its edge: by dragging, with the arrow keys, and back to the default width with a
+   * double-click or Enter. Replaces the `SidebarRail`, on the same edge.
+   */
+  resizable?: boolean;
+  resizeLabel?: string;
 };
 
 /**
@@ -183,14 +215,19 @@ export function Sidebar({
   side = 'left',
   collapsible = 'offcanvas',
   mobileTitle = 'Navigation',
+  resizable = false,
+  resizeLabel = 'Resize sidebar',
   className,
   children,
   ...props
 }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
   const portalContainer = useContext(SidebarPortalContext);
+  const [isResizing, setIsResizing] = useState(false);
+  const resizer = resizable && <SidebarResizer side={side} label={resizeLabel} onResizingChange={setIsResizing} />;
   const panelClassName = cn(
-    'hx:flex hx:size-full hx:flex-col hx:rounded-md hx:border hx:border-border hx:bg-surface hx:shadow-e1',
+    // As a Panel: its edge is the ring of e1; the transparent border only shows in Windows high contrast mode.
+    'hx:flex hx:size-full hx:flex-col hx:rounded-md hx:border hx:border-transparent hx:bg-surface hx:shadow-e1',
     className,
   );
 
@@ -199,10 +236,11 @@ export function Sidebar({
       <div
         data-sidebar="sidebar"
         data-side={side}
-        className="hx:group/sidebar hx:w-[calc(var(--hx-sidebar-width)+1rem)] hx:shrink-0 hx:p-2"
+        className="hx:group/sidebar hx:relative hx:w-[calc(var(--hx-sidebar-width)+1rem)] hx:shrink-0 hx:p-2"
         {...props}
       >
         <div className={panelClassName}>{children}</div>
+        {resizer}
       </div>
     );
   }
@@ -252,6 +290,8 @@ export function Sidebar({
           : iconOnly
             ? 'hx:w-[calc(var(--hx-sidebar-width-icon)+1rem)]'
             : 'hx:w-[calc(var(--hx-sidebar-width)+1rem)]',
+        // The edge must follow the pointer without delay.
+        isResizing && 'hx:transition-none',
       )}
     >
       <div
@@ -263,11 +303,13 @@ export function Sidebar({
           iconOnly ? 'hx:w-full' : 'hx:w-[calc(var(--hx-sidebar-width)+1rem)]',
           hidden && (side === 'left' ? 'hx:-translate-x-full' : 'hx:translate-x-full'),
           'hx:p-2',
+          isResizing && 'hx:transition-none',
         )}
       >
         <div data-sidebar="sidebar" className={panelClassName} {...props}>
           {children}
         </div>
+        {!collapsed && resizer}
       </div>
     </div>
   );
@@ -376,8 +418,8 @@ export function SidebarBrand({ className, render, ...props }: useRender.Componen
     props: {
       ...props,
       className: cn(
-        'hx:flex hx:h-10 hx:min-w-0 hx:items-center hx:gap-2 hx:rounded-button hx:px-2 hx:text-body hx:font-semibold hx:whitespace-nowrap hx:text-fg hx:no-underline',
-        'hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:focus-ring',
+        'hx:flex hx:h-10 hx:min-w-0 hx:items-center hx:gap-2 hx:rounded-button hx:px-2 hx:text-body hx:font-semibold hx:whitespace-nowrap hx:text-fg hx:no-underline hx:cursor-default',
+        'hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:focus-ring',
         'hx:[&_img]:size-6 hx:[&_img]:shrink-0 hx:[&_svg]:size-6 hx:[&_svg]:shrink-0 hx:[&>span]:truncate',
         // Folded to icons, the sidebar is 48px wide: the logo alone, centered.
         'hx:group-data-[collapsible=icon]/sidebar:px-1 hx:group-data-[collapsible=icon]/sidebar:[&>span]:hidden',
@@ -431,8 +473,8 @@ export function SidebarGroupLabel({ className, render, ...props }: useRender.Com
       'data-sidebar': 'group-label',
       ...props,
       className: cn(
-        // Section heading: the label style (12px uppercase) above the items.
-        'hx:flex hx:h-7 hx:shrink-0 hx:items-center hx:rounded-xs hx:px-3 hx:type-label hx:text-fg-muted hx:outline-none',
+        // Section heading, as in hex-desk (the user's choice): small semibold gray text, in sentence case.
+        'hx:flex hx:h-7 hx:shrink-0 hx:items-center hx:rounded-xs hx:px-3 hx:text-12 hx:font-semibold hx:text-fg-muted hx:outline-none',
         'hx:transition-[margin,opacity] hx:duration-200 hx:ease-linear hx:focus-ring',
         'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0',
         'hx:group-data-[collapsible=icon]/sidebar:-mt-7 hx:group-data-[collapsible=icon]/sidebar:opacity-0',
@@ -479,17 +521,19 @@ const selectedMenuItemClassName =
 export const sidebarMenuButtonVariants = cva(
   [
     'hx:relative hx:flex hx:w-full hx:items-center hx:gap-3 hx:overflow-hidden hx:rounded-xs hx:px-3 hx:text-left hx:text-fg',
-    'hx:no-underline hx:outline-none hx:cursor-pointer hx:select-none',
+    'hx:no-underline hx:outline-none hx:select-none hx:cursor-default',
     'hx:transition-[width,height,padding,background-color] hx:duration-100 hx:ease-linear',
-    'hx:hover:bg-surface-hover hx:active:bg-surface-pressed hx:focus-ring',
+    'hx:hover:bg-fill-hover hx:active:bg-fill-pressed hx:focus-ring',
     'hx:disabled:pointer-events-none hx:disabled:text-fg-disabled hx:aria-disabled:pointer-events-none hx:aria-disabled:text-fg-disabled',
     selectedMenuItemClassName,
     'hx:before:absolute hx:before:inset-y-2 hx:before:left-0 hx:before:w-[3px]',
     'hx:data-active:before:bg-accent',
-    'hx:[&>svg]:size-[18px] hx:[&>svg]:shrink-0 hx:[&>span]:min-w-0 hx:[&>span]:truncate',
+    // Icons in Flame, as in hex-desk; gray when the item is disabled.
+    'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0 hx:[&>svg]:text-primary-soft-fg hx:[&>span]:min-w-0 hx:[&>span]:truncate',
+    'hx:disabled:[&>svg]:text-fg-disabled hx:aria-disabled:[&>svg]:text-fg-disabled',
     'hx:group-has-data-[sidebar=menu-action]/menu-item:pr-8 hx:group-has-data-[sidebar=menu-badge]/menu-item:pr-10',
-    // Collapsed to icons: a 32px wide cell, the 18px icon centered in it.
-    'hx:group-data-[collapsible=icon]/sidebar:w-8! hx:group-data-[collapsible=icon]/sidebar:px-[7px]!',
+    // Collapsed to icons: a 32px wide cell, the 16px icon centered in it.
+    'hx:group-data-[collapsible=icon]/sidebar:w-8! hx:group-data-[collapsible=icon]/sidebar:px-2!',
   ],
   {
     variants: {
@@ -546,8 +590,8 @@ export function SidebarMenuButton({
 }
 
 const actionClassName = [
-  'hx:absolute hx:flex hx:size-6 hx:items-center hx:justify-center hx:rounded-xs hx:text-fg-muted hx:cursor-pointer hx:outline-none',
-  'hx:transition-[opacity,background-color] hx:hover:bg-surface-pressed hx:hover:text-fg hx:focus-ring',
+  'hx:absolute hx:flex hx:size-6 hx:items-center hx:justify-center hx:rounded-xs hx:text-fg-muted hx:outline-none',
+  'hx:transition-[opacity,background-color] hx:hover:bg-fill-pressed hx:hover:text-fg hx:focus-ring',
   'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0',
   'hx:after:absolute hx:after:-inset-2 hx:md:after:hidden',
   'hx:group-data-[collapsible=icon]/sidebar:hidden',
@@ -657,11 +701,12 @@ export function SidebarMenuSubButton({
       'aria-current': isActive ? ('page' as const) : undefined,
       ...props,
       className: cn(
-        'hx:relative hx:flex hx:h-8 hx:min-w-0 hx:items-center hx:gap-2 hx:overflow-hidden hx:rounded-xs hx:px-3 hx:text-fg-muted hx:no-underline hx:outline-none',
-        'hx:cursor-pointer hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:hover:text-fg hx:active:bg-surface-pressed',
+        'hx:relative hx:flex hx:h-8 hx:min-w-0 hx:items-center hx:gap-2 hx:overflow-hidden hx:rounded-xs hx:px-3 hx:text-fg-muted hx:no-underline hx:outline-none hx:cursor-default',
+        'hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:hover:text-fg hx:active:bg-fill-pressed',
         'hx:focus-ring hx:aria-disabled:pointer-events-none hx:aria-disabled:text-fg-disabled',
         selectedMenuItemClassName,
-        'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0 hx:[&>span]:truncate',
+        'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0 hx:[&>svg]:text-primary-soft-fg hx:aria-disabled:[&>svg]:text-fg-disabled',
+        'hx:[&>span]:truncate',
         size === 'sm' ? 'hx:text-13' : 'hx:text-14',
         className,
       ),
@@ -686,7 +731,8 @@ export function SidebarMenuCollapsibleTrigger({ children, className, ...props }:
       render={
         <SidebarMenuButton className={cn('hx:group/collapsible-trigger', className as string | undefined)} {...props}>
           {children}
-          <ChevronRightIcon className="hx:ml-auto hx:transition-transform hx:duration-200 hx:group-data-panel-open/collapsible-trigger:rotate-90" />
+          {/* The chevron is not an icon of the item: it stays gray. */}
+          <ChevronRightIcon className="hx:ml-auto hx:text-fg-secondary! hx:transition-transform hx:duration-200 hx:group-data-panel-open/collapsible-trigger:rotate-90" />
         </SidebarMenuButton>
       }
     />

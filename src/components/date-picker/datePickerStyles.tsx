@@ -36,7 +36,7 @@ export function PickerCalendarButton({ className, ...props }: ComponentProps<'bu
       type="button"
       className={cn(
         inputGroupButtonClassName,
-        'hx:data-popup-open:bg-surface-hover hx:data-popup-open:text-fg',
+        'hx:data-popup-open:bg-fill-hover hx:data-popup-open:text-fg',
         className,
       )}
       {...props}

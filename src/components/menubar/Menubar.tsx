@@ -52,11 +52,11 @@ export function MenubarTrigger({ className, ...props }: ComponentProps<typeof Ba
     <BaseMenu.Trigger
       className={mergeClassName(
         [
-          'hx:flex hx:h-8 hx:items-center hx:rounded-button hx:px-3 hx:cursor-pointer hx:select-none',
+          'hx:flex hx:h-8 hx:items-center hx:rounded-button hx:px-3 hx:select-none',
           'hx:text-14 hx:font-medium hx:text-fg hx:outline-none',
-          'hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:active:bg-surface-pressed',
+          'hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:active:bg-fill-pressed',
           'hx:focus-visible:shadow-focus',
-          'hx:data-popup-open:bg-surface-pressed',
+          'hx:data-popup-open:bg-fill-pressed',
           'hx:data-disabled:pointer-events-none hx:data-disabled:text-fg-disabled',
         ].join(' '),
         className,

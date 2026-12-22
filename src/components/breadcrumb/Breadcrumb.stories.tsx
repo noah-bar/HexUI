@@ -56,7 +56,7 @@ export const Collapsed: Story = {
           <Menu>
             <MenuTrigger
               aria-label="Show 2 more levels"
-              className="hx:rounded-xs hx:px-1 hx:text-fg-muted hx:cursor-pointer hx:hover:text-fg hx:focus-ring"
+              className="hx:rounded-xs hx:px-1 hx:text-fg-muted hx:hover:text-fg hx:focus-ring"
             >
               <BreadcrumbEllipsis />
             </MenuTrigger>

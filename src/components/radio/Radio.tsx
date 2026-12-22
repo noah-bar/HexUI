@@ -29,7 +29,7 @@ export function Radio({ className, ...props }: RadioProps) {
   return (
     <BaseRadio.Root
       className={mergeClassName(
-        'hx:group hx:inline-flex hx:size-4 hx:shrink-0 hx:align-middle hx:cursor-pointer hx:outline-2 hx:outline-transparent hx:data-disabled:cursor-not-allowed',
+        'hx:group hx:inline-flex hx:size-4 hx:shrink-0 hx:align-middle hx:outline-2 hx:outline-transparent hx:data-disabled:cursor-not-allowed',
         className,
       )}
       {...props}

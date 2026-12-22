@@ -195,7 +195,7 @@ export const Complete: Story = {
   },
 };
 
-/** `current`: the row whose details were opened last keeps a Flame bar on its left edge. */
+/** `current`: the row whose details were opened last stays pale Flame. */
 export const CurrentRow: Story = {
   render: (args) => (
     <Panel className="hx:max-w-3xl hx:p-0">
@@ -226,6 +226,12 @@ export const CurrentRow: Story = {
 /** `density="compact"` for dense back-office screens. */
 export const Compact: Story = {
   args: { density: 'compact' },
+  render: Default.render,
+};
+
+/** `striped={false}`: plain rows, for a table of fields in a form, where the fields already mark each row. */
+export const Unstriped: Story = {
+  args: { striped: false },
   render: Default.render,
 };
 

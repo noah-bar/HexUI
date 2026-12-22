@@ -38,7 +38,7 @@ export function MenuTrigger<Payload>({ variant, className, ...props }: MenuTrigg
     <BaseMenu.Trigger
       data-variant="ghost"
       className={mergeClassName(
-        'hx:field hx:h-8 hx:w-auto hx:cursor-pointer hx:gap-2 hx:px-3 hx:text-13 hx:whitespace-nowrap',
+        'hx:field hx:h-8 hx:w-auto hx:gap-2 hx:px-3 hx:text-13 hx:whitespace-nowrap',
         className,
       )}
       {...props}
@@ -131,6 +131,11 @@ export function MenuItem({ className, variant = 'default', ...props }: MenuItemP
   );
 }
 
+/** An item that is a link: pass the link element in `render`, such as a router `<Link to="…" />`. */
+export function MenuLinkItem({ className, ...props }: ComponentProps<typeof BaseMenu.LinkItem>) {
+  return <BaseMenu.LinkItem className={mergeClassName(itemClassName, className)} {...props} />;
+}
+
 export function MenuCheckboxItem({ className, children, ...props }: ComponentProps<typeof BaseMenu.CheckboxItem>) {
   return (
     <BaseMenu.CheckboxItem className={mergeClassName(cn(itemClassName, 'hx:relative hx:ps-8'), className)} {...props}>
@@ -155,7 +160,7 @@ export function MenuRadioItem({ className, children, ...props }: ComponentProps<
 export function MenuSubTrigger({ className, children, ...props }: ComponentProps<typeof BaseMenu.SubmenuTrigger>) {
   return (
     <BaseMenu.SubmenuTrigger
-      className={mergeClassName(cn(itemClassName, 'hx:data-popup-open:bg-surface-hover'), className)}
+      className={mergeClassName(cn(itemClassName, 'hx:data-popup-open:bg-fill-hover'), className)}
       {...props}
     >
       {children}

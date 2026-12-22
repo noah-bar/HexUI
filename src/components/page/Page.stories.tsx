@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Pencil, Plus, Save, Search, Trash2, X } from 'lucide-react';
+import { House, Pencil, Plus, Save, Search, Trash2, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { expect, within } from 'storybook/test';
 import {
@@ -84,7 +84,10 @@ function Crumbs({ children }: { children: ReactNode }) {
   );
 }
 
-/** A list: breadcrumb, title, then the ghost search and create action in the header; the table fills the height. */
+/**
+ * A list: the breadcrumb is the title (the heading stays for screen readers), then the ghost search and create action
+ * in the header; the table fills the height.
+ */
 export const List: Story = {
   render: () => (
     <Shell>
@@ -93,7 +96,9 @@ export const List: Story = {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbLink href="#">Home</BreadcrumbLink>
+                <BreadcrumbLink href="#" aria-label="Home">
+                  <House className="hx:size-4" />
+                </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
@@ -101,7 +106,7 @@ export const List: Story = {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-          <PageHeaderHeading>
+          <PageHeaderHeading className="hx:sr-only">
             <PageHeaderTitle>Clients</PageHeaderTitle>
           </PageHeaderHeading>
           <PageHeaderActions aria-label="Clients">

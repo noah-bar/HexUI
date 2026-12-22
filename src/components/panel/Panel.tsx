@@ -20,6 +20,6 @@ export function Panel({ className, render, ...props }: PanelProps) {
   return useRender({
     defaultTagName: 'div',
     render,
-    props: { ...props, className: mergeClassName(panelClassName, className) },
+    props: { 'data-hx-panel': '', ...props, className: mergeClassName(panelClassName, className) },
   });
 }

@@ -27,7 +27,7 @@ export function Command({ className, children, ...props }: CommandProps) {
   );
 }
 
-/** The search field at the top, under a rule; 16px text on phones so iOS does not zoom. */
+/** The search field at the top, under a rule. */
 export function CommandInput({
   className,
   ...props
@@ -38,7 +38,7 @@ export function CommandInput({
     >
       <SearchIcon className="hx:text-fg-muted" />
       <BaseAutocomplete.Input
-        className="hx:h-12 hx:min-w-0 hx:flex-1 hx:bg-transparent hx:text-[15px] hx:text-fg hx:outline-none hx:placeholder:text-fg-placeholder hx:max-sm:text-[16px]"
+        className="hx:h-12 hx:min-w-0 hx:flex-1 hx:bg-transparent hx:text-[15px] hx:text-fg hx:outline-none hx:placeholder:text-fg-placeholder"
         {...props}
       />
     </BaseAutocomplete.InputGroup>
@@ -74,7 +74,7 @@ export function CommandGroupLabel({ className, ...props }: ComponentProps<typeof
 export function CommandItem({ className, ...props }: ComponentProps<typeof BaseAutocomplete.Item>) {
   return (
     <BaseAutocomplete.Item
-      className={mergeClassName(cn(itemClassName, 'hx:cursor-pointer hx:[&_svg]:text-fg-muted'), className)}
+      className={mergeClassName(cn(itemClassName, 'hx:[&_svg]:text-fg-muted'), className)}
       {...props}
     />
   );

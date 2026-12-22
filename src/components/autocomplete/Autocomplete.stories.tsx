@@ -122,6 +122,8 @@ export const Default: Story = {
     ).toEqual(['Delémont', 'Monthey', 'Montreux', 'Morges']); // matches anywhere in the name
     await userEvent.click(within(list).getByRole('option', { name: 'Morges' }));
     await waitFor(() => expect(input).toHaveValue('Morges'));
+    // Picking closes the list: wait for it to go, or axe would check it halfway.
+    await waitFor(() => expect(body.queryByRole('listbox')).not.toBeInTheDocument());
   },
 };
 

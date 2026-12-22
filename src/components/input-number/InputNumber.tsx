@@ -73,9 +73,9 @@ export function InputNumber({
   const value = isControlled ? valueProp : uncontrolledValue;
   const fractionDigits = Number.isFinite(decimalPlaces) ? Math.max(0, Math.trunc(decimalPlaces)) : 0;
   const stepperClassName = cn(
-    'hx:flex hx:h-full hx:shrink-0 hx:items-center hx:justify-center hx:text-fg-muted hx:cursor-pointer hx:outline-none',
-    'hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:hover:text-fg hx:active:bg-surface-pressed',
-    'hx:focus-visible:bg-surface-hover hx:focus-visible:text-fg',
+    'hx:flex hx:h-full hx:shrink-0 hx:items-center hx:justify-center hx:text-fg-muted hx:outline-none',
+    'hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:hover:text-fg hx:active:bg-fill-pressed',
+    'hx:focus-visible:bg-fill-hover hx:focus-visible:text-fg',
     'hx:data-disabled:pointer-events-none hx:data-disabled:text-fg-disabled',
     stepperWidths[size],
   );

@@ -266,11 +266,11 @@ export function Calendar(props: CalendarProps) {
                             onFocus={() => setFocused(date)}
                             className={cn(
                               'hx:relative hx:flex hx:size-9 hx:items-center hx:justify-center hx:rounded-xs hx:type-data hx:text-13',
-                              'hx:cursor-pointer hx:outline-none hx:transition-colors hx:duration-100',
+                              'hx:outline-none hx:transition-colors hx:duration-100',
                               'hx:focus-visible:outline-2 hx:focus-visible:-outline-offset-2 hx:focus-visible:outline-(--hx-focus-color)',
                               isSelected
                                 ? 'hx:bg-primary hx:font-semibold hx:text-primary-fg hx:focus-visible:outline-offset-2'
-                                : 'hx:hover:bg-surface-hover',
+                                : 'hx:hover:bg-fill-hover',
                               inRange && 'hx:hover:bg-primary-soft-hover',
                               date === today &&
                                 !isSelected &&

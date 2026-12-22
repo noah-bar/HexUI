@@ -14,7 +14,7 @@ export function Switch({ className, ...props }: SwitchProps) {
       className={mergeClassName(
         [
           // The 1px border is always there, so turning it Flame never shifts the thumb.
-          'hx:group hx:relative hx:inline-flex hx:h-5 hx:w-10 hx:shrink-0 hx:items-center hx:rounded-pill hx:px-0.5 hx:cursor-pointer',
+          'hx:group hx:relative hx:inline-flex hx:h-5 hx:w-10 hx:shrink-0 hx:items-center hx:rounded-pill hx:px-0.5',
           'hx:border hx:border-field-border hx:bg-field hx:hover:border-field-border-hover',
           'hx:transition-[background-color,border-color] hx:duration-100 hx:focus-ring',
           'hx:data-checked:border-primary hx:data-checked:bg-primary hx:data-checked:hover:border-primary',

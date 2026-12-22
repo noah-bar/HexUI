@@ -19,7 +19,7 @@ export const Default: Story = {
   render: () => (
     <Panel className="hx:max-w-md hx:p-4">
       <Collapsible className="hx:gap-3">
-        <CollapsibleTrigger className="hx:-mx-1 hx:flex hx:w-fit hx:items-center hx:gap-1.5 hx:rounded-xs hx:px-1 hx:text-14 hx:font-medium hx:text-link hx:cursor-pointer hx:focus-ring">
+        <CollapsibleTrigger className="hx:-mx-1 hx:flex hx:w-fit hx:items-center hx:gap-1.5 hx:rounded-xs hx:px-1 hx:text-14 hx:font-medium hx:text-link hx:focus-ring">
           More options
           <CollapsibleChevron />
         </CollapsibleTrigger>

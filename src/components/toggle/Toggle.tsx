@@ -8,7 +8,7 @@ import { buttonGroupVariants } from '../button-group/ButtonGroup';
 export const toggleVariants = cva(
   [
     'hx:inline-flex hx:shrink-0 hx:items-center hx:justify-center hx:gap-2 hx:whitespace-nowrap hx:select-none',
-    'hx:rounded-button hx:border hx:font-medium hx:text-fg hx:cursor-pointer',
+    'hx:rounded-button hx:border hx:font-medium hx:text-fg',
     'hx:transition-[background-color,border-color,color] hx:duration-100 hx:ease-out',
     'hx:outline-2 hx:outline-offset-2 hx:outline-transparent hx:focus-visible:shadow-focus',
     // Pressed: a pale Flame fill, a Flame edge and Flame 700 text.
@@ -21,7 +21,7 @@ export const toggleVariants = cva(
     variants: {
       variant: {
         outline: 'hx:border-border-strong hx:bg-surface hx:hover:bg-surface-hover hx:active:bg-surface-pressed',
-        subtle: 'hx:border-transparent hx:hover:bg-surface-hover hx:active:bg-surface-pressed',
+        subtle: 'hx:border-transparent hx:hover:bg-fill-hover hx:active:bg-fill-pressed',
       },
       size: {
         sm: 'hx:h-8 hx:min-w-8 hx:px-2.5 hx:text-13 hx:[&_svg]:size-3.5',

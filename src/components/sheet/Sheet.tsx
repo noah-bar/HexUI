@@ -141,8 +141,8 @@ export function SheetCloseButton({
       className={mergeClassName(
         [
           'hx:absolute hx:top-5 hx:right-5 hx:inline-flex hx:size-8 hx:items-center hx:justify-center hx:rounded-button',
-          'hx:cursor-pointer hx:text-fg-secondary hx:transition-colors hx:duration-100',
-          'hx:hover:bg-surface-hover hx:hover:text-fg hx:active:bg-surface-pressed hx:focus-ring',
+          'hx:text-fg-secondary hx:transition-colors hx:duration-100',
+          'hx:hover:bg-fill-hover hx:hover:text-fg hx:active:bg-fill-pressed hx:focus-ring',
           'hx:data-disabled:pointer-events-none hx:data-disabled:text-fg-disabled',
         ].join(' '),
         className,

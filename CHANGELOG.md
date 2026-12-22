@@ -5,6 +5,57 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
+### Added
+
+- `FilterMenu`: a filter of a list in its toolbar, with a fixed width; pale Flame with its value while it filters, and
+  a × that removes it. From 9 options, a search field at the top of its list (`searchable`, `searchPlaceholder`,
+  `emptyLabel`).
+- `ActionBar` and `ActionBarAction`: the commands for the checked rows of a list, floating at the bottom of the
+  screen.
+- `OverflowActions`, `OverflowAction` and `OverflowSeparator`: toolbar commands written once, ghost buttons on a wide
+  screen and a `…` menu on a phone, opened as a sheet from the bottom. `pinned` keeps a command as a button on a
+  phone, `triggerText` writes a word beside the dots.
+- `MenuLinkItem`: a menu item that is a link.
+- `DataTable` `resizable`: the user resizes a column from the right edge of its title, by dragging or with the arrow
+  keys, and fits it to its content with a double-click or Enter. `resizeLabel` names the handles. `storageKey` keeps
+  the widths across visits, dropped when the columns change; `resetDataTableColumnWidths` restores the defaults.
+- `DataTable` `columnBorders`: vertical lines between the columns. Off by default.
+- `Table` and `DataTable` `striped`: `false` turns off the alternating row colors, for a table of fields in a form.
+- `Sidebar` `resizable`: the user resizes the sidebar from its edge, by dragging or with the arrow keys, and returns to
+  the default width with a double-click or Enter. `SidebarProvider` `storageKey` also saves the width. `resizeLabel`
+  names the handle. Off by default.
+- `preventInputZoom()`: on iOS only, stops the zoom into a focused field whose text is under 16px, while still letting
+  the user pinch to zoom.
+- Fill tokens for hovers on transparent backgrounds: `--hx-fill-hover` and `--hx-fill-pressed`.
+
+### Changed
+
+- **Breaking.** `DataTable` sorts by column and direction: `sorting={{ sort, direction }}` and `onSortingChange`
+  (`DataTableSorting`, generic over the field names) replace the Django-style `ordering` string and
+  `onOrderingChange`, and `nextSorting` replaces `nextOrdering`.
+- Tables follow hex-desk: alternating row colors instead of lines between rows, rows with rounded ends, a quiet veil
+  under the pointer, a header without a band. A row with an `onClick` opens with Tab and Enter too.
+- Table rows: a checked row (`selected`) is all Flame with white text, icons and status dots; badges keep their
+  colors. The row opened last (`current`, `showCurrent`) is pale Flame, and the table scrolls to it on the way back.
+- `DataTable`: a line under the last row, and `emptyText` centered in the whole visible area below the header.
+- `Pagination`, and so `DataTable`: on mobile, `page / totalPages` between the arrows replaces the page numbers.
+- `Page` on mobile: 8px from the edges and 8px between cards.
+- Text fields keep the interface's text size on phones; call `preventInputZoom()` instead of enlarging them.
+- Pointer: the arrow on buttons, rows, tabs and menu items, as on macOS; the hand only on text links.
+- `Sidebar`: menu icons in Flame at 16px, group titles in sentence case as small semibold text, and its edge drawn
+  like a `Panel`'s.
+- Menus, popovers and dialogs get a hairline outline in the light theme.
+- Theme: stronger subtle tints and borders for low-quality screens, lighter muted text in dark, secondary text as the
+  lightest color in tables, a lighter stripe in light.
+
+### Fixed
+
+- `DataTable`: the line under the header shows in Safari and other WebKit browsers.
+- `Combobox` and `Autocomplete` stories wait for their list to close before the accessibility check, which failed now
+  and then under load.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
@@ -141,6 +192,7 @@ hex-ui replaces HexUI_v1, archived under the `archive/v1` tag; versions 0.x belo
 - Text fields are 16px on touch screens inside `.hx-app`, so iOS no longer zooms into a field when it gets focus.
 - Date and time fields on iOS lose their native look inside `.hx-app`, so they keep the field's size and left-aligned value.
 
-[Unreleased]: https://github.com/noah-bar/HexUI/compare/v1.1.0...develop
+[Unreleased]: https://github.com/noah-bar/HexUI/compare/v2.0.0...develop
+[2.0.0]: https://github.com/noah-bar/HexUI/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/noah-bar/HexUI/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/noah-bar/HexUI/releases/tag/v1.0.0

@@ -49,6 +49,15 @@ export function PlusIcon(props: IconProps) {
   );
 }
 
+/** Three dots: more commands. */
+export function EllipsisIcon(props: IconProps) {
+  return (
+    <Icon strokeWidth="2.5" {...props}>
+      <path d="M5.25 12h.01M12 12h.01M18.75 12h.01" />
+    </Icon>
+  );
+}
+
 /** Two carets; the one that does not apply to the current sort direction fades. */
 export function SortIcon({ direction, ...props }: IconProps & { direction: 'ascending' | 'descending' | 'none' }) {
   return (

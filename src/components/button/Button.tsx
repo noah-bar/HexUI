@@ -9,7 +9,8 @@ export const buttonVariants = cva(
     'hx:inline-flex hx:shrink-0 hx:items-center hx:justify-center hx:gap-2 hx:whitespace-nowrap hx:select-none',
     // Every variant has a 1px border (transparent when unseen), so all sizes line up and
     // filled buttons keep a visible frame in Windows high contrast mode.
-    'hx:rounded-button hx:border hx:border-transparent hx:cursor-pointer',
+    // The arrow, even rendered as a link: it looks like a button.
+    'hx:cursor-default hx:rounded-button hx:border hx:border-transparent',
     'hx:transition-[background-color,border-color,color,scale] hx:duration-100 hx:ease-out',
     // Pressed: the button gives way a little (97%), and a filled one goes back from its hover shade to its base color.
     'hx:active:scale-[0.97]',
@@ -44,7 +45,7 @@ export const buttonVariants = cva(
         /** Cancel, bar actions. */
         ghost: [
           'hx:bg-transparent hx:font-medium hx:text-fg-secondary hx:dark:text-fg',
-          'hx:hover:bg-surface-hover hx:active:bg-surface-pressed hx:data-popup-open:bg-surface-hover',
+          'hx:hover:bg-fill-hover hx:active:bg-fill-pressed hx:data-popup-open:bg-fill-hover',
         ],
         /**
          * The main action of a command bar (`PageHeaderActions`), among `ghost` buttons; repeated actions (one per row,
