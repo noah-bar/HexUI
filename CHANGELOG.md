@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- Panels, the detail view, the sidebar and the menubar lose their shadow and keep only their hairline border.
+- `Page` on mobile: 12px between cards instead of 8px, the edges still 8px.
+
 ## [1.2.0] - 2026-12-22
 
 ### Added
