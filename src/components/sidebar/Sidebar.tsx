@@ -226,7 +226,8 @@ export function Sidebar({
   const [isResizing, setIsResizing] = useState(false);
   const resizer = resizable && <SidebarResizer side={side} label={resizeLabel} onResizingChange={setIsResizing} />;
   const panelClassName = cn(
-    'hx:flex hx:size-full hx:flex-col hx:rounded-md hx:border hx:border-border hx:bg-surface hx:shadow-e1',
+    // As a Panel: its edge is the ring of e1; the transparent border only shows in Windows high contrast mode.
+    'hx:flex hx:size-full hx:flex-col hx:rounded-md hx:border hx:border-transparent hx:bg-surface hx:shadow-e1',
     className,
   );
 
