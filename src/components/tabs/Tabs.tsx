@@ -38,7 +38,7 @@ export function TabsTab({ className, children, ...props }: ComponentProps<typeof
     <BaseTabs.Tab
       className={mergeClassName(
         [
-          'hx:group hx:relative hx:inline-flex hx:h-11 hx:items-center hx:justify-center hx:rounded-xs hx:px-3 hx:cursor-pointer',
+          'hx:group hx:relative hx:inline-flex hx:h-11 hx:items-center hx:justify-center hx:rounded-xs hx:px-3',
           'hx:text-14 hx:whitespace-nowrap hx:text-fg-muted hx:select-none',
           'hx:transition-colors hx:duration-100 hx:hover:text-fg hx:data-active:text-fg hx:focus-ring',
           // Hover bar under inactive tabs, where the active slash would sit. It fades, so it does not blink out

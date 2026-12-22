@@ -9,7 +9,8 @@ export const buttonVariants = cva(
     'hx:inline-flex hx:shrink-0 hx:items-center hx:justify-center hx:gap-2 hx:whitespace-nowrap hx:select-none',
     // Every variant has a 1px border (transparent when unseen), so all sizes line up and
     // filled buttons keep a visible frame in Windows high contrast mode.
-    'hx:rounded-button hx:border hx:border-transparent hx:cursor-pointer',
+    // The arrow, even rendered as a link: it looks like a button.
+    'hx:cursor-default hx:rounded-button hx:border hx:border-transparent',
     'hx:transition-[background-color,border-color,color,scale] hx:duration-100 hx:ease-out',
     // Pressed: the button gives way a little (97%), and a filled one goes back from its hover shade to its base color.
     'hx:active:scale-[0.97]',

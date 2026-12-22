@@ -74,7 +74,7 @@ export function CommandGroupLabel({ className, ...props }: ComponentProps<typeof
 export function CommandItem({ className, ...props }: ComponentProps<typeof BaseAutocomplete.Item>) {
   return (
     <BaseAutocomplete.Item
-      className={mergeClassName(cn(itemClassName, 'hx:cursor-pointer hx:[&_svg]:text-fg-muted'), className)}
+      className={mergeClassName(cn(itemClassName, 'hx:[&_svg]:text-fg-muted'), className)}
       {...props}
     />
   );

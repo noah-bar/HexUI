@@ -3,7 +3,7 @@
 /** Trigger button of a select: the same frame as a field (the `field` utility), with a chevron on the right. */
 export const triggerClassName = [
   'hx:field hx:justify-between hx:gap-2 hx:ps-3 hx:pe-2.5 hx:min-w-40',
-  'hx:cursor-pointer hx:select-none hx:text-start',
+  'hx:select-none hx:text-start',
   'hx:[&>svg]:text-fg-muted hx:data-disabled:[&>svg]:text-fg-disabled',
 ].join(' ');
 
@@ -46,7 +46,7 @@ export const inputGroupInputClassName = [
 
 /** A small icon button inside a field (clear, open). Its focus ring sits inside the field's frame. */
 export const inputGroupButtonClassName = [
-  'hx:flex hx:size-7 hx:shrink-0 hx:items-center hx:justify-center hx:rounded-xs hx:cursor-pointer hx:text-fg-muted',
+  'hx:flex hx:size-7 hx:shrink-0 hx:items-center hx:justify-center hx:rounded-xs hx:text-fg-muted',
   'hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:hover:text-fg hx:active:bg-fill-pressed',
   'hx:outline-none hx:focus-visible:outline-2 hx:focus-visible:outline-offset-0 hx:focus-visible:outline-(--hx-focus-color)',
   'hx:data-disabled:pointer-events-none hx:data-disabled:text-fg-disabled hx:[&_svg]:size-4',

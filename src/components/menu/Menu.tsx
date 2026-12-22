@@ -38,7 +38,7 @@ export function MenuTrigger<Payload>({ variant, className, ...props }: MenuTrigg
     <BaseMenu.Trigger
       data-variant="ghost"
       className={mergeClassName(
-        'hx:field hx:h-8 hx:w-auto hx:cursor-pointer hx:gap-2 hx:px-3 hx:text-13 hx:whitespace-nowrap',
+        'hx:field hx:h-8 hx:w-auto hx:gap-2 hx:px-3 hx:text-13 hx:whitespace-nowrap',
         className,
       )}
       {...props}

@@ -449,6 +449,13 @@
  * Scoped reset: only hex-ui elements, never the host page.
  * ------------------------------------------------------------------------- */
 @layer base {
+  /* The arrow everywhere, as on the desktop: what can be clicked says so by its hover. Only links that look like
+   * links keep the hand; those dressed as a button, a menu item or a sidebar entry take the arrow (hx:cursor-default
+   * in those components, which wins over this layer). */
+  a[href] {
+    cursor: pointer;
+  }
+
   :where([class*='hx:']),
   :where([class*='hx:'])::before,
   :where([class*='hx:'])::after {
@@ -871,6 +878,11 @@
 /* In a SafeArea, sticky headers start below the status bar (0 unless the page sets viewport-fit=cover). */
 :root:has([data-hx-safe-area]) {
   --hx-header-offset: env(safe-area-inset-top, 0px);
+}
+
+/* A row that opens a record: the arrow, not the text cursor over its words. */
+.hx-table > tbody > tr[data-clickable] {
+  cursor: default;
 }
 
 /* Selected (checked) table rows, as in hex-desk: all Flame, the text, icons and status dots white; badges keep their colors, a

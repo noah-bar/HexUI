@@ -50,7 +50,7 @@ export function FilterMenu<Value extends string>({
           title={current ? `${label}${labelSeparator}${current.label}` : undefined}
           className={cn(
             partClassName,
-            'hx:min-w-0 hx:flex-1 hx:cursor-pointer hx:gap-1 hx:px-3 hx:text-start',
+            'hx:min-w-0 hx:flex-1 hx:gap-1 hx:px-3 hx:text-start',
             current
               ? 'hx:pe-1 hx:hover:bg-primary-soft-hover hx:data-popup-open:bg-primary-soft-hover'
               : 'hx:pe-2 hx:hover:bg-fill-hover hx:data-popup-open:bg-fill-hover',
@@ -84,10 +84,7 @@ export function FilterMenu<Value extends string>({
           type="button"
           aria-label={clearLabel}
           onClick={() => onValueChange(null)}
-          className={cn(
-            partClassName,
-            'hx:w-8 hx:shrink-0 hx:cursor-pointer hx:justify-center hx:hover:bg-primary-soft-hover',
-          )}
+          className={cn(partClassName, 'hx:w-8 hx:shrink-0 hx:justify-center hx:hover:bg-primary-soft-hover')}
         >
           <XIcon aria-hidden="true" className="hx:size-4" />
         </button>

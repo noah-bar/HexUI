@@ -72,7 +72,7 @@ export function Slider({
       )}
       <BaseSlider.Control
         className={cn(
-          'hx:flex hx:touch-none hx:items-center hx:select-none hx:cursor-pointer hx:data-disabled:cursor-not-allowed',
+          'hx:flex hx:touch-none hx:items-center hx:select-none hx:data-disabled:cursor-not-allowed',
           vertical ? 'hx:min-h-0 hx:w-5 hx:flex-1 hx:flex-col hx:justify-center' : 'hx:h-5 hx:w-full',
         )}
       >

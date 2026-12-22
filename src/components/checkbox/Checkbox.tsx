@@ -13,7 +13,7 @@ export function Checkbox({ className, ...props }: CheckboxProps) {
     <BaseCheckbox.Root
       className={mergeClassName(
         [
-          'hx:group hx:inline-flex hx:size-4 hx:shrink-0 hx:items-center hx:justify-center hx:align-middle hx:cursor-pointer',
+          'hx:group hx:inline-flex hx:size-4 hx:shrink-0 hx:items-center hx:justify-center hx:align-middle',
           'hx:rounded-xs hx:border hx:border-field-border hx:bg-field hx:text-primary-fg hx:hover:border-field-border-hover',
           'hx:transition-[background-color,border-color] hx:duration-100 hx:focus-ring',
           'hx:error:border-error',

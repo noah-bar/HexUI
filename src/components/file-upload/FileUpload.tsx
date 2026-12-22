@@ -125,7 +125,7 @@ export function FileDropzone({
         select(event.dataTransfer.files);
       }}
       className={cn(
-        'hx:group hx:flex hx:w-full hx:cursor-pointer hx:rounded-sm hx:border hx:border-dashed hx:border-field-border hx:bg-field hx:text-14 hx:text-fg',
+        'hx:group hx:flex hx:w-full hx:rounded-sm hx:border hx:border-dashed hx:border-field-border hx:bg-field hx:text-14 hx:text-fg',
         'hx:transition-[background-color,border-color,box-shadow] hx:duration-100',
         'hx:hover:border-field-border-hover hx:hover:bg-surface-muted',
         // The hidden input has the focus: the frame shows the field's focus look.

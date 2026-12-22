@@ -86,7 +86,7 @@ export function DetailViewImage({
         type="button"
         onClick={onClick}
         aria-label={clickLabel}
-        className="hx:group hx:block hx:size-full hx:cursor-pointer hx:rounded-[inherit] hx:focus-ring"
+        className="hx:group hx:block hx:size-full hx:rounded-[inherit] hx:focus-ring"
       >
         {content}
         <span className="hx:absolute hx:inset-0 hx:flex hx:items-center hx:justify-center hx:bg-overlay hx:text-overlay-fg hx:opacity-0 hx:transition-opacity hx:duration-100 hx:group-hover:opacity-100 hx:group-focus-visible:opacity-100">

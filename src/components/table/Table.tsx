@@ -77,7 +77,7 @@ export function TableRow({ selected, current, className, onKeyDown, ...props }: 
       data-current={current || undefined}
       data-clickable={clickable || undefined}
       // Stripes, hover, focus, selection and the current row's bar: see `.hx-table` in index.css.
-      className={cn(clickable && 'hx:cursor-pointer', className)}
+      className={className}
       {...props}
     />
   );
@@ -137,7 +137,7 @@ export function TableHead({
           onClick={onSort}
           className={cn(
             'hx:group/sort hx:-mx-1.5 hx:inline-flex hx:items-center hx:gap-1 hx:align-middle hx:rounded-xs hx:px-1.5 hx:py-0.5',
-            'hx:cursor-pointer hx:hover:bg-table-head-hover hx:hover:text-fg hx:focus-ring',
+            'hx:hover:bg-table-head-hover hx:hover:text-fg hx:focus-ring',
             align === 'right' && 'hx:flex-row-reverse',
           )}
         >
