@@ -452,6 +452,13 @@ export {
   type DetailItemProps,
 } from './components/detail-view/DetailView';
 export { Stat, type StatProps } from './components/stat/Stat';
+export { FilterMenu, type FilterMenuProps } from './components/filter-menu/FilterMenu';
+export {
+  ActionBar,
+  ActionBarAction,
+  type ActionBarProps,
+  type ActionBarActionProps,
+} from './components/action-bar/ActionBar';
 export {
   avatarVariants,
   Avatar,
