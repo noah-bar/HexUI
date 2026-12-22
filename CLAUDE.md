@@ -61,6 +61,8 @@ Individual control stories cover their states and interactions.
 - A card is the `Panel` component (stories included), never an ad hoc `rounded-md bg-surface shadow-e1` div.
 - Surfaces (the user's choice, see the README's Surfaces section): every block is a card on the page background: the
   sidebar, the page header, the content (forms included); cards never nest, sections group inside one.
+- Fields keep the text size of the rest of the interface on phones too (the user's choice): never 16px to avoid the
+  iOS zoom on focus; apps call `preventInputZoom()` instead (see the README's Installation).
 - Every visible label is the `Label` component (stories included), linked with `htmlFor`; never a bare `<span>` or
   `<label>`.
 - Every component has a `.stories.tsx`. `npm test` runs unit tests and every story in Chromium with axe (a violation

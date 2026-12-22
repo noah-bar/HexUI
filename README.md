@@ -29,6 +29,19 @@ Without Tailwind, import the stylesheet from the entry point instead: `import '@
 
 Add `class="hx-app"` to `<body>`: Paper background, Ink text, Public Sans 15/24, and a 1.75px stroke for Lucide icons.
 
+Call `preventInputZoom()` once in the entry point, before rendering. iOS zooms into a field whose text is under 16px
+when it takes focus; hex-ui's fields keep the sizes of the rest of the interface, so on iOS only it adds
+`maximum-scale=1` to the viewport, which stops that zoom while still letting the user pinch to zoom. Don't enlarge
+fields to 16px on phones instead.
+
+```ts
+// main.tsx
+import { preventInputZoom } from '@hxtc/hex-ui';
+
+preventInputZoom();
+createRoot(document.getElementById('root')!).render(<App />);
+```
+
 ## Example
 
 ```tsx
