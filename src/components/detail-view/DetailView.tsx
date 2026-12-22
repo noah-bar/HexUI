@@ -15,12 +15,16 @@ import { packRows } from '../../lib/packRows';
 import { ExpandIcon } from '../../lib/icons';
 import { Tabs, TabsList, TabsPanel } from '../tabs/Tabs';
 
-/** The record of one item (a customer, an invoice): a header, then fields, in sections or tabs. A floating card. */
+/**
+ * The record of one item (a customer, an invoice): a header, then fields, in sections or tabs. A floating card; in a
+ * `Page` on mobile, edge to edge like a `Panel` (`data-hx-panel`, see index.css).
+ */
 export function DetailView({ className, render, ...props }: useRender.ComponentProps<'section'>) {
   return useRender({
     defaultTagName: 'section',
     render,
     props: {
+      'data-hx-panel': '',
       ...props,
       className: mergeClassName(
         [
