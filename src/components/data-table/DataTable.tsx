@@ -118,13 +118,9 @@ export function DataTable<Field extends string = string>({
   const onChange = onSortingChange as ((sorting: DataTableSorting) => void) | undefined;
   const tableClassNames = cn(
     tableClassName,
-    'hx:rounded-t-[inherit] hx:whitespace-nowrap hx:has-data-empty:h-full',
-    'hx:[&>tbody>tr:last-child:not([data-empty])]:border-b',
-    // Shadows, because collapsed borders don't stick with the header.
-    columnBorders && [
-      'hx:[&_th+th]:shadow-[inset_1px_0_0_var(--hx-table-head-rule),inset_0_-1px_0_var(--hx-table-head-rule)]',
-      'hx:[&_td+td]:shadow-[inset_1px_0_0_var(--hx-border)]',
-    ],
+    'hx:whitespace-nowrap hx:has-data-empty:h-full',
+    // Shadows, because borders don't stick with the header; the titles' short lines run the full height.
+    columnBorders && 'hx:[&_td+td]:shadow-[inset_1px_0_0_var(--hx-border)] hx:[&_th+th]:before:inset-y-0',
   );
   return (
     <DataTableContext value={{ sorting, onSortingChange: onChange, current }}>
@@ -133,7 +129,8 @@ export function DataTable<Field extends string = string>({
         className={cn('hx:flex hx:size-full hx:min-h-0 hx:flex-col hx:overflow-hidden hx:rounded-[inherit]', className)}
       >
         {/* Relative: the rows' sr-only labels are absolute, and would otherwise make the page scroll past the table. */}
-        <div className="hx:@container hx:relative hx:min-h-0 hx:flex-1 hx:overflow-auto hx:overscroll-contain hx:rounded-t-[inherit]">
+        {/* Its padding sets the rows 8px from the panel's sides and bottom; the header sticks at its top edge. */}
+        <div className="hx:@container hx:relative hx:min-h-0 hx:flex-1 hx:overflow-auto hx:overscroll-contain hx:rounded-t-[inherit] hx:px-2 hx:pb-2">
           {resizable ? (
             <ResizableTable label={resizeLabel} density={density} className={tableClassNames}>
               {children}
@@ -156,11 +153,9 @@ export function DataTableHeader({ className, ...props }: ComponentProps<'thead'>
   return (
     <TableHeader
       className={cn(
-        // Sticky on the whole thead, not each th, so the header is one surface without seams.
-        'hx:sticky hx:top-0 hx:z-10 hx:rounded-t-[inherit]',
-        // Collapsed table borders don't stick: the header's rule becomes an inset shadow. On the cells, because WebKit
-        // draws no shadow on a thead.
-        'hx:[&_th]:shadow-[inset_0_-1px_0_var(--hx-table-head-rule)] hx:[&>tr]:border-b-0!',
+        // Sticky on the whole thead, not each th, so the header is one surface without seams. Its rule is an inset
+        // shadow on the cells (index.css): borders don't stick, and WebKit draws no shadow on a thead.
+        'hx:sticky hx:top-0 hx:z-10',
         className,
       )}
       {...props}
@@ -252,7 +247,7 @@ export function DataTableBody({
     ));
   } else if (isEmpty) {
     content = (
-      <tr data-empty className="hx:h-full hx:border-t hx:border-border hx:first:border-t-0">
+      <tr data-empty className="hx:h-full">
         <td colSpan={colSpan} className="hx:h-24 hx:p-0 hx:text-center hx:text-14 hx:text-fg-muted">
           {/* As wide as the visible area and stuck to it: centered even when the table scrolls sideways. */}
           <div className="hx:sticky hx:left-0 hx:w-[100cqw] hx:px-4 hx:whitespace-normal hx:in-data-measuring:w-0">
