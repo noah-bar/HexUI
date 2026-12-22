@@ -45,6 +45,7 @@ export function TableFooter({ className, ...props }: ComponentProps<'tfoot'>) {
 }
 
 export type TableRowProps = ComponentProps<'tr'> & {
+  /** All Flame, its text white, as in hex-desk. */
   selected?: boolean;
   /** The row the user opened last, such as the one whose details were just shown: a Flame bar on its left. */
   current?: boolean;

@@ -157,6 +157,7 @@
   --hx-surface-selected: #fbe7df; /* selected table row */
   /* Table: white header with muted titles, rows in alternating colors. */
   --hx-table-stripe: #eff2f6;
+  --hx-table-row-selected: #cc410b; /* Flame, a touch darker: white text at 4.6:1 */
   /* A veil over the row's own color: the same quiet step on a white row and on a stripe. */
   --hx-table-row-hover: rgba(27, 43, 66, 0.05);
   --hx-table-head: var(--hx-surface);
@@ -268,6 +269,7 @@
   --hx-surface-disabled: #1a2431;
   --hx-surface-selected: rgba(212, 68, 11, 0.16);
   --hx-table-stripe: #202b39;
+  --hx-table-row-selected: #cc410b;
   --hx-table-row-hover: rgba(230, 233, 236, 0.04);
   --hx-table-head: var(--hx-surface);
   --hx-table-head-fg: var(--hx-fg-secondary);
@@ -509,7 +511,7 @@
       background-image: linear-gradient(var(--hx-table-row-hover), var(--hx-table-row-hover));
     }
 
-    /* Only the row opened last gets the Flame bar on its left. */
+    /* The row opened last: only a Flame bar on its left, no background. */
     & > tbody > tr[data-current] > td:first-child {
       box-shadow: inset 3px 0 0 var(--hx-accent);
     }
@@ -523,14 +525,6 @@
     & > tbody > tr[data-clickable]:focus-visible {
       outline: 2px solid var(--hx-fg);
       outline-offset: -2px;
-    }
-
-    & > tbody > tr[data-selected] > td {
-      background-color: var(--hx-surface-selected);
-    }
-
-    & > tbody > tr[data-selected]:hover > td {
-      background-color: var(--hx-primary-soft-hover);
     }
 
     /* Selected rows that follow each other make a single block. */
@@ -868,6 +862,37 @@
 /* In a SafeArea, sticky headers start below the status bar (0 unless the page sets viewport-fit=cover). */
 :root:has([data-hx-safe-area]) {
   --hx-header-offset: env(safe-area-inset-top, 0px);
+}
+
+/* Selected (checked) table rows, as in hex-desk: all Flame, the text, icons and status dots white; badges keep their colors, a
+ * checked box turns white with a Flame check. Unlayered, so it wins over the color utilities of the cells' content. */
+.hx-table > tbody > tr[data-selected] > td {
+  background-color: var(--hx-table-row-selected);
+  background-image: none;
+  color: var(--hx-primary-fg);
+}
+
+.hx-table > tbody > tr[data-selected]:hover > td {
+  background-color: var(--hx-primary-hover);
+}
+
+.hx-table > tbody > tr[data-selected] > td :not([data-hx-badge], [data-hx-badge] *) {
+  color: inherit;
+}
+
+/* Hexagonal status dots turn white, as in hex-desk: the status word beside them still says it. */
+.hx-table > tbody > tr[data-selected] > td [class*='shape-hex']:not([data-hx-badge] *) {
+  background-color: currentColor;
+}
+
+.hx-table > tbody > tr[data-selected] button:not([role='checkbox']):hover {
+  background-color: rgb(255 255 255 / 0.18);
+}
+
+.hx-table > tbody > tr[data-selected] [role='checkbox']:is([data-checked], [data-indeterminate]) {
+  border-color: var(--hx-primary-fg);
+  background-color: var(--hx-primary-fg);
+  color: var(--hx-primary);
 }
 
 /* Below 768px, the SidebarInsetHeader (48px) sits above the page: sticky page headers start below it. The screen is

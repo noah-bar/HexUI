@@ -41,6 +41,8 @@ export function Badge({ variant, dot, className, render, children, ...props }: B
     defaultTagName: 'span',
     render,
     props: {
+      // Keeps its colors in a selected table row (see index.css).
+      'data-hx-badge': '',
       ...props,
       className: mergeClassName(badgeVariants({ variant }), className),
       children: (
