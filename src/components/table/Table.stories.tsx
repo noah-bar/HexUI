@@ -195,7 +195,7 @@ export const Complete: Story = {
   },
 };
 
-/** `current`: the row whose details were opened last keeps a Flame bar on its left edge. */
+/** `current`: the row whose details were opened last stays pale Flame. */
 export const CurrentRow: Story = {
   render: (args) => (
     <Panel className="hx:max-w-3xl hx:p-0">

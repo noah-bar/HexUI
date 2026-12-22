@@ -103,8 +103,8 @@ const statusVariant: Record<Status, BadgeProps['variant']> = {
 };
 
 /**
- * Server-side search, sorting and pagination, with loading rows and an empty state. Click a row: it keeps a Flame
- * bar (`showCurrent`). In an app, `search`, `sort`, `direction` and `skip` usually live in the URL.
+ * Server-side search, sorting and pagination, with loading rows and an empty state. Click a row: it turns pale Flame
+ * (`showCurrent`) and stays so on the way back from its details. In an app, `search`, `sort`, `direction` and `skip` usually live in the URL.
  */
 export const ServerSide: Story = {
   args: { children: null },

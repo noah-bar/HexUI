@@ -70,7 +70,9 @@ Individual control stories cover their states and interactions.
 - Buttons use `hx:rounded-button` (3px), fields `hx:rounded-sm` (4px): the user's choice, it overrides the brief.
 - Tables follow hex-desk (the user's choice): no lines between rows but alternating colors (`--hx-table-stripe`),
   rows with rounded ends inset 8px in their panel. A row that opens on click takes a quiet veil under the pointer
-  (`--hx-table-row-hover`). The row opened last gets only a Flame bar on its left, no background. A selected
+  (`--hx-table-row-hover`; a pale Flame hover was tried, and dropped). The row opened last stays pale Flame
+  (`--hx-primary-soft`), the same under the pointer (the user's choice: a Flame bar on its left, then a flash that
+  faded out, were tried). A selected
   (checked) row is all Flame (`--hx-table-row-selected`) with white text, icons and status dots, as in hex-desk;
   badges keep their colors. The header has no band, in light and dark: 13px medium titles in `--hx-fg-secondary` (the sorted one in `--hx-fg`,
   semibold), a short line between them, over a `--hx-border` rule; larger than hex-desk's (40px, 36px compact). Sort

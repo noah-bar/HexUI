@@ -156,7 +156,7 @@ single child.
   with application-controlled sorting and pagination, in a full-height `Panel`. Choose compact density for
   data-heavy screens, right-align amounts, show status labels with their colors. The whole row opens the record: give
   `DataTableRow` an `onClick` that navigates to it (Tab and Enter open it too), with `value` and the table's
-  `showCurrent` so the row stays marked on the way back. Don't make the name a link. A `resizable` table gets a
+  `showCurrent`, so the row stays pale Flame on the way back and the user finds their place. Don't make the name a link. A `resizable` table gets a
   `storageKey` (“devices”), so the widths the user set come back on the next visit.
 - **Listing filters.** Make each filter with one choice a `FilterMenu`: `label` names what it filters on
   (“Company”), `value` is `null` while it does not filter. Unfiltered, it looks like a ghost `Select`; filtering, it
