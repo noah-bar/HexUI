@@ -58,3 +58,27 @@ export const LongValue: Story = {
   args: { label: 'Company', value: null, onValueChange: () => {}, options: companies },
   render: () => <Filters company="Syngenta Crop Protection AG" />,
 };
+
+const buildings = ['A1', 'A4', 'B2', 'C3', 'G10', 'K7', 'M1', 'M3', 'WSJ-101', '204', 'H12', 'P5'] as const;
+type Building = (typeof buildings)[number];
+
+/** From 9 options, a search field at the top of the list finds a value by typing; `searchable` forces it on or off. */
+export const Searchable: Story = {
+  args: { label: 'Building', value: null, onValueChange: () => {}, options: buildings },
+  render: function Render() {
+    const [building, setBuilding] = useState<Building | null>(null);
+    return <FilterMenu label="Building" value={building} onValueChange={setBuilding} options={buildings} />;
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Building' }));
+    const body = within(document.body);
+    const search = await body.findByRole('combobox', { name: 'Search: Building' });
+    await userEvent.type(search, 'wsj');
+    await expect(body.getAllByRole('option')).toHaveLength(1);
+    await userEvent.click(body.getByRole('option', { name: 'WSJ-101' }));
+    await expect(canvasElement.querySelector('[data-hx-filter-menu]')).toHaveAttribute('data-active');
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove the filter Building' }));
+    await expect(canvasElement.querySelector('[data-hx-filter-menu]')).not.toHaveAttribute('data-active');
+  },
+};
