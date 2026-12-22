@@ -473,8 +473,8 @@ export function SidebarGroupLabel({ className, render, ...props }: useRender.Com
       'data-sidebar': 'group-label',
       ...props,
       className: cn(
-        // Section heading: the label style (12px uppercase) above the items.
-        'hx:flex hx:h-7 hx:shrink-0 hx:items-center hx:rounded-xs hx:px-3 hx:type-label hx:text-fg-muted hx:outline-none',
+        // Section heading, as in hex-desk (the user's choice): small semibold gray text, in sentence case.
+        'hx:flex hx:h-7 hx:shrink-0 hx:items-center hx:rounded-xs hx:px-3 hx:text-12 hx:font-semibold hx:text-fg-muted hx:outline-none',
         'hx:transition-[margin,opacity] hx:duration-200 hx:ease-linear hx:focus-ring',
         'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0',
         'hx:group-data-[collapsible=icon]/sidebar:-mt-7 hx:group-data-[collapsible=icon]/sidebar:opacity-0',
