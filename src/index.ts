@@ -2,6 +2,7 @@ import './styles/index.css';
 
 // Helpers
 export { cn, mergeClassName } from './lib/cn';
+export { preventInputZoom } from './lib/preventInputZoom';
 export {
   formatAmount,
   formatDate,
