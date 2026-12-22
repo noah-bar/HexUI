@@ -147,6 +147,16 @@ single child.
   them, shown only while something is filtered. A filter with many grouped choices (statuses of several kinds)
   opens a `Popover` with the groups in columns, rather than a long `Select`. Keep the filters in the URL so a link
   or the back button restores them.
+- **Listing filters on narrow screens.** Below 1024px (`useMediaQuery('(min-width: 1024px)')`), replace the
+  inline filters and their Reset button with a `ghost` `size="sm"` Filters button with a funnel icon and its text.
+  It is tinted like an active filter while any filter applies, and shows how many. Put it on the first row, right
+  after the search and a `PageHeaderActionSeparator`; break the row after it with a full-width element
+  (`hx:basis-full`) so creation and export go on a second row, with their text, since there is room. The button
+  opens a `Sheet side="right" size="sm"`: a header with the title and `SheetCloseButton`, a `SheetBody` with each
+  filter as a framed `Select` in a `FormField` with its label (`SelectContent mobile="sheet"`, the field name as
+  `sheetTitle`), and a footer with Reset on the left and a primary button that closes the sheet on the result
+  (“Show 324 devices”). Filters apply as soon as they change, as inline. In the sheet, grouped choices become one
+  `Select` with `SelectGroup`s instead of the `Popover` columns.
 - **Record.** Use `PageHeader sticky` when commands should remain available during scrolling. If `DetailView`
   carries the visible title and description, keep the page heading visually hidden in the header. Use
   `DetailSection` and `DetailList` for related fields, and sibling panels or an `aside` when related information
