@@ -527,10 +527,12 @@ export const sidebarMenuButtonVariants = cva(
     selectedMenuItemClassName,
     'hx:before:absolute hx:before:inset-y-2 hx:before:left-0 hx:before:w-[3px]',
     'hx:data-active:before:bg-accent',
-    'hx:[&>svg]:size-[18px] hx:[&>svg]:shrink-0 hx:[&>span]:min-w-0 hx:[&>span]:truncate',
+    // Icons in Flame, as in hex-desk; gray when the item is disabled.
+    'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0 hx:[&>svg]:text-primary-soft-fg hx:[&>span]:min-w-0 hx:[&>span]:truncate',
+    'hx:disabled:[&>svg]:text-fg-disabled hx:aria-disabled:[&>svg]:text-fg-disabled',
     'hx:group-has-data-[sidebar=menu-action]/menu-item:pr-8 hx:group-has-data-[sidebar=menu-badge]/menu-item:pr-10',
-    // Collapsed to icons: a 32px wide cell, the 18px icon centered in it.
-    'hx:group-data-[collapsible=icon]/sidebar:w-8! hx:group-data-[collapsible=icon]/sidebar:px-[7px]!',
+    // Collapsed to icons: a 32px wide cell, the 16px icon centered in it.
+    'hx:group-data-[collapsible=icon]/sidebar:w-8! hx:group-data-[collapsible=icon]/sidebar:px-2!',
   ],
   {
     variants: {
@@ -702,7 +704,8 @@ export function SidebarMenuSubButton({
         'hx:cursor-pointer hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:hover:text-fg hx:active:bg-surface-pressed',
         'hx:focus-ring hx:aria-disabled:pointer-events-none hx:aria-disabled:text-fg-disabled',
         selectedMenuItemClassName,
-        'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0 hx:[&>span]:truncate',
+        'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0 hx:[&>svg]:text-primary-soft-fg hx:aria-disabled:[&>svg]:text-fg-disabled',
+        'hx:[&>span]:truncate',
         size === 'sm' ? 'hx:text-13' : 'hx:text-14',
         className,
       ),
@@ -727,7 +730,8 @@ export function SidebarMenuCollapsibleTrigger({ children, className, ...props }:
       render={
         <SidebarMenuButton className={cn('hx:group/collapsible-trigger', className as string | undefined)} {...props}>
           {children}
-          <ChevronRightIcon className="hx:ml-auto hx:transition-transform hx:duration-200 hx:group-data-panel-open/collapsible-trigger:rotate-90" />
+          {/* The chevron is not an icon of the item: it stays gray. */}
+          <ChevronRightIcon className="hx:ml-auto hx:text-fg-secondary! hx:transition-transform hx:duration-200 hx:group-data-panel-open/collapsible-trigger:rotate-90" />
         </SidebarMenuButton>
       }
     />
