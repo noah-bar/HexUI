@@ -38,9 +38,9 @@ export function PageHeader({ sticky = false, className, children, ...props }: Pa
     <div
       className={cn(
         'hx:sticky hx:top-(--hx-header-offset,0px) hx:z-10 hx:bg-[var(--hx-page-bg,var(--hx-bg))]',
-        // Pulled over the Page's padding (pt-3 md:p-2) and, from 768px, the gap below (gap-4), and padded back. On
-        // mobile the card's line is enough below the header: no grey band follows it.
-        inPage && 'hx:-mt-3 hx:pt-3 hx:md:-mx-2 hx:md:-mt-2 hx:md:-mb-4 hx:md:px-2 hx:md:pt-2 hx:md:pb-4',
+        // Pulled over the Page's padding (p-2) and the gap below (gap-2, gap-4 from 768px), and padded back: the
+        // content scrolls under a grey band, not against the header.
+        inPage && 'hx:-mx-2 hx:-mt-2 hx:-mb-2 hx:px-2 hx:pt-2 hx:pb-2 hx:md:-mb-4 hx:md:pb-4',
       )}
     >
       {panel}

@@ -16,15 +16,14 @@ export type PageProps = ComponentProps<'div'> & {
   fill?: boolean;
 };
 
-/** Between the header and the content, and between cards: 12px on mobile, 16px from 768px. */
-const gapClassName = 'hx:gap-3 hx:md:gap-4';
+/** Between the header and the content, and between cards: 8px on mobile, like the page's margin; 16px from 768px. */
+const gapClassName = 'hx:gap-2 hx:md:gap-4';
 
 /**
  * A page of the application inside a `SidebarInset`: a `PageHeader` first, then its content. From 768px, 8px from the
- * edges of the window, like the sidebar, so every card lines up with it, and cards 16px apart. On mobile the screen is
- * too narrow to spare a margin: as in a phone's settings, its cards span the whole width, square and flat, 12px apart
- * on the grey page, 12px below the white bar on top; their own padding keeps the content off the edges
- * (see index.css). A list fills the height (`fill`) with its
+ * edges of the window, like the sidebar, so every card lines up with it, and cards 16px apart. On mobile, a small
+ * margin still sets the cards apart from the page: 8px from the edges and 8px between them. A list fills the height
+ * (`fill`) with its
  * table in a `Panel`; a record or a form keeps a readable `PageContent`.
  */
 export function Page({ fill = false, className, ...props }: PageProps) {
@@ -33,7 +32,7 @@ export function Page({ fill = false, className, ...props }: PageProps) {
       <div
         data-hx-page=""
         className={cn(
-          'hx:flex hx:min-w-0 hx:flex-col hx:pt-3 hx:md:p-2',
+          'hx:flex hx:min-w-0 hx:flex-col hx:p-2',
           gapClassName,
           fill && 'hx:h-(--hx-inset-height)',
           className,
@@ -75,7 +74,7 @@ const asideLayouts = {
     scrollBeside:
       'hx:@min-[69rem]:flex hx:@min-[69rem]:max-h-full hx:@min-[69rem]:flex-col hx:@min-[69rem]:*:min-h-0 hx:@min-[69rem]:*:overflow-y-auto',
     scrollStacked:
-      'hx:@max-[69rem]:auto-rows-max hx:@max-[69rem]:overflow-y-auto hx:md:@max-[69rem]:-m-2 hx:md:@max-[69rem]:p-2',
+      'hx:@max-[69rem]:auto-rows-max hx:@max-[69rem]:overflow-y-auto hx:@max-[69rem]:-m-2 hx:@max-[69rem]:p-2',
     mainCell: 'hx:@min-[69rem]:col-start-1',
     asidePlaced:
       'hx:@min-[69rem]:col-start-2 hx:@min-[69rem]:row-start-1 hx:@min-[69rem]:[grid-row-end:span_var(--hx-aside-rows)]',
@@ -85,7 +84,7 @@ const asideLayouts = {
     scrollBeside:
       'hx:@min-[56rem]:flex hx:@min-[56rem]:max-h-full hx:@min-[56rem]:flex-col hx:@min-[56rem]:*:min-h-0 hx:@min-[56rem]:*:overflow-y-auto',
     scrollStacked:
-      'hx:@max-[56rem]:auto-rows-max hx:@max-[56rem]:overflow-y-auto hx:md:@max-[56rem]:-m-2 hx:md:@max-[56rem]:p-2',
+      'hx:@max-[56rem]:auto-rows-max hx:@max-[56rem]:overflow-y-auto hx:@max-[56rem]:-m-2 hx:@max-[56rem]:p-2',
     mainCell: 'hx:@min-[56rem]:col-start-1',
     asidePlaced:
       'hx:@min-[56rem]:col-start-2 hx:@min-[56rem]:row-start-1 hx:@min-[56rem]:[grid-row-end:span_var(--hx-aside-rows)]',
