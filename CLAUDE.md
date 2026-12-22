@@ -51,9 +51,10 @@ Individual control stories cover their states and interactions.
 - Tables follow hex-desk (the user's choice): no lines between rows but alternating colors (`--hx-table-stripe`),
   rows with rounded ends inset 8px in their panel. A row that opens on click turns a very light gray under the
   pointer (`--hx-table-row-hover`); only the row opened last gets the Flame bar on its left. The header has no band,
-  in light and dark: 13px medium titles in `--hx-fg-muted` (the sorted one in `--hx-fg`, semibold), a short line
+  in light and dark: 13px medium titles in `--hx-fg-secondary` (the sorted one in `--hx-fg`, semibold), a short line
   between them, over a `--hx-border` rule; larger than hex-desk's (40px, 36px compact). Sort arrows always show, both gray until the column sorts.
-  The rules live in `.hx-table` in index.css.
+  The rules live in `.hx-table` in index.css. No `--hx-fg-muted` text in a table or its footer (the user's choice):
+  `--hx-fg-secondary` at the lightest.
 - Pagination: the current page is a `primary` (Flame) button (the user's choice).
 - Danger and error are red (`#b91c1c`, the user's choice): it overrides the brief's bordeaux.
 - No cube loader (the user's choice): loading is the `Spinner` (Flame arc around a hexagon), also used by `Button`.
