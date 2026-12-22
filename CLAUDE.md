@@ -45,6 +45,10 @@ Individual control stories cover their states and interactions.
   `--hx-fill-hover` / `--hx-fill-pressed` (ghost buttons, menu items, the sidebar, calendar days…), never the opaque
   `--hx-surface-hover`, kept for backgrounds that stay (a neutral badge, a thumbnail). Menus (e2) and dialogs (e3)
   have a 1px hairline in light as in dark, so their edge holds on a white page.
+- Cursor (the user's choice, as on the desktop): the arrow everywhere, buttons, filters, menu items and clickable
+  rows included; their hover says they can be clicked. Only links that look like links keep the hand (a rule on
+  `a[href]` in the base layer): a link dressed as a button, a menu item or a sidebar entry takes the arrow with
+  `hx:cursor-default`. Never add `hx:cursor-pointer`.
 - One application layout only (the user's choice): no `AppHeader`, no attached or inset sidebar. The sidebar is a
   floating card 8px from the window's edges, holding the brand and the app-wide commands; the `Page` keeps 8px from the
   edges too, 16px between its cards and from the sidebar. Below 768px its cards go edge to edge, square and flat, 12px
