@@ -5,7 +5,9 @@ variables). Tooling and conventions follow the sister libraries `../HexGlass` an
 
 When building an app with Hex UI, follow the [application composition guide](README.md#building-a-hex-tech-app).
 Use `SidebarInset → Page → PageHeader + PageContent`, with the optional `aside` on `PageContent`.
-Follow [Form composition](README.md#form-composition) for form spacing and row placement. The
+Follow [Page patterns](README.md#page-patterns) for listings (breadcrumb as title, every command and filter in
+the header) and forms (one panel per section, what goes in the aside), and [Form composition](README.md#form-composition)
+for form spacing and row placement (no gaps in rows, no steppers on numbers). The
 [Form stories](src/components/form-content/Form.stories.tsx) are the reference for composition.
 Individual control stories cover their states and interactions.
 

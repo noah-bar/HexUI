@@ -132,21 +132,34 @@ single child.
 
 ### Page patterns
 
-- **Listing.** Use the breadcrumb on the first row and commands on the second. If the breadcrumb identifies
-  the listing, use a visually hidden heading with `hx:sr-only` when you need a page `h1`. Group search, creation,
-  filters and other commands on the left. Use `DataTable` for server data, with application-controlled sorting
-  and pagination. Choose compact density for data-heavy screens, right-align amounts, and show status labels
-  with their colors. When filters are applied, show their active state and give users a way to remove individual
-  filters or reset them together when several can be active.
+- **Listing.** The breadcrumb is the title: put it on the first row, starting with a home icon link, and keep the
+  `PageHeaderHeading` visually hidden with `hx:sr-only`. Do not show a visible title on a listing. Put every command
+  on the second row, in `PageHeaderActions`, on the left: search, filters, reset, creation, then other commands such
+  as export, with `PageHeaderActionSeparator` between groups. Do not add a filter bar, tabs or another toolbar
+  between the header and the table: everything the user acts on is in the header. Use `DataTable` for server data,
+  with application-controlled sorting and pagination, in a full-height `Panel`. Choose compact density for
+  data-heavy screens, right-align amounts, show status labels with their colors, and make the record's name a link
+  (`hx:text-link`) that opens it.
+- **Listing filters.** Make each filter a `Select` with `SelectTrigger variant="ghost" size="sm"`, sized to its
+  content. Its first item has a `null` value, names the unfiltered state (“All companies”) and removes the filter,
+  so the trigger always says what is shown. While a filter is active, tint its trigger with the `--hx-primary-soft`
+  background and `--hx-primary-soft-fg` text. When several filters can be active, add a `ghost` Reset button after
+  them, shown only while something is filtered. A filter with many grouped choices (statuses of several kinds)
+  opens a `Popover` with the groups in columns, rather than a long `Select`. Keep the filters in the URL so a link
+  or the back button restores them.
 - **Record.** Use `PageHeader sticky` when commands should remain available during scrolling. If `DetailView`
   carries the visible title and description, keep the page heading visually hidden in the header. Use
   `DetailSection` and `DetailList` for related fields, and sibling panels or an `aside` when related information
   should be visible alongside the record.
 - **Form.** Wrap `Page` in the actual form so Save in `PageHeaderActions` can submit it. Use
-  `PageHeader sticky` on long forms, a readable `PageContent`, and `FormContent` for the field panel.
-  `FormContent` sets 24px of padding and 24px between its direct rows or sections. Use `FormSection`
-  to group related rows. Put fields and groups of controls in `FormRow`, and use `FormField` for a
-  label and an application validation error. Save and Cancel can use `ghost` in the command bar.
+  `PageHeader sticky` on long forms and a readable `PageContent`. Give each `FormSection` its own `FormContent`,
+  so each section is a panel; this applies in the main column and in the aside alike. `FormContent` sets 24px of
+  padding and 24px between its direct rows or sections. Put fields and groups of controls in `FormRow`, and use
+  `FormField` for a label and an application validation error. Save and Cancel can use `ghost` in the command bar.
+- **Form aside.** Use the `aside` of `PageContent` for short, supplementary sections, such as a photo, a cycle or
+  settings, with `asideAfter={1}` so they follow the first section once stacked. Keep required fields and fields
+  meant for writing, such as a remark or a description, in the main column, where they have room. Put several
+  aside panels in a column with 16px between them (`hx:flex hx:flex-col hx:gap-4`), the gap of the main column.
 
 ### Form composition
 
@@ -176,8 +189,12 @@ and wrap `Page` in the form so the toolbar's submit button can reach it.
 - **Full width.** Put each field or control group in a `FormRow`. A direct child fills the row. Use `columns={4}` on `FormRow` to opt into four columns. The default is three.
   A simple form can put its rows directly in `FormContent`. Use `FormSection` when rows need a shared heading.
 - **Shared rows.** Set `span` on `FormField` to split the row. Use `start` to place a field
-  in an explicit column. Both values range from 1 to the row’s column count. For instance, `span={1}` followed by `span={1} start={3}` leaves the middle column
-  empty. Write the items in reading order and start a new row when they do not fit.
+  in an explicit column. Both values range from 1 to the row’s column count. Write the items in reading order and
+  start a new row when they do not fit.
+- **No gaps.** Fill every row. When a row has fewer fields than columns, widen the field that benefits most, such
+  as a long name or a select with long options, rather than leave an empty column. For two fields that share a row
+  equally (one and a half columns each), use `columns={4}` on the `FormRow` and `span={2}` on both fields.
+- **Numbers.** Use `InputNumber` with its unit as `suffix`. Leave `showSteppers` off in forms: values are typed.
 - **Control groups.** Use `FormRowItem` with the same `span` and `start` props to place a radio group, a
   labeled checkbox or any block that has its own structure. Keep related options together in one cell.
 - **Narrow containers.** Below 32rem of available row width, all blocks stack at full width in JSX order.
@@ -186,8 +203,8 @@ and wrap `Page` in the form so the toolbar's submit button can reach it.
   the control, and neighboring blocks stay aligned at the top. Use the built-in spacing of
   `FormContent`, `FormSection` and `FormRow` for consistent forms across pages.
 
-The [Form stories](src/components/form-content/Form.stories.tsx) show both widths, a row with an
-empty middle column, the inline error, and radio and checkbox placement.
+The [Form stories](src/components/form-content/Form.stories.tsx) show both widths, rows without gaps, equal
+halves in four columns, the inline error, and radio and checkbox placement.
 
 ### PageHeader commands
 
