@@ -34,7 +34,7 @@ export const ThreeColumns: Story = {
     docs: {
       description: {
         story:
-          'Street fills the row. Postal code and City use one and two columns. Building and Reference leave the middle column empty, with an inline validation error under Building. The radio group and checkbox each occupy a `FormRowItem`.',
+          'Street fills the row. Postal code and City use one and two columns. Building uses one column and Reference widens to the other two, so the row has no gap, with an inline validation error under Building. The radio group and checkbox each occupy a `FormRowItem`.',
       },
     },
   },
@@ -65,7 +65,7 @@ export const ThreeColumns: Story = {
           <FormField label="Building" span={1} error="Enter a building number.">
             <Input name="building" />
           </FormField>
-          <FormField label="Reference" span={1} start={3}>
+          <FormField label="Reference" span={2}>
             <Input name="reference" />
           </FormField>
         </FormRow>
@@ -122,7 +122,7 @@ export const Narrow: Story = {
     docs: {
       description: {
         story:
-          'The same form in a narrow container. Each block takes a full row in JSX order, including the radio group and checkbox. The intentionally empty column disappears.',
+          'The same form in a narrow container. Each block takes a full row in JSX order, including the radio group and checkbox.',
       },
     },
   },
@@ -133,7 +133,7 @@ export const FourColumns: Story = {
     docs: {
       description: {
         story:
-          'Opt into four columns per row. An unspanned field still fills its row. Set two fields to span two columns for equal halves, or set start to four to skip to the last column.',
+          'Opt into four columns per row. An unspanned field still fills its row. Set two fields to span two columns for equal halves: one and a half columns each of a three-column form. Building uses one column and Reference widens to the other three, so no column is left empty.',
       },
     },
   },
@@ -157,7 +157,7 @@ export const FourColumns: Story = {
         <FormField label="Building" span={1}>
           <Input name="building" />
         </FormField>
-        <FormField label="Reference" span={1} start={4}>
+        <FormField label="Reference" span={3}>
           <Input name="reference" />
         </FormField>
       </FormRow>
@@ -173,6 +173,8 @@ export const FourColumns: Story = {
     await expect(postalCode.closest('[style*="--hx-form-row-column:"]')).toHaveStyle(
       '--hx-form-row-column: auto / span 2',
     );
-    await expect(reference.closest('[style*="--hx-form-row-column:"]')).toHaveStyle('--hx-form-row-column: 4 / span 1');
+    await expect(reference.closest('[style*="--hx-form-row-column:"]')).toHaveStyle(
+      '--hx-form-row-column: auto / span 3',
+    );
   },
 };

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   ChevronsUpDown,
   FileText,
+  House,
   LayoutDashboard,
   PanelLeft,
   Plus,
@@ -178,6 +179,12 @@ function App({ collapsible = 'icon' }: Pick<SidebarProps, 'collapsible'>) {
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
+                  <BreadcrumbLink href="#" aria-label="Home">
+                    <House className="hx:size-4" />
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
                   <BreadcrumbLink href="#">Billing</BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
@@ -186,7 +193,7 @@ function App({ collapsible = 'icon' }: Pick<SidebarProps, 'collapsible'>) {
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
-            <PageHeaderHeading>
+            <PageHeaderHeading className="hx:sr-only">
               <PageHeaderTitle>{label}</PageHeaderTitle>
               <PageHeaderDescription>87 invoices, 6 overdue.</PageHeaderDescription>
             </PageHeaderHeading>
