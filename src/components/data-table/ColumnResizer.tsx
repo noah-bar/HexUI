@@ -1,6 +1,8 @@
 import {
   createContext,
   use,
+  useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -17,18 +19,98 @@ type ColumnResize = { label: string; setWidths: (widths: number[]) => void };
 
 const ColumnResizeContext = createContext<ColumnResize | null>(null);
 
-type ResizableTableProps = { label: string; density: string; className: string; children: ReactNode };
+/** What is kept: the widths, and the titles they were set for, to drop them once the columns change. */
+type StoredWidths = { columns: string; widths: number[] };
+
+const resetEvent = 'hx-data-table-columns-reset';
+
+function storageItem(storageKey: string) {
+  return `${storageKey}-columns`;
+}
+
+function readStoredWidths(storageKey: string | undefined): StoredWidths | null {
+  if (!storageKey) return null;
+  try {
+    const value = JSON.parse(window.localStorage.getItem(storageItem(storageKey)) ?? 'null') as StoredWidths | null;
+    return value && typeof value.columns === 'string' && Array.isArray(value.widths) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredWidths(storageKey: string, value: StoredWidths | null) {
+  try {
+    if (value) window.localStorage.setItem(storageItem(storageKey), JSON.stringify(value));
+    else window.localStorage.removeItem(storageItem(storageKey));
+  } catch {
+    // Storage blocked (private mode, quota): the widths just won't survive a reload.
+  }
+}
+
+/** The titles of the columns, in order: their signature. */
+function columnTitles(table: HTMLTableElement | null) {
+  const heads = table?.tHead?.rows[0]?.cells;
+  return heads ? Array.from(heads, (head) => head.textContent?.trim() ?? '').join('|') : '';
+}
+
+/**
+ * Back to the widths the browser gives, in every `DataTable` with this `storageKey`, mounted or not: for a “Reset
+ * the columns” command.
+ */
+export function resetDataTableColumnWidths(storageKey: string) {
+  writeStoredWidths(storageKey, null);
+  window.dispatchEvent(new CustomEvent(resetEvent, { detail: storageKey }));
+}
+
+type ResizableTableProps = {
+  label: string;
+  density: string;
+  className: string;
+  /** Keeps the widths in the browser under this key, across visits. */
+  storageKey?: string;
+  children: ReactNode;
+};
 
 /**
  * Holds the widths itself, so that dragging re-renders the `<table>` and not its rows. The browser sizes the columns
- * until the first resize; from then on every column has a fixed width.
+ * until the first resize; from then on every column has a fixed width. With a `storageKey`, the widths are kept in the
+ * browser and come back on the next visit, as long as the columns are the same.
  */
-export function ResizableTable({ label, density, className, children }: ResizableTableProps) {
-  const [widths, setWidths] = useState<number[] | null>(null);
+export function ResizableTable({ label, density, className, storageKey, children }: ResizableTableProps) {
+  const tableRef = useRef<HTMLTableElement>(null);
+  const [stored] = useState(() => readStoredWidths(storageKey));
+  const [widths, setWidths] = useState<number[] | null>(() => stored?.widths ?? null);
   const resize = useMemo(() => ({ label, setWidths }), [label]);
+
+  // Stored widths for other columns (one added, removed or renamed) would misplace them all: dropped before paint.
+  useLayoutEffect(() => {
+    if (!stored || !storageKey) return;
+    const columns = columnTitles(tableRef.current);
+    if (columns !== stored.columns || tableRef.current?.tHead?.rows[0]?.cells.length !== stored.widths.length) {
+      setWidths(null);
+      writeStoredWidths(storageKey, null);
+    }
+  }, [stored, storageKey]);
+
+  useEffect(() => {
+    // Only what the user changed: not the stored widths just read back (and maybe dropped above).
+    if (!storageKey || !widths || widths === stored?.widths) return;
+    writeStoredWidths(storageKey, { columns: columnTitles(tableRef.current), widths });
+  }, [storageKey, stored, widths]);
+
+  useEffect(() => {
+    if (!storageKey) return;
+    const reset = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === storageKey) setWidths(null);
+    };
+    window.addEventListener(resetEvent, reset);
+    return () => window.removeEventListener(resetEvent, reset);
+  }, [storageKey]);
+
   return (
     <ColumnResizeContext value={resize}>
       <table
+        ref={tableRef}
         data-density={density}
         className={cn(
           className,

@@ -18,6 +18,7 @@ import {
   DataTableSortableHead,
   type DataTablePage,
   type DataTableSorting,
+  resetDataTableColumnWidths,
 } from './DataTable';
 
 const meta = {
@@ -240,6 +241,60 @@ export const Empty: Story = {
       </DataTable>
     </Panel>
   ),
+};
+
+/**
+ * `storageKey`: the widths come back on the next visit (resize a column, then reload the story). They are dropped when
+ * the columns change. `resetDataTableColumnWidths(key)` puts the default widths back, for a “Reset the columns”
+ * command.
+ */
+export const RememberedWidths: Story = {
+  args: { children: null },
+  render: () => (
+    <div className="hx:flex hx:max-w-3xl hx:flex-col hx:items-start hx:gap-3">
+      <Button variant="ghost" size="sm" onClick={() => resetDataTableColumnWidths('story-quotes')}>
+        Reset the columns
+      </Button>
+      <Panel className="hx:h-80 hx:w-full hx:p-0">
+        <DataTable resizable storageKey="story-quotes" columnBorders>
+          <DataTableHeader>
+            <DataTableRow>
+              <DataTableHead>Title</DataTableHead>
+              <DataTableHead>Client</DataTableHead>
+              <DataTableHead align="right">Total incl. VAT (CHF)</DataTableHead>
+            </DataTableRow>
+          </DataTableHeader>
+          <DataTableBody colSpan={3}>
+            {allQuotes.slice(0, 10).map((q) => (
+              <DataTableRow key={q.id}>
+                <DataTableCell className="hx:max-w-80 hx:truncate">{q.title}</DataTableCell>
+                <DataTableCell>{q.client}</DataTableCell>
+                <DataTableCell align="right" className="hx:type-data">
+                  {formatAmount(q.total, { currency: null })}
+                </DataTableCell>
+              </DataTableRow>
+            ))}
+          </DataTableBody>
+        </DataTable>
+      </Panel>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset the columns' }));
+    await expect(window.localStorage.getItem('story-quotes-columns')).toBeNull();
+    const [title] = canvas.getAllByRole('columnheader');
+    const handle = within(title).getByRole('button', { name: 'Resize column' });
+    handle.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() => expect(window.localStorage.getItem('story-quotes-columns')).not.toBeNull());
+    const stored = JSON.parse(window.localStorage.getItem('story-quotes-columns')!);
+    await expect(stored.columns).toBe('Title|Client|Total incl. VAT (CHF)');
+    await expect(stored.widths).toHaveLength(3);
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset the columns' }));
+    await expect(window.localStorage.getItem('story-quotes-columns')).toBeNull();
+    await waitFor(() => expect(canvasElement.querySelector('colgroup')).toBeNull());
+  },
 };
 
 /**

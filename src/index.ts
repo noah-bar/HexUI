@@ -136,6 +136,7 @@ export {
   DataTableRow,
   DataTableSortableHead,
   nextSorting,
+  resetDataTableColumnWidths,
   type DataTableBodyProps,
   type DataTableCellProps,
   type DataTableEmptyProps,

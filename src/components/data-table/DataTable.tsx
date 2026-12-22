@@ -14,6 +14,8 @@ import {
 } from '../table/Table';
 import { ColumnResizer, ResizableTable } from './ColumnResizer';
 
+export { resetDataTableColumnWidths } from './ColumnResizer';
+
 export {
   TableCaption as DataTableCaption,
   TableCell as DataTableCell,
@@ -84,10 +86,15 @@ export type DataTableProps<Field extends string = string> = {
    */
   showCurrent?: boolean | string;
   /**
-   * Let the user resize the columns from the right edge of their titles: drag, or double-click to fit. Widths are kept while the table is mounted.
-   * Needs a single row of titles, without `colSpan`.
+   * Let the user resize the columns from the right edge of their titles: drag, or double-click to fit. Widths are kept
+   * while the table is mounted, and across visits with `storageKey`. Needs a single row of titles, without `colSpan`.
    */
   resizable?: boolean;
+  /**
+   * With `resizable`: keeps the widths in the browser (localStorage) under this key, one per table (“devices”). They
+   * are dropped when the columns change. `resetDataTableColumnWidths(key)` puts the default widths back.
+   */
+  storageKey?: string;
   /** Accessible name of the resize handles. */
   resizeLabel?: string;
   /** Show a vertical line between the columns. */
@@ -111,6 +118,7 @@ export function DataTable<Field extends string = string>({
   density = 'comfortable',
   showCurrent,
   resizable = false,
+  storageKey,
   resizeLabel = 'Resize column',
   columnBorders = false,
   striped = true,
@@ -136,7 +144,7 @@ export function DataTable<Field extends string = string>({
         {/* Its padding sets the rows 8px from the panel's sides and bottom; the header sticks at its top edge. */}
         <div className="hx:@container hx:relative hx:min-h-0 hx:flex-1 hx:overflow-auto hx:overscroll-contain hx:rounded-t-[inherit] hx:px-2 hx:pb-2">
           {resizable ? (
-            <ResizableTable label={resizeLabel} density={density} className={tableClassNames}>
+            <ResizableTable label={resizeLabel} density={density} className={tableClassNames} storageKey={storageKey}>
               {children}
             </ResizableTable>
           ) : (
