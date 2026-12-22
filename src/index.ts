@@ -66,6 +66,7 @@ export {
   MenuGroup,
   MenuGroupLabel,
   MenuItem,
+  MenuLinkItem,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
@@ -454,6 +455,13 @@ export {
 } from './components/detail-view/DetailView';
 export { Stat, type StatProps } from './components/stat/Stat';
 export { FilterMenu, type FilterMenuProps } from './components/filter-menu/FilterMenu';
+export {
+  OverflowActions,
+  OverflowAction,
+  OverflowSeparator,
+  type OverflowActionsProps,
+  type OverflowActionProps,
+} from './components/overflow-actions/OverflowActions';
 export {
   ActionBar,
   ActionBarAction,
