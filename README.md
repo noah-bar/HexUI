@@ -152,8 +152,9 @@ single child.
   as export, with `PageHeaderActionSeparator` between groups. Do not add a filter bar, tabs or another toolbar
   between the header and the table: everything the user acts on is in the header. Use `DataTable` for server data,
   with application-controlled sorting and pagination, in a full-height `Panel`. Choose compact density for
-  data-heavy screens, right-align amounts, show status labels with their colors, and make the record's name a link
-  (`hx:text-link`) that opens it.
+  data-heavy screens, right-align amounts, show status labels with their colors. The whole row opens the record: give
+  `DataTableRow` an `onClick` that navigates to it (Tab and Enter open it too), with `value` and the table's
+  `showCurrent` so the row stays marked on the way back. Don't make the name a link.
 - **Listing filters.** Make each filter a `Select` with `SelectTrigger variant="ghost" size="sm"`, sized to its
   content. Its first item has a `null` value, names the unfiltered state (“All companies”) and removes the filter,
   so the trigger always says what is shown. While a filter is active, tint its trigger with the `--hx-primary-soft`

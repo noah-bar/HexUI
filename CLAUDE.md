@@ -48,9 +48,12 @@ Individual control stories cover their states and interactions.
   `ghost-danger` (red text, no fill), `danger` (filled). No outlined Flame or red buttons (v1's `primary-soft`,
   `primary-outline`, the outlined `danger` are gone).
 - Buttons use `hx:rounded-button` (3px), fields `hx:rounded-sm` (4px): the user's choice, it overrides the brief.
-- Table header (the user's choice): in light, the surface with `--hx-fg-muted` titles (a band one step off white
-  melts into the Paper page); in dark, a band one step above the surface (`#212c3a`); both over a `--hx-border` rule,
-  set by the `--hx-table-head*` tokens.
+- Tables follow hex-desk (the user's choice): no lines between rows but alternating colors (`--hx-table-stripe`),
+  rows with rounded ends inset 8px in their panel. A row that opens on click turns a very light gray under the
+  pointer (`--hx-table-row-hover`); only the row opened last gets the Flame bar on its left. The header has no band,
+  in light and dark: 13px medium titles in `--hx-fg-muted` (the sorted one in `--hx-fg`, semibold), a short line
+  between them, over a `--hx-border` rule; larger than hex-desk's (40px, 36px compact). Sort arrows always show, both gray until the column sorts.
+  The rules live in `.hx-table` in index.css.
 - Pagination: the current page is a `primary` (Flame) button (the user's choice).
 - Danger and error are red (`#b91c1c`, the user's choice): it overrides the brief's bordeaux.
 - No cube loader (the user's choice): loading is the `Spinner` (Flame arc around a hexagon), also used by `Button`.
