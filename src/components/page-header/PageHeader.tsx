@@ -38,7 +38,7 @@ export function PageHeader({ sticky = false, className, children, ...props }: Pa
     <div
       className={cn(
         'hx:sticky hx:top-(--hx-header-offset,0px) hx:z-10 hx:bg-[var(--hx-page-bg,var(--hx-bg))]',
-        // Pulled over the Page's padding (p-2) and the gap below (gap-2, gap-4 from 768px), and padded back: the
+        // Pulled over the Page's padding (p-2) and the gap below (gap-3, gap-4 from 768px), and padded back: the
         // content scrolls under a grey band, not against the header.
         inPage && 'hx:-mx-2 hx:-mt-2 hx:-mb-3 hx:px-2 hx:pt-2 hx:pb-3 hx:md:-mb-4 hx:md:pb-4',
       )}
