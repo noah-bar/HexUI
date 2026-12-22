@@ -53,8 +53,9 @@ Individual control stories cover their states and interactions.
   `hx:cursor-default`. Never add `hx:cursor-pointer`.
 - One application layout only (the user's choice): no `AppHeader`, no attached or inset sidebar. The sidebar is a
   floating card 8px from the window's edges, holding the brand and the app-wide commands; the `Page` keeps 8px from the
-  edges too, 16px between its cards and from the sidebar. Below 768px its cards go edge to edge, square and flat, 12px
-  apart on the grey page, below the white bar (the user's choice: the margin took room a phone doesn't have). The `PageHeader` is a `Panel`: breadcrumb,
+  edges too, 16px between its cards and from the sidebar. Below 768px it keeps 8px from the edges and 8px between its
+  cards, below the white bar (the user's choice: cards edge to edge, square and flat, were tried, and blended into the
+  page). The `PageHeader` is a `Panel`: breadcrumb,
   title (hidden on a record, whose `DetailView` shows it), command bar. Don't bring the other variants back.
 - Sidebar menu icons are 16px and all Flame (`--hx-primary-soft-fg`), as in hex-desk; gray only when the item is disabled.
   The collapsible chevron stays gray.

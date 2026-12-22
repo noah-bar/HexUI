@@ -98,8 +98,8 @@ for the mobile drawer below 768px.
 
 Inside the inset, use the same `Page` composition for listings, records and forms. Put `PageHeader` first and
 `PageContent` below it. From 768px, `Page` keeps 8px from the window's edges and 16px between its cards.
-Below 768px, the screen is too narrow to spare a margin: as in a phone's settings, the cards span the whole width,
-square and without shadow, a line above and below, 12px apart on the grey page, below the white bar on top; their own padding keeps the content off the edges. `Page` does this for every `Panel` inside it. Use sibling `Panel` components for independent blocks and `FormSection` or `DetailSection`
+Below 768px, a small margin still sets the cards apart from the page: 8px from the edges and 8px between them, below
+the white bar on top. Use sibling `Panel` components for independent blocks and `FormSection` or `DetailSection`
 to group related information within a panel.
 
 ### Size and scroll behavior
