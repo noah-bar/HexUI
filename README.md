@@ -268,7 +268,7 @@ halves in four columns, the inline error, and radio and checkbox placement.
 A ghost control acquires its frame on focus or while its popup is open.
 
 Keep commands in `PageHeaderActions` and use `PageHeaderActionSeparator` between groups. For a listing, use
-`hx:flex-1 hx:sm:w-60 hx:sm:flex-none` on the search so it has a stable width on larger screens and can adapt on
+`hx:flex-1 hx:sm:w-48 hx:sm:flex-none` on the search so it has a stable width on larger screens and can adapt on
 small screens. Keep the search and commands on their own row so breadcrumb length does not shift them
 horizontally. A long breadcrumb can wrap. Use `primary` for actions that warrant a filled button, such as a
 dialog confirmation. Keep keyboard focus visible and give icon-only controls accessible labels.
@@ -278,6 +278,54 @@ improve scanning, such as dates, amounts, identifiers and technical codes.
 
 See the [Page stories](src/components/page/Page.stories.tsx) for full-page examples and the
 [PageHeader stories](src/components/page-header/PageHeader.stories.tsx) for toolbar compositions.
+
+### Choosing a component
+
+Several components look alike; pick by what the user does, so two screens never answer the same need differently.
+
+- **A value from a list.** `Select` for a short list read at a glance (up to about 8 options). `Combobox` when the
+  list is long and the user types to find a value, which must be one of the list (a company, a building), or for
+  several values (`multiple`, as chips). `Autocomplete` when the text is free and the list only suggests (a city, a
+  title). Give a `Select`, or a `Combobox` opened by a `ComboboxTrigger`, `mobile="sheet"` on its content: on a phone it
+  opens from the bottom, under the thumb. A `ComboboxInput` stays a popup: the keyboard would hide the sheet. To filter a list, use `FilterMenu`.
+- **On or off.** `Switch` for a setting that applies at once, without a Save button. `Checkbox` for a choice saved
+  with its form, or to check rows. `Toggle` for a command that stays pressed in a toolbar (bold, a view mode);
+  `ToggleGroup` for one view among a few.
+- **A layer over the page.** `Dialog` for a short task that needs the user's attention (a small form, details);
+  closing it loses nothing important. `AlertDialog` only to confirm an action that is hard to undo (delete, send):
+  the veil does not close it, the user has to choose. `Sheet` for a longer task beside the page, which stays in view
+  (filters on a phone, editing a record from its list). `Popover` for a few controls or details anchored to their
+  button, dismissed by a click outside.
+- **Commands.** `Menu` (or `DropdownMenu`, the same component with shadcn/ui names: pick one per app) for the
+  commands behind a button, such as a row's `…`. `ContextMenu` only as a shortcut to commands also reachable
+  otherwise: a right click is never the only way. `Menubar` for an editor-like screen with File, Edit, View menus;
+  not in a business page. `OverflowActions` for toolbar commands that fold into a `…` on a phone. `Command` for a
+  searchable list of actions and destinations (⌘K).
+- **Telling the user.** A field's error goes under the field (`FieldError`), never in a toast. `Toast` for the result
+  of an action that leaves the page as it was (“Device saved”, “Export ready”), with Undo when it can be undone; it
+  goes away by itself, so never put in it something the user must read or do. `MessageBar` for a state that stays
+  while it holds, at the top of the page, form or panel it concerns (a record is locked, a synchronization failed).
+  `EmptyState` when a list or a page has nothing to show, with the command that fills it or clears the filters.
+- **Showing and hiding.** `Tabs` for views of the same record, of equal rank, one at a time (Information, Technical
+  data). `Accordion` for sections the user opens to read, several in a column (a FAQ, the steps of a procedure).
+  `Collapsible` for one block of secondary content (advanced options).
+- **Waiting.** `Skeleton` where content of a known shape is loading (rows, a card): the page keeps its layout.
+  `Spinner` for a short wait without a shape, inside a small area; on a button, its `loading` prop instead.
+  `Progress` when the duration is known (an upload, an import), with its value.
+- **Cards.** `Panel` is the plain card, for any block of a page. `Card` is a `Panel` laid out with a title, content
+  and a footer, for a block that stands alone (a dashboard tile with an action). `Stat` is a key figure on a `Panel`.
+
+### Details that apply everywhere
+
+- **Pointer.** The arrow everywhere, as on macOS: buttons, rows, tabs and menu items show it, their hover is enough.
+  Only a link that looks like a link (colored text) shows the hand. Never add `hx:cursor-pointer`.
+- **Icon-only buttons.** Every button that shows only its icon has its label as children (read out by screen readers)
+  and in a `Tooltip` on hover. `ActionBarAction` and `OverflowAction` do it themselves.
+- **Labels.** A button says what it does: a verb and its object (“Create the device”, “Export”), never “OK” or
+  “Yes”. A destructive command says what it destroys, and its confirmation repeats the verb on its button.
+- **French text.** The apps are in French: a narrow no-break space (`\u202f`) before `:`, `;`, `!`, `?` and inside
+  « », as in `labelSeparator={'\u202f: '}` on a `FilterMenu`; dates and numbers through `formatDate` and
+  `formatAmount`. Write every label, accessible name included, in French.
 
 ## Contents
 
