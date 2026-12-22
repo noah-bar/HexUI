@@ -44,6 +44,8 @@ Individual control stories cover their states and interactions.
   edges too, 16px between its cards and from the sidebar. Below 768px its cards go edge to edge, square and flat, 12px
   apart on the grey page, below the white bar (the user's choice: the margin took room a phone doesn't have). The `PageHeader` is a `Panel`: breadcrumb,
   title (hidden on a record, whose `DetailView` shows it), command bar. Don't bring the other variants back.
+- Sidebar menu icons are 16px and all Flame (`--hx-primary-soft-fg`), as in hex-desk; gray only when the item is disabled.
+  The collapsible chevron stays gray.
 - The command bar is all ghost (the user's choice): `ghost` buttons, the main action in `ghost-primary` (never a filled
   `primary` there), a search in `Input variant="ghost"`, groups split by separators, all on the left. These ghost
   variants keep the toolbar compact. Form fields keep their frames. Save and Cancel can use `ghost` in
