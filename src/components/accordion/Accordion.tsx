@@ -21,7 +21,7 @@ export function AccordionTrigger({ className, children, ...props }: ComponentPro
           [
             'hx:group hx:flex hx:min-h-11 hx:w-full hx:items-center hx:gap-2 hx:rounded-xs hx:px-2 hx:py-2 hx:text-start',
             'hx:text-14 hx:font-medium hx:text-fg hx:cursor-pointer hx:select-none',
-            'hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:focus-ring',
+            'hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:focus-ring',
             'hx:data-disabled:pointer-events-none hx:data-disabled:text-fg-disabled',
           ].join(' '),
           className,

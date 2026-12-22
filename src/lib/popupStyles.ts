@@ -27,7 +27,7 @@ export const popupSurfaceClassName = [
 export const itemClassName = [
   'hx:flex hx:min-h-9 hx:items-center hx:gap-2.5 hx:rounded-xs hx:py-1.5 hx:pe-2.5 hx:ps-2.5',
   'hx:cursor-default hx:outline-none hx:select-none',
-  'hx:data-highlighted:bg-surface-hover',
+  'hx:data-highlighted:bg-fill-hover',
   'hx:data-disabled:pointer-events-none hx:data-disabled:text-fg-disabled',
   'hx:[&_svg]:size-4 hx:[&_svg]:shrink-0',
 ].join(' ');
@@ -47,7 +47,7 @@ export const inputGroupInputClassName = [
 /** A small icon button inside a field (clear, open). Its focus ring sits inside the field's frame. */
 export const inputGroupButtonClassName = [
   'hx:flex hx:size-7 hx:shrink-0 hx:items-center hx:justify-center hx:rounded-xs hx:cursor-pointer hx:text-fg-muted',
-  'hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:hover:text-fg hx:active:bg-surface-pressed',
+  'hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:hover:text-fg hx:active:bg-fill-pressed',
   'hx:outline-none hx:focus-visible:outline-2 hx:focus-visible:outline-offset-0 hx:focus-visible:outline-(--hx-focus-color)',
   'hx:data-disabled:pointer-events-none hx:data-disabled:text-fg-disabled hx:[&_svg]:size-4',
 ].join(' ');

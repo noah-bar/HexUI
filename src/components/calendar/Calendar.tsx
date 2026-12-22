@@ -270,7 +270,7 @@ export function Calendar(props: CalendarProps) {
                               'hx:focus-visible:outline-2 hx:focus-visible:-outline-offset-2 hx:focus-visible:outline-(--hx-focus-color)',
                               isSelected
                                 ? 'hx:bg-primary hx:font-semibold hx:text-primary-fg hx:focus-visible:outline-offset-2'
-                                : 'hx:hover:bg-surface-hover',
+                                : 'hx:hover:bg-fill-hover',
                               inRange && 'hx:hover:bg-primary-soft-hover',
                               date === today &&
                                 !isSelected &&

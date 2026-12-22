@@ -21,7 +21,7 @@ export const toggleVariants = cva(
     variants: {
       variant: {
         outline: 'hx:border-border-strong hx:bg-surface hx:hover:bg-surface-hover hx:active:bg-surface-pressed',
-        subtle: 'hx:border-transparent hx:hover:bg-surface-hover hx:active:bg-surface-pressed',
+        subtle: 'hx:border-transparent hx:hover:bg-fill-hover hx:active:bg-fill-pressed',
       },
       size: {
         sm: 'hx:h-8 hx:min-w-8 hx:px-2.5 hx:text-13 hx:[&_svg]:size-3.5',

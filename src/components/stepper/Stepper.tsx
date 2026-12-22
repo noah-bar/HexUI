@@ -183,7 +183,7 @@ export function StepperItem({
   );
   const contentClassName = cn(
     'hx:flex hx:min-w-0 hx:items-start hx:gap-2 hx:rounded-xs hx:text-left',
-    interactive && 'hx:-m-1 hx:p-1 hx:cursor-pointer hx:hover:bg-surface-hover hx:focus-ring',
+    interactive && 'hx:-m-1 hx:p-1 hx:cursor-pointer hx:hover:bg-fill-hover hx:focus-ring',
   );
 
   return (

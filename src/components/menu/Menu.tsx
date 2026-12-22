@@ -155,7 +155,7 @@ export function MenuRadioItem({ className, children, ...props }: ComponentProps<
 export function MenuSubTrigger({ className, children, ...props }: ComponentProps<typeof BaseMenu.SubmenuTrigger>) {
   return (
     <BaseMenu.SubmenuTrigger
-      className={mergeClassName(cn(itemClassName, 'hx:data-popup-open:bg-surface-hover'), className)}
+      className={mergeClassName(cn(itemClassName, 'hx:data-popup-open:bg-fill-hover'), className)}
       {...props}
     >
       {children}

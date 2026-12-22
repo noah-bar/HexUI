@@ -153,6 +153,10 @@
   --hx-skeleton: #e5e9ef; /* loading placeholders, and their moving light */
   --hx-skeleton-shine: #f3f5f8;
   --hx-surface-pressed: #c7cfda;
+  /* Hover and press of what has no background of its own (ghost buttons, menu items, the sidebar): a veil, as in
+   * hex-desk, so it shows the same on white, on a stripe or on the gray page. As dark as surface-hover on white. */
+  --hx-fill-hover: rgba(27, 43, 66, 0.14);
+  --hx-fill-pressed: rgba(27, 43, 66, 0.23);
   --hx-surface-disabled: #e5e9ef;
   --hx-surface-selected: #fbe7df; /* selected table row */
   /* Table: white header with muted titles, rows in alternating colors. */
@@ -238,8 +242,9 @@
 
   /* Elevation — cool shadows (ink-blue, not black). */
   --hx-e1: 0 1px 2px rgba(27, 43, 66, 0.08), 0 0 0 1px rgba(27, 43, 66, 0.16);
-  --hx-e2: 0 6px 16px rgba(27, 43, 66, 0.1), 0 0 0 1px rgba(27, 43, 66, 0.04);
-  --hx-e3: 0 20px 44px rgba(27, 43, 66, 0.18);
+  /* Menus and dialogs: a soft shadow and a hairline, as in hex-desk, so their edge holds on a white page. */
+  --hx-e2: 0 6px 16px rgba(27, 43, 66, 0.1), 0 0 0 1px rgba(27, 43, 66, 0.12);
+  --hx-e3: 0 20px 44px rgba(27, 43, 66, 0.18), 0 0 0 1px rgba(27, 43, 66, 0.12);
   --hx-overlay: rgba(16, 22, 31, 0.48);
   --hx-overlay-fg: #fafafa; /* text and icons on the overlay */
 
@@ -266,6 +271,8 @@
   --hx-skeleton: #253041;
   --hx-skeleton-shine: #2a3645;
   --hx-surface-pressed: #3a4859;
+  --hx-fill-hover: rgba(230, 233, 236, 0.11);
+  --hx-fill-pressed: rgba(230, 233, 236, 0.18);
   --hx-surface-disabled: #1a2431;
   --hx-surface-selected: rgba(212, 68, 11, 0.16);
   --hx-table-stripe: #202b39;
@@ -362,6 +369,8 @@
   --color-surface-muted: var(--hx-surface-muted);
   --color-surface-hover: var(--hx-surface-hover);
   --color-surface-pressed: var(--hx-surface-pressed);
+  --color-fill-hover: var(--hx-fill-hover);
+  --color-fill-pressed: var(--hx-fill-pressed);
   --color-surface-disabled: var(--hx-surface-disabled);
   --color-surface-selected: var(--hx-surface-selected);
   --color-table-stripe: var(--hx-table-stripe);
@@ -701,7 +710,7 @@
     }
 
     &:hover {
-      background-color: var(--hx-surface-hover);
+      background-color: var(--hx-fill-hover);
     }
   }
 }

@@ -195,7 +195,7 @@ export function DateRangePicker({
                           }}
                           className={cn(
                             'hx:flex hx:h-8 hx:w-full hx:items-center hx:rounded-xs hx:px-2.5 hx:text-start hx:text-13 hx:whitespace-nowrap hx:cursor-pointer',
-                            'hx:hover:bg-surface-hover hx:outline-none hx:focus-visible:outline-2 hx:focus-visible:-outline-offset-2 hx:focus-visible:outline-(--hx-focus-color)',
+                            'hx:hover:bg-fill-hover hx:outline-none hx:focus-visible:outline-2 hx:focus-visible:-outline-offset-2 hx:focus-visible:outline-(--hx-focus-color)',
                             'hx:max-md:border hx:max-md:border-border',
                             active &&
                               'hx:bg-primary-soft hx:font-semibold hx:text-primary-soft-fg hx:hover:bg-primary-soft-hover',

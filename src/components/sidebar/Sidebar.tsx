@@ -418,7 +418,7 @@ export function SidebarBrand({ className, render, ...props }: useRender.Componen
       ...props,
       className: cn(
         'hx:flex hx:h-10 hx:min-w-0 hx:items-center hx:gap-2 hx:rounded-button hx:px-2 hx:text-body hx:font-semibold hx:whitespace-nowrap hx:text-fg hx:no-underline',
-        'hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:focus-ring',
+        'hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:focus-ring',
         'hx:[&_img]:size-6 hx:[&_img]:shrink-0 hx:[&_svg]:size-6 hx:[&_svg]:shrink-0 hx:[&>span]:truncate',
         // Folded to icons, the sidebar is 48px wide: the logo alone, centered.
         'hx:group-data-[collapsible=icon]/sidebar:px-1 hx:group-data-[collapsible=icon]/sidebar:[&>span]:hidden',
@@ -522,7 +522,7 @@ export const sidebarMenuButtonVariants = cva(
     'hx:relative hx:flex hx:w-full hx:items-center hx:gap-3 hx:overflow-hidden hx:rounded-xs hx:px-3 hx:text-left hx:text-fg',
     'hx:no-underline hx:outline-none hx:cursor-pointer hx:select-none',
     'hx:transition-[width,height,padding,background-color] hx:duration-100 hx:ease-linear',
-    'hx:hover:bg-surface-hover hx:active:bg-surface-pressed hx:focus-ring',
+    'hx:hover:bg-fill-hover hx:active:bg-fill-pressed hx:focus-ring',
     'hx:disabled:pointer-events-none hx:disabled:text-fg-disabled hx:aria-disabled:pointer-events-none hx:aria-disabled:text-fg-disabled',
     selectedMenuItemClassName,
     'hx:before:absolute hx:before:inset-y-2 hx:before:left-0 hx:before:w-[3px]',
@@ -590,7 +590,7 @@ export function SidebarMenuButton({
 
 const actionClassName = [
   'hx:absolute hx:flex hx:size-6 hx:items-center hx:justify-center hx:rounded-xs hx:text-fg-muted hx:cursor-pointer hx:outline-none',
-  'hx:transition-[opacity,background-color] hx:hover:bg-surface-pressed hx:hover:text-fg hx:focus-ring',
+  'hx:transition-[opacity,background-color] hx:hover:bg-fill-pressed hx:hover:text-fg hx:focus-ring',
   'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0',
   'hx:after:absolute hx:after:-inset-2 hx:md:after:hidden',
   'hx:group-data-[collapsible=icon]/sidebar:hidden',
@@ -701,7 +701,7 @@ export function SidebarMenuSubButton({
       ...props,
       className: cn(
         'hx:relative hx:flex hx:h-8 hx:min-w-0 hx:items-center hx:gap-2 hx:overflow-hidden hx:rounded-xs hx:px-3 hx:text-fg-muted hx:no-underline hx:outline-none',
-        'hx:cursor-pointer hx:transition-colors hx:duration-100 hx:hover:bg-surface-hover hx:hover:text-fg hx:active:bg-surface-pressed',
+        'hx:cursor-pointer hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:hover:text-fg hx:active:bg-fill-pressed',
         'hx:focus-ring hx:aria-disabled:pointer-events-none hx:aria-disabled:text-fg-disabled',
         selectedMenuItemClassName,
         'hx:[&>svg]:size-4 hx:[&>svg]:shrink-0 hx:[&>svg]:text-primary-soft-fg hx:aria-disabled:[&>svg]:text-fg-disabled',

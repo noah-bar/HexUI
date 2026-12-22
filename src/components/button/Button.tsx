@@ -44,7 +44,7 @@ export const buttonVariants = cva(
         /** Cancel, bar actions. */
         ghost: [
           'hx:bg-transparent hx:font-medium hx:text-fg-secondary hx:dark:text-fg',
-          'hx:hover:bg-surface-hover hx:active:bg-surface-pressed hx:data-popup-open:bg-surface-hover',
+          'hx:hover:bg-fill-hover hx:active:bg-fill-pressed hx:data-popup-open:bg-fill-hover',
         ],
         /**
          * The main action of a command bar (`PageHeaderActions`), among `ghost` buttons; repeated actions (one per row,
