@@ -229,6 +229,12 @@ export const Compact: Story = {
   render: Default.render,
 };
 
+/** `striped={false}`: plain rows, for a table of fields in a form, where the fields already mark each row. */
+export const Unstriped: Story = {
+  args: { striped: false },
+  render: Default.render,
+};
+
 export const Empty: Story = {
   render: (args) => (
     <Panel className="hx:max-w-3xl hx:p-0">

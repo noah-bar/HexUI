@@ -92,6 +92,8 @@ export type DataTableProps<Field extends string = string> = {
   resizeLabel?: string;
   /** Show a vertical line between the columns. */
   columnBorders?: boolean;
+  /** Rows in alternating colors (default). `false` for a table of fields, as in a form. */
+  striped?: boolean;
   className?: string;
 };
 
@@ -111,6 +113,7 @@ export function DataTable<Field extends string = string>({
   resizable = false,
   resizeLabel = 'Resize column',
   columnBorders = false,
+  striped = true,
   className,
 }: DataTableProps<Field>) {
   const current = useCurrentRow(showCurrent);
@@ -119,6 +122,7 @@ export function DataTable<Field extends string = string>({
   const tableClassNames = cn(
     tableClassName,
     'hx:whitespace-nowrap hx:has-data-empty:h-full',
+    !striped && 'hx-table-plain',
     // Shadows, because borders don't stick with the header; the titles' short lines run the full height.
     columnBorders && 'hx:[&_td+td]:shadow-[inset_1px_0_0_var(--hx-border)] hx:[&_th+th]:before:inset-y-0',
   );

@@ -5,6 +5,8 @@ import { SortIcon } from '../../lib/icons';
 export type TableProps = ComponentProps<'table'> & {
   /** `compact` for dense back-office screens. */
   density?: 'comfortable' | 'compact';
+  /** Rows in alternating colors (default). `false` in a form, where the fields already mark each row. */
+  striped?: boolean;
 };
 
 /**
@@ -12,10 +14,14 @@ export type TableProps = ComponentProps<'table'> & {
  * own: put it in a `Panel` with `hx:p-0`; it keeps 8px from the panel's sides and bottom. Wide tables scroll horizontally. Set amounts, dates and
  * references in `hx:type-data` (IBM Plex Mono) and right-align amounts.
  */
-export function Table({ density = 'comfortable', className, ...props }: TableProps) {
+export function Table({ density = 'comfortable', striped = true, className, ...props }: TableProps) {
   return (
     <div className="hx:w-full hx:overflow-x-auto hx:px-2 hx:pb-2">
-      <table data-density={density} className={cn(tableClassName, className)} {...props} />
+      <table
+        data-density={density}
+        className={cn(tableClassName, !striped && 'hx-table-plain', className)}
+        {...props}
+      />
     </div>
   );
 }

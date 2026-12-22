@@ -499,7 +499,8 @@
       border-end-end-radius: 6px;
     }
 
-    & > tbody > tr:nth-child(even):not([data-empty]) > td {
+    /* Unless the table opts out (`striped={false}`, as in a form, where fields already mark each row). */
+    &:not(.hx-table-plain) > tbody > tr:nth-child(even):not([data-empty]) > td {
       background-color: var(--hx-table-stripe);
     }
 
