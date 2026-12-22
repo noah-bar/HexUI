@@ -160,7 +160,7 @@
   --hx-surface-disabled: #e5e9ef;
   --hx-surface-selected: #fbe7df; /* selected table row */
   /* Table: white header with muted titles, rows in alternating colors. */
-  --hx-table-stripe: #eff2f6;
+  --hx-table-stripe: #f4f6f9;
   --hx-table-row-selected: #cc410b; /* Flame, a touch darker: white text at 4.6:1 */
   /* A veil over the row's own color: the same quiet step on a white row and on a stripe. */
   --hx-table-row-hover: rgba(27, 43, 66, 0.05);
