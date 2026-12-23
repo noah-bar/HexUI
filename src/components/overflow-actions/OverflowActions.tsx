@@ -153,9 +153,12 @@ export function OverflowAction({
   );
 }
 
+// A pinned action leaves its group: a separator with no item left on one side does not show.
+const menuSeparatorClassName = 'hx:first:hidden hx:[[role=separator]+&]:hidden hx:not-[:has(~[role=menuitem])]:hidden';
+
 /** Between two groups of `OverflowActions`: a vertical rule in the toolbar, a horizontal one in the menu. */
 export function OverflowSeparator() {
   const mode = useContext(ModeContext);
   if (mode === 'pinned') return null;
-  return mode === 'menu' ? <MenuSeparator /> : <PageHeaderActionSeparator />;
+  return mode === 'menu' ? <MenuSeparator className={menuSeparatorClassName} /> : <PageHeaderActionSeparator />;
 }

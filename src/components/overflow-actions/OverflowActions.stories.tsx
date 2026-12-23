@@ -116,6 +116,41 @@ export const FoldedMenu: Story = {
   },
 };
 
+/** A group whose only action is pinned leaves no rule behind it in the menu, wherever it is. */
+export const PinnedGroups: Story = {
+  tags: ['!autodocs'],
+  render: () => (
+    <PageHeader>
+      <PageHeaderActions aria-label="Devices">
+        <OverflowActions label="More actions" query="(min-width: 0px)">
+          <OverflowAction icon={<QrCode />} label="Scan first" pinned />
+          <OverflowSeparator />
+          <OverflowAction icon={<Plus />} label="New device" render={<a href="#create" />} />
+          <OverflowSeparator />
+          <OverflowAction icon={<QrCode />} label="Scan between" pinned />
+          <OverflowSeparator />
+          <OverflowAction icon={<Download />} label="Export" />
+          <OverflowSeparator />
+          <OverflowAction icon={<QrCode />} label="Scan last" pinned />
+        </OverflowActions>
+      </PageHeaderActions>
+    </PageHeader>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'More actions' }));
+    const menu = await within(document.body).findByRole('menu');
+    await waitFor(() => expect(getComputedStyle(menu).opacity).toBe('1'));
+    // Only the rule between the two items left shows.
+    const rules = [...menu.querySelectorAll('[role=separator]')].map((rule) => getComputedStyle(rule).display);
+    await expect(rules.filter((display) => display !== 'none')).toHaveLength(1);
+    // A link looks like the other items.
+    const link = getComputedStyle(within(menu).getByRole('menuitem', { name: 'New device' }));
+    const item = getComputedStyle(within(menu).getByRole('menuitem', { name: 'Export' }));
+    await expect(link.color).toBe(item.color);
+    await expect(link.textDecorationLine).toBe('none');
+  },
+};
+
 export const TriggerText: Story = {
   tags: ['!autodocs'],
   render: () => <TestToolbar query="(min-width: 0px)" triggerText="More" />,
