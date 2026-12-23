@@ -167,7 +167,10 @@ export const LoadingIgnoresClicks: Story = {
   play: async ({ args, canvasElement }) => {
     const button = within(canvasElement).getByRole('button');
     await expect(button).toHaveAttribute('aria-busy', 'true');
-    await userEvent.click(button);
+    // The styles already keep the pointer off it: check the click itself is ignored too, and the keyboard.
+    await userEvent.setup({ pointerEventsCheck: 0 }).click(button);
+    button.focus();
+    await userEvent.keyboard('{Enter}');
     await expect(args.onClick).not.toHaveBeenCalled();
   },
 };

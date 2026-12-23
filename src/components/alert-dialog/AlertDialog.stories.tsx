@@ -77,7 +77,7 @@ export const MustChoose: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Delete the invoice' }));
     const dialog = await body.findByRole('alertdialog', { name: 'Delete INV-2026-0142?' });
     await userEvent.click(canvasElement.ownerDocument.body, { pointerEventsCheck: 0 });
-    await expect(dialog).toBeVisible();
+    await waitFor(() => expect(dialog).toBeVisible());
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
     await waitFor(() => expect(body.queryByRole('alertdialog')).toBeNull());
   },

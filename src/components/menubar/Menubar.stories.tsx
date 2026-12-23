@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Panel } from '../panel/Panel';
 import {
   Menubar,
@@ -101,7 +101,8 @@ export const Keyboard: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole('menuitem', { name: 'File' }));
-    await expect(await body.findByRole('menuitem', { name: /New invoice/ })).toBeVisible();
+    const item = await body.findByRole('menuitem', { name: /New invoice/ });
+    await waitFor(() => expect(item).toBeVisible());
     await userEvent.keyboard('{Escape}');
     await userEvent.keyboard('{ArrowRight}');
     await expect(canvas.getByRole('menuitem', { name: 'Edit' })).toHaveFocus();

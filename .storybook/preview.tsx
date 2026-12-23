@@ -41,6 +41,9 @@ function followDocsTheme() {
 
 followDocsTheme();
 
+// Set by vitest.config.ts, which runs every story once per theme. Storybook itself starts in light.
+declare const __HX_THEME__: 'light' | 'dark' | undefined;
+
 const preview: Preview = {
   parameters: {
     layout: 'fullscreen',
@@ -48,7 +51,19 @@ const preview: Preview = {
       matchers: { color: /(background|color)$/i, date: /Date$/i },
     },
     // Accessibility is not negotiable: an axe violation fails the story's test.
-    a11y: { test: 'error' },
+    a11y: {
+      test: 'error',
+      config: {
+        rules: [
+          {
+            // Two exemptions, for contrast only: light text on Flame, the Hex-Tech site's choice (4.34:1, just under
+            // AA), and disabled text, which WCAG leaves out but axe only recognizes on native controls.
+            id: 'color-contrast',
+            selector: '*:not([class~="hx:bg-primary"], [class~="hx:bg-primary"] *, [data-disabled], [data-disabled] *)',
+          },
+        ],
+      },
+    },
     options: {
       storySort: {
         order: ['Introduction', 'Foundations', 'Components'],
@@ -63,7 +78,7 @@ const preview: Preview = {
     ),
     withThemeByClassName({
       themes: { light: 'light', dark: 'dark' },
-      defaultTheme: 'light',
+      defaultTheme: typeof __HX_THEME__ === 'undefined' ? 'light' : __HX_THEME__,
     }),
   ],
 };

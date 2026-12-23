@@ -214,7 +214,7 @@ function App({ collapsible = 'icon' }: Pick<SidebarProps, 'collapsible'>) {
             </PageHeaderActions>
           </PageHeader>
           <PageContent width="full">
-            <Panel className="hx:h-full hx:overflow-y-auto hx:p-4 hx:text-14">
+            <Panel tabIndex={0} className="hx:h-full hx:overflow-y-auto hx:p-4 hx:text-14">
               {Array.from({ length: 40 }, (_, index) => (
                 <p key={index} className="hx:m-0 hx:py-2 hx:text-fg-muted">
                   Invoice <span className="hx:type-data">INV-2026-{String(index + 101).padStart(4, '0')}</span>

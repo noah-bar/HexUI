@@ -286,3 +286,30 @@ export const WideWithCaption: Story = {
     </Panel>
   ),
 };
+
+/** Tab reaches a wide table to scroll it with the arrows, unless its content already takes the focus. */
+export const KeyboardScroll: Story = {
+  tags: ['!autodocs'],
+  render: (args) => (
+    <div className="hx:flex hx:flex-col hx:gap-4">
+      {WideWithCaption.render?.(args, {} as never)}
+      <Panel className="hx:max-w-40 hx:p-0">
+        <Table {...args}>
+          <TableBody>
+            <TableRow onClick={() => {}}>
+              <TableCell className="hx:whitespace-nowrap">A row that opens takes the focus itself</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </Panel>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [wide, clickable] = within(canvasElement).getAllByRole('table');
+    await userEvent.tab();
+    await expect(wide.parentElement).toHaveFocus();
+    await userEvent.tab();
+    await expect(within(clickable).getByRole('row')).toHaveFocus();
+    await expect(clickable.parentElement).not.toHaveAttribute('tabindex');
+  },
+};

@@ -79,7 +79,7 @@ export const Opens: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.pointer({ keys: '[MouseRight]', target: canvas.getByText('Right-click here') });
     const menu = await body.findByRole('menu');
-    await expect(within(menu).getByRole('menuitem', { name: /Duplicate/ })).toBeVisible();
+    await waitFor(() => expect(within(menu).getByRole('menuitem', { name: /Duplicate/ })).toBeVisible());
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(body.queryByRole('menu')).toBeNull());
   },

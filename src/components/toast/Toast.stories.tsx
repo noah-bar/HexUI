@@ -126,7 +126,8 @@ export const Shows: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole('button', { name: 'Success' }));
-    await expect(await body.findByText('Invoice sent')).toBeVisible();
+    const toast = await body.findByText('Invoice sent');
+    await waitFor(() => expect(toast).toBeVisible());
     // Base UI hides the close button from screen readers (Escape or a swipe close the toast), so find it by its label.
     await userEvent.click(body.getByLabelText('Close'));
     await waitFor(() => expect(body.queryByText('Invoice sent')).toBeNull());
