@@ -421,8 +421,8 @@ export function SidebarBrand({ className, render, ...props }: useRender.Componen
         'hx:flex hx:h-10 hx:min-w-0 hx:items-center hx:gap-2 hx:rounded-button hx:px-2 hx:text-body hx:font-semibold hx:whitespace-nowrap hx:text-fg hx:no-underline hx:cursor-default',
         'hx:transition-colors hx:duration-100 hx:hover:bg-fill-hover hx:focus-ring',
         'hx:[&_img]:size-6 hx:[&_img]:shrink-0 hx:[&_svg]:size-6 hx:[&_svg]:shrink-0 hx:[&>span]:truncate',
-        // Folded to icons, the sidebar is 48px wide: the logo alone, centered.
-        'hx:group-data-[collapsible=icon]/sidebar:px-1 hx:group-data-[collapsible=icon]/sidebar:[&>span]:hidden',
+        // Folded to icons, the sidebar is 48px wide: the logo alone, centered. The name still names the link.
+        'hx:group-data-[collapsible=icon]/sidebar:px-1 hx:group-data-[collapsible=icon]/sidebar:[&>span]:sr-only',
         className,
       ),
     },
