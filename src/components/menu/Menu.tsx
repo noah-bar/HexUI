@@ -133,7 +133,12 @@ export function MenuItem({ className, variant = 'default', ...props }: MenuItemP
 
 /** An item that is a link: pass the link element in `render`, such as a router `<Link to="…" />`. */
 export function MenuLinkItem({ className, ...props }: ComponentProps<typeof BaseMenu.LinkItem>) {
-  return <BaseMenu.LinkItem className={mergeClassName(itemClassName, className)} {...props} />;
+  return (
+    <BaseMenu.LinkItem
+      className={mergeClassName(`${itemClassName} hx:text-fg hx:no-underline`, className)}
+      {...props}
+    />
+  );
 }
 
 export function MenuCheckboxItem({ className, children, ...props }: ComponentProps<typeof BaseMenu.CheckboxItem>) {
