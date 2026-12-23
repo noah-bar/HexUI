@@ -94,6 +94,8 @@ Individual control stories cover their states and interactions.
   iOS zoom on focus; apps call `preventInputZoom()` instead (see the README's Installation).
 - Every visible label is the `Label` component (stories included), linked with `htmlFor`; never a bare `<span>` or
   `<label>`.
-- Every component has a `.stories.tsx`. `npm test` runs unit tests and every story in Chromium with axe (a violation
-  fails). Everything is written in English: code, comments, stories, docs and UI text.
+- Every component has a `.stories.tsx`. `npm test` runs unit tests and every story in Chromium with axe, in light and
+  in dark (a violation fails). `vitest.config.ts` must keep extending `.storybook/vite.config.ts`: without Tailwind, axe checks unstyled
+  components. The contrast exemptions (light text on Flame, disabled text) are in `.storybook/preview.tsx`. Everything
+  is written in English: code, comments, stories, docs and UI text.
 - Before handing work back: `npm run typecheck && npm run lint && npm test && npm run build`.
