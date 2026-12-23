@@ -31,7 +31,7 @@ Individual control stories cover their states and interactions.
 - **Components mirror HexUI_v1**: same component list, same names and props (`startIcon`, `endIcon`, `loading`,
   `iconOnly`…), one folder + one `.stories.tsx` each. Only the look comes from the brief. Build them one at a time,
   when the user asks: so far `Autocomplete`, `Badge`, `Button`, `ButtonGroup`, `Calendar`, `Checkbox`, `Combobox`, `DataTable`,
-  `DatePicker`, `Dialog`, `DropdownMenu`, `Field`, `FileUpload`, `FormSection`, `Input`, `InputNumber`, `Label`, `Menu`,
+  `DatePicker` (with `DateRangePicker`), `Dialog`, `DropdownMenu`, `Field`, `FileUpload`, `FormContent`, `FormSection`, `Input`, `InputNumber`, `Label`, `Menu`,
   `Pagination`, `Panel`, `Radio`, `Select`, `Sheet`, `Skeleton`, `Slider`, `Spinner`, `Switch`, `Table`, `Textarea`,
   `Toggle`, `MessageBar`, `Toast`, `Tooltip`, `Progress`, `EmptyState`, `AlertDialog`, `Popover`, `ContextMenu`,
   `Menubar`, `Command`,
@@ -46,14 +46,15 @@ Individual control stories cover their states and interactions.
 - Taken from hex-desk too: hovers and presses on what has no background of its own use the translucent
   `--hx-fill-hover` / `--hx-fill-pressed` (ghost buttons, menu items, the sidebar, calendar days…), never the opaque
   `--hx-surface-hover`, kept for backgrounds that stay (a neutral badge, a thumbnail). Menus (e2) and dialogs (e3)
-  have a 1px hairline in light as in dark, so their edge holds on a white page.
+  have a 1px hairline in light as in dark, so their edge holds on a white page. Panels, the detail view, the sidebar
+  and the menubar (e1) have only that hairline, no shadow.
 - Cursor (the user's choice, as on the desktop): the arrow everywhere, buttons, filters, menu items and clickable
   rows included; their hover says they can be clicked. Only links that look like links keep the hand (a rule on
   `a[href]` in the base layer): a link dressed as a button, a menu item or a sidebar entry takes the arrow with
   `hx:cursor-default`. Never add `hx:cursor-pointer`.
 - One application layout only (the user's choice): no `AppHeader`, no attached or inset sidebar. The sidebar is a
   floating card 8px from the window's edges, holding the brand and the app-wide commands; the `Page` keeps 8px from the
-  edges too, 16px between its cards and from the sidebar. Below 768px it keeps 8px from the edges and 8px between its
+  edges too, 16px between its cards and from the sidebar. Below 768px it keeps 8px from the edges and 12px between its
   cards, below the white bar (the user's choice: cards edge to edge, square and flat, were tried, and blended into the
   page). The `PageHeader` is a `Panel`: breadcrumb,
   title (hidden on a record, whose `DetailView` shows it), command bar. Don't bring the other variants back.
