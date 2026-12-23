@@ -10,6 +10,8 @@ All notable changes to this project are documented in this file. The format foll
 - `Table`, `DataTable`, `SheetBody` and `DetailViewContent` can be scrolled with the keyboard in every browser: Tab
   reaches the area when it overflows and holds nothing to focus.
 - `SidebarBrand` keeps its accessible name when the sidebar folds to icons.
+- `MenuLinkItem` has the color of the other items, without an underline, also in an app without Tailwind's base styles.
+- `OverflowActions`: a group whose only action is `pinned` no longer leaves a stray line in the `…` menu.
 
 ## [1.2.1] - 2026-12-22
 
