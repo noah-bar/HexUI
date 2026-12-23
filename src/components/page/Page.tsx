@@ -16,15 +16,14 @@ export type PageProps = ComponentProps<'div'> & {
   fill?: boolean;
 };
 
-/** Between the header and the content, and between cards: 8px on mobile, like the page's margin; 16px from 768px. */
+/** Between the header and the content, and between cards: 12px on mobile, 16px from 768px. */
 const gapClassName = 'hx:gap-3 hx:md:gap-4';
 
 /**
  * A page of the application inside a `SidebarInset`: a `PageHeader` first, then its content. From 768px, 8px from the
  * edges of the window, like the sidebar, so every card lines up with it, and cards 16px apart. On mobile, a small
- * margin still sets the cards apart from the page: 8px from the edges and 8px between them. A list fills the height
- * (`fill`) with its
- * table in a `Panel`; a record or a form keeps a readable `PageContent`.
+ * margin still sets the cards apart from the page: 8px from the edges and 12px between them. A list fills the height
+ * (`fill`) with its table in a `Panel`; a record or a form keeps a readable `PageContent`.
  */
 export function Page({ fill = false, className, ...props }: PageProps) {
   return (
