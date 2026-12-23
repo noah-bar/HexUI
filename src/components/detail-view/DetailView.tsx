@@ -10,6 +10,7 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
+import { keyboardScrollClassName, useKeyboardScroll } from '../../hooks/useKeyboardScroll';
 import { cn, mergeClassName } from '../../lib/cn';
 import { packRows } from '../../lib/packRows';
 import { ExpandIcon } from '../../lib/icons';
@@ -131,9 +132,16 @@ export function DetailViewActions({ className, ...props }: ComponentProps<'div'>
 
 const contentClassName = 'hx:min-h-0 hx:flex-1 hx:overflow-y-auto hx:p-3 hx:sm:p-4';
 
-export function DetailViewContent({ className, ...props }: ComponentProps<'div'>) {
+export function DetailViewContent({ className, ref, ...props }: ComponentProps<'div'>) {
+  const scrollRef = useKeyboardScroll(ref);
   // The rule separates it from a DetailViewHeader; first in the card, it would double the card's edge.
-  return <div className={cn(contentClassName, 'hx:not-first:border-t hx:border-border', className)} {...props} />;
+  return (
+    <div
+      ref={scrollRef}
+      className={cn(contentClassName, 'hx:not-first:border-t hx:border-border', keyboardScrollClassName, className)}
+      {...props}
+    />
+  );
 }
 
 export function DetailViewTabs({ className, ...props }: ComponentProps<typeof Tabs>) {

@@ -1,6 +1,7 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
+import { keyboardScrollClassName, useKeyboardScroll } from '../../hooks/useKeyboardScroll';
 import { cn, mergeClassName } from '../../lib/cn';
 import { XIcon } from '../../lib/icons';
 import { dialogBackdropClassName } from '../dialog/Dialog';
@@ -101,9 +102,18 @@ export function SheetHeader({ className, ...props }: ComponentProps<'div'>) {
   );
 }
 
-export function SheetBody({ className, ...props }: ComponentProps<'div'>) {
+export function SheetBody({ className, ref, ...props }: ComponentProps<'div'>) {
+  const scrollRef = useKeyboardScroll(ref);
   return (
-    <div className={cn('hx:min-h-0 hx:flex-1 hx:overflow-y-auto hx:overscroll-contain hx:p-6', className)} {...props} />
+    <div
+      ref={scrollRef}
+      className={cn(
+        'hx:min-h-0 hx:flex-1 hx:overflow-y-auto hx:overscroll-contain hx:p-6',
+        keyboardScrollClassName,
+        className,
+      )}
+      {...props}
+    />
   );
 }
 

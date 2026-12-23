@@ -1,4 +1,5 @@
 import { createContext, use, useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
+import { keyboardScrollClassName, useKeyboardScroll } from '../../hooks/useKeyboardScroll';
 import { cn } from '../../lib/cn';
 import { Pagination } from '../pagination/Pagination';
 import { Skeleton } from '../skeleton/Skeleton';
@@ -126,6 +127,7 @@ export function DataTable<Field extends string = string>({
   className,
 }: DataTableProps<Field>) {
   const current = useCurrentRow(showCurrent);
+  const scrollRef = useKeyboardScroll<HTMLDivElement>();
   // The heads only know their `field` as a string: the app gives each one a field of its own `Field` type.
   const onChange = onSortingChange as ((sorting: DataTableSorting) => void) | undefined;
   const tableClassNames = cn(
@@ -143,7 +145,13 @@ export function DataTable<Field extends string = string>({
       >
         {/* Relative: the rows' sr-only labels are absolute, and would otherwise make the page scroll past the table. */}
         {/* Its padding sets the rows 8px from the panel's sides and bottom; the header sticks at its top edge. */}
-        <div className="hx:@container hx:relative hx:min-h-0 hx:flex-1 hx:overflow-auto hx:overscroll-contain hx:rounded-t-[inherit] hx:px-2 hx:pb-2">
+        <div
+          ref={scrollRef}
+          className={cn(
+            'hx:@container hx:relative hx:min-h-0 hx:flex-1 hx:overflow-auto hx:overscroll-contain hx:rounded-t-[inherit] hx:px-2 hx:pb-2',
+            keyboardScrollClassName,
+          )}
+        >
           {resizable ? (
             <ResizableTable label={resizeLabel} density={density} className={tableClassNames} storageKey={storageKey}>
               {children}

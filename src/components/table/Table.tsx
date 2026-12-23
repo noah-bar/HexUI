@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { keyboardScrollClassName, useKeyboardScroll } from '../../hooks/useKeyboardScroll';
 import { cn } from '../../lib/cn';
 import { SortIcon } from '../../lib/icons';
 
@@ -15,8 +16,9 @@ export type TableProps = ComponentProps<'table'> & {
  * references in `hx:type-data` (IBM Plex Mono) and right-align amounts.
  */
 export function Table({ density = 'comfortable', striped = true, className, ...props }: TableProps) {
+  const scrollRef = useKeyboardScroll<HTMLDivElement>();
   return (
-    <div className="hx:w-full hx:overflow-x-auto hx:px-2 hx:pb-2">
+    <div ref={scrollRef} className={cn('hx:w-full hx:overflow-x-auto hx:px-2 hx:pb-2', keyboardScrollClassName)}>
       <table
         data-density={density}
         className={cn(tableClassName, !striped && 'hx-table-plain', className)}
