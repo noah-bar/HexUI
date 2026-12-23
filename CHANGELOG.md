@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+
+- `Table`, `DataTable`, `SheetBody` and `DetailViewContent` can be scrolled with the keyboard in every browser: Tab
+  reaches the area when it overflows and holds nothing to focus.
+- `SidebarBrand` keeps its accessible name when the sidebar folds to icons.
+
 ## [1.2.1] - 2026-12-22
 
 ### Changed
